@@ -299,7 +299,7 @@ body.chat-room-locked {
 .income-day-header { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.6); border-radius: 8px; padding: 6px 9px; margin: 10px 0 6px 0; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 900; color: #fde047; }
 .lock-banner { background: #b91c1c; border: 2px solid var(--yellow); border-radius: 12px; padding: 12px; margin-bottom: 12px; color: var(--white); font-size: 11px; font-weight: 700; line-height: 1.4; }
 
-/* KARTU PENENTU TITIK, RUTE OTOMATIS & JALAN PINTAS ANTI-CURANG */
+/* KARTU PENENTU TITIK, LINK GOOGLE MAPS, RUTE OTOMATIS/MANUAL & PP */
 .cust-dest-card {
   background: rgba(6, 78, 59, 0.78);
   border: 1.5px solid #34d399;
@@ -311,7 +311,7 @@ body.chat-room-locked {
   display: flex;
   gap: 6px;
   margin-top: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .btn-loc-gps {
   flex: 1;
@@ -335,11 +335,46 @@ body.chat-room-locked {
   font-weight: 900;
   cursor: pointer;
 }
-.btn-loc-map.map-locked {
-  background: #475569;
-  border-color: #94a3b8;
-  color: #e2e8f0;
-  opacity: 0.72;
+.loc-link-wrap {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.loc-link-input {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border: 1.5px solid #fbbf24;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  outline: none;
+}
+.loc-link-input::placeholder {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 10px;
+}
+.loc-link-input.has-link {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+.btn-open-link {
+  background: #facc15;
+  color: #7a0f0f;
+  border: 1px solid #fef08a;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .loc-status-pill {
   font-size: 9.5px;
@@ -349,7 +384,7 @@ body.chat-room-locked {
   border: 1px dashed rgba(250,204,21,0.5);
   border-radius: 6px;
   padding: 4px 7px;
-  margin-top: 4px;
+  margin-top: 3px;
   line-height: 1.35;
 }
 .loc-status-pill.locked {
@@ -357,6 +392,48 @@ body.chat-room-locked {
   border-color: #34d399;
   background: rgba(6, 78, 59, 0.55);
 }
+.pp-toggle-box {
+  background: rgba(30, 41, 59, 0.84);
+  border: 1.5px solid #facc15;
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.pp-btn-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 5px;
+}
+.pp-btn {
+  background: rgba(255,255,255,0.1);
+  color: #e2e8f0;
+  border: 1.5px solid rgba(250,204,21,0.45);
+  border-radius: 8px;
+  padding: 7px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.pp-btn.active {
+  background: #facc15;
+  color: #7a0f0f;
+  border-color: #ffffff;
+  font-weight: 900;
+}
+.km-mode-badge {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.km-mode-badge.auto { background: #10b981; color: #ffffff; }
+.km-mode-badge.manual { background: #dc2626; color: #ffffff; }
 .route-summary-box {
   background: rgba(15, 23, 42, 0.78);
   border: 1.5px solid #38bdf8;
@@ -1059,6 +1136,7 @@ body.chat-room-locked {
       <button class="cta-button" onclick="verifyLoginPassword()">🔓 MASUK SEKARANG ➔</button>
     </div>
   </section>
+
   <section id="screen-driver" class="screen">
     <header class="top-header">
       <button class="hamburger" onclick="toggleDrawer()" aria-label="Buka Menu">☰</button>
@@ -1566,6 +1644,7 @@ body.chat-room-locked {
           </div>
         </div>
       </div>
+
       <div id="driver-page-keuangan-detail" class="hidden">
         <div class="card">
           <div class="flex justify-between items-center mb-2">
@@ -1666,12 +1745,16 @@ body.chat-room-locked {
 
           <div class="cust-dest-card" id="jastipDestCard">
             <div class="font-black text-yellow-300" style="font-size:10.5px;">🏠 1. TITIK LOKASI CUSTOMER (TUJUAN ANTAR) *</div>
-            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Otomatis terisi dari Shareloc customer, atau pilih titik di peta / GPS saat tiba di rumah customer.</div>
+            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Otomatis terisi dari Shareloc/GPS/Peta, atau tempel (paste) link Google Maps dari customer.</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('jastip_dest')">📍 Kunci GPS Saya</button>
-              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('jastip_dest')">🗺️ Tandai Rumah di Peta</button>
+              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('jastip_dest')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblDestStatus_jastip">⚠️ Belum ditandai — wajib ditandai agar jarak otomatis terhitung</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_jastip_dest" placeholder="Tempel link Google Maps lokasi customer (WAJIB)..." oninput="onPasteLinkLokasi('jastip_dest', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_jastip_dest')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblDestStatus_jastip">⚠️ Wajib isi link Google Maps / kunci lokasi customer</div>
           </div>
           
           <div id="jastipLokasi"></div>
@@ -1684,11 +1767,14 @@ body.chat-room-locked {
           <div id="jastipExtraServices" class="flex-col flex gap-2 mb-3"></div>
 
           <div class="route-summary-box" id="jastipRouteSummary">
-            <div>🧭 <b>Rute Otomatis:</b> Wajib kunci titik GPS di setiap lokasi toko &amp; titik rumah customer untuk menghitung jarak otomatis.</div>
+            <div>🧭 <b>Rute Otomatis / Manual:</b> Isi semua link lokasi toko &amp; lokasi customer agar jarak terhitung otomatis (atau ubah manual jika diperlukan).</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <div class="field"><label>JARAK KM (OTOMATIS)</label><input id="jJarak" type="text" inputmode="decimal" value="1" readonly style="background:#fff3cd;" oninput="saveJastipState()"></div>
+            <div class="field">
+              <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_jastip" class="km-mode-badge auto">AUTO</span></label>
+              <input id="jJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('jastip')">
+            </div>
             <div class="field"><label>TUNGGU MENIT</label><input id="jTunggu" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
             <div class="field"><label>PARKIR RP</label><input id="jParkir" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
             <div class="field"><label>KESEPAKATAN RP</label><input id="jSepakat" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
@@ -1715,28 +1801,51 @@ body.chat-room-locked {
 
           <div class="cust-dest-card">
             <div class="font-black text-yellow-300" style="font-size:10.5px;">📍 1. TITIK JEMPUT PENUMPANG *</div>
-            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Wajib tekan <b>Kunci GPS Sekarang</b> terlebih dahulu. Peta manual terbuka otomatis jika GPS gagal.</div>
+            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Bisa pakai GPS otomatis, Pilih di Peta, atau tempel langsung link Google Maps.</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('ojek_pickup')">📍 Kunci GPS Sekarang</button>
-              <button type="button" class="btn-loc-map map-locked" id="btnMap_ojek_pickup" onclick="bukaMapPickerJikaDiizinkan('ojek_pickup')">🔒 Pilih di Peta</button>
+              <button type="button" class="btn-loc-map" id="btnMap_ojek_pickup" onclick="bukaMapPickerUntuk('ojek_pickup')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblPickupStatus_ojek">⚠️ Belum dikunci (Tekan Kunci GPS saat tiba di titik jemput)</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_ojek_pickup" placeholder="Tempel link Google Maps titik jemput (WAJIB)..." oninput="onPasteLinkLokasi('ojek_pickup', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_pickup')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblPickupStatus_ojek">⚠️ Wajib isi link Google Maps / kunci titik jemput</div>
           </div>
 
           <div class="cust-dest-card" style="background:rgba(30, 58, 138, 0.72); border-color:#60a5fa;">
             <div class="font-black text-yellow-300" style="font-size:10.5px;">🏁 2. TITIK TUJUAN ANTAR *</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('ojek_dest')">📍 Kunci GPS Saya</button>
-              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('ojek_dest')">🗺️ Tandai Tujuan di Peta</button>
+              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('ojek_dest')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblDestStatus_ojek">⚠️ Belum ditandai</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_ojek_dest" placeholder="Tempel link Google Maps titik tujuan (WAJIB)..." oninput="onPasteLinkLokasi('ojek_dest', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_dest')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblDestStatus_ojek">⚠️ Wajib isi link Google Maps / tandai tujuan</div>
+          </div>
+
+          <div class="pp-toggle-box">
+            <div class="font-black text-yellow-300" style="font-size:10px;">🔁 TIPE PERJALANAN &amp; KETERANGAN BILL:</div>
+            <div class="pp-btn-group">
+              <button type="button" class="pp-btn active" id="btnPpOneWay_ojek" onclick="setModePerjalanan('ojek', false)">➡️ Sekali Jalan (1x)</button>
+              <button type="button" class="pp-btn" id="btnPpRoundTrip_ojek" onclick="setModePerjalanan('ojek', true)">🔁 Pulang-Pergi / PP (2x)</button>
+            </div>
+            <div class="field mt-2">
+              <label>KETERANGAN TAMBAHAN DI BILL (OPSIONAL)</label>
+              <input id="oKeterangan" placeholder="Contoh: PP (Pulang-Pergi) tunggu belanja / antar bolak-balik..." oninput="saveOjekState()">
+            </div>
           </div>
 
           <div class="route-summary-box" id="ojekRouteSummary">
-            <div>🧭 <b>Rute Ojek Otomatis:</b> Kunci Titik Jemput &amp; Titik Tujuan untuk menghitung jarak otomatis.</div>
+            <div>🧭 <b>Rute Ojek Otomatis / Manual:</b> Isi link Titik Jemput &amp; Titik Tujuan agar jarak terhitung otomatis.</div>
           </div>
 
-          <div class="field mb-3 mt-2"><label>JARAK KM (OTOMATIS)</label><input id="oJarak" type="text" inputmode="decimal" value="1" readonly style="background:#fff3cd;" oninput="saveOjekState()"></div>
+          <div class="field mb-3 mt-2">
+            <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ojek" class="km-mode-badge auto">AUTO</span></label>
+            <input id="oJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ojek')">
+          </div>
           <div class="flex gap-2 mb-3">
             <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('ojek')">💼 + TAMBAH JASA LAIN</button>
           </div>
@@ -1756,9 +1865,13 @@ body.chat-room-locked {
             <div class="font-black text-yellow-300" style="font-size:10.5px;">🏠 1. TITIK LOKASI CUSTOMER (TUJUAN ANTAR) *</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('ambil_dest')">📍 Kunci GPS Saya</button>
-              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('ambil_dest')">🗺️ Tandai Rumah di Peta</button>
+              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('ambil_dest')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblDestStatus_ambil">⚠️ Belum ditandai</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_ambil_dest" placeholder="Tempel link Google Maps lokasi customer (WAJIB)..." oninput="onPasteLinkLokasi('ambil_dest', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ambil_dest')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblDestStatus_ambil">⚠️ Wajib isi link Google Maps / tandai rumah customer</div>
           </div>
 
           <div id="ambilLokasi"></div>
@@ -1768,12 +1881,27 @@ body.chat-room-locked {
           </div>
           <div id="ambilExtraServices" class="flex-col flex gap-2 mb-3"></div>
 
+          <div class="pp-toggle-box">
+            <div class="font-black text-yellow-300" style="font-size:10px;">🔁 TIPE PERJALANAN &amp; KETERANGAN BILL:</div>
+            <div class="pp-btn-group">
+              <button type="button" class="pp-btn active" id="btnPpOneWay_ambil" onclick="setModePerjalanan('ambil', false)">➡️ Sekali Jalan (1x)</button>
+              <button type="button" class="pp-btn" id="btnPpRoundTrip_ambil" onclick="setModePerjalanan('ambil', true)">🔁 Pulang-Pergi / PP (2x)</button>
+            </div>
+            <div class="field mt-2">
+              <label>KETERANGAN TAMBAHAN DI BILL (OPSIONAL)</label>
+              <input id="aKeterangan" placeholder="Contoh: PP (Pulang-Pergi) ambil &amp; kembalikan dokumen..." oninput="saveAmbilState()">
+            </div>
+          </div>
+
           <div class="route-summary-box" id="ambilRouteSummary">
-            <div>🧭 <b>Rute Ambil Otomatis:</b> Kunci setiap Lokasi Ambil &amp; Rumah Customer untuk menghitung jarak otomatis.</div>
+            <div>🧭 <b>Rute Ambil Otomatis / Manual:</b> Isi link setiap Lokasi Ambil &amp; Rumah Customer untuk menghitung jarak otomatis.</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <div class="field"><label>JARAK KM (OTOMATIS)</label><input id="aJarak" type="text" inputmode="decimal" value="1" readonly style="background:#fff3cd;" oninput="saveAmbilState()"></div>
+            <div class="field">
+              <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ambil" class="km-mode-badge auto">AUTO</span></label>
+              <input id="aJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ambil')">
+            </div>
             <div class="field"><label>PARKIR RP</label><input id="aParkir" type="text" inputmode="numeric" value="0" oninput="saveAmbilState()"></div>
           </div>
           <button class="btn-y w-full mt-3 py-3" onclick="buatBillAmbil()">🚀 BUAT BILL AMBIL</button>
@@ -1789,35 +1917,59 @@ body.chat-room-locked {
 
           <div class="cust-dest-card">
             <div class="font-black text-yellow-300" style="font-size:10.5px;">📍 1. TITIK AWAL / LOKASI TUGAS *</div>
-            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Prioritaskan <b>Kunci GPS Sekarang</b> terlebih dahulu. Peta manual terbuka jika GPS gagal.</div>
+            <div style="font-size:9.5px; color:#d1fae5; margin-top:2px;">Bisa pakai GPS otomatis, Pilih di Peta, atau tempel langsung link Google Maps.</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('custom_pickup')">📍 Kunci GPS Sekarang</button>
-              <button type="button" class="btn-loc-map map-locked" id="btnMap_custom_pickup" onclick="bukaMapPickerJikaDiizinkan('custom_pickup')">🔒 Pilih di Peta</button>
+              <button type="button" class="btn-loc-map" id="btnMap_custom_pickup" onclick="bukaMapPickerUntuk('custom_pickup')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblPickupStatus_custom">⚠️ Belum dikunci</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_custom_pickup" placeholder="Tempel link Google Maps titik awal (WAJIB)..." oninput="onPasteLinkLokasi('custom_pickup', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_pickup')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblPickupStatus_custom">⚠️ Wajib isi link Google Maps / kunci titik awal</div>
           </div>
 
           <div class="cust-dest-card" style="background:rgba(30, 58, 138, 0.72); border-color:#60a5fa;">
             <div class="font-black text-yellow-300" style="font-size:10.5px;">🏠 2. TITIK TUJUAN / CUSTOMER *</div>
             <div class="loc-pin-bar">
               <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('custom_dest')">📍 Kunci GPS Saya</button>
-              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('custom_dest')">🗺️ Tandai Tujuan di Peta</button>
+              <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('custom_dest')">🗺️ Pilih di Peta</button>
             </div>
-            <div class="loc-status-pill" id="lblDestStatus_custom">⚠️ Belum ditandai</div>
+            <div class="loc-link-wrap">
+              <input type="url" class="loc-link-input" id="linkInput_custom_dest" placeholder="Tempel link Google Maps titik tujuan (WAJIB)..." oninput="onPasteLinkLokasi('custom_dest', this.value)">
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_dest')">🔗 Buka</button>
+            </div>
+            <div class="loc-status-pill" id="lblDestStatus_custom">⚠️ Wajib isi link Google Maps / tandai tujuan</div>
           </div>
 
           <div class="field mb-2"><label>DESKRIPSI TUGAS / ORDERAN</label><textarea id="cDeskripsi" rows="2" placeholder="Contoh: Temenin di RS, jemput emas, gedor kost..." oninput="saveCustomState()"></textarea></div>
+
+          <div class="pp-toggle-box">
+            <div class="font-black text-yellow-300" style="font-size:10px;">🔁 TIPE PERJALANAN &amp; KETERANGAN BILL:</div>
+            <div class="pp-btn-group">
+              <button type="button" class="pp-btn active" id="btnPpOneWay_custom" onclick="setModePerjalanan('custom', false)">➡️ Sekali Jalan (1x)</button>
+              <button type="button" class="pp-btn" id="btnPpRoundTrip_custom" onclick="setModePerjalanan('custom', true)">🔁 Pulang-Pergi / PP (2x)</button>
+            </div>
+            <div class="field mt-2">
+              <label>KETERANGAN TAMBAHAN DI BILL (OPSIONAL)</label>
+              <input id="cKeterangan" placeholder="Contoh: Ongkos PP (Pulang-Pergi) balik lagi ke rumah customer..." oninput="saveCustomState()">
+            </div>
+          </div>
+
           <div class="flex gap-2 mb-3">
             <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('custom')">💼 + TAMBAH JASA LAIN</button>
           </div>
           <div id="customExtraServices" class="flex-col flex gap-2 mb-3"></div>
 
           <div class="route-summary-box" id="customRouteSummary">
-            <div>🧭 <b>Rute Custom Otomatis:</b> Kunci Titik Awal &amp; Titik Tujuan untuk menghitung jarak otomatis.</div>
+            <div>🧭 <b>Rute Custom Otomatis / Manual:</b> Isi link Titik Awal &amp; Titik Tujuan untuk menghitung jarak otomatis.</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mt-2">
-            <div class="field"><label>JARAK KM (OTOMATIS)</label><input id="cJarak" type="text" inputmode="decimal" value="1" readonly style="background:#fff3cd;" oninput="saveCustomState()"></div>
+            <div class="field">
+              <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_custom" class="km-mode-badge auto">AUTO</span></label>
+              <input id="cJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('custom')">
+            </div>
             <div class="field"><label>FEE KESEPAKATAN RP</label><input id="cSepakat" type="text" inputmode="numeric" value="15000" oninput="saveCustomState()"></div>
             <div class="field"><label>PARKIR RP</label><input id="cParkir" type="text" inputmode="numeric" value="0" oninput="saveCustomState()"></div>
             <div class="field"><label>TUNGGU MENIT</label><input id="cTunggu" type="text" inputmode="numeric" value="0" oninput="saveCustomState()"></div>
@@ -1852,7 +2004,6 @@ body.chat-room-locked {
   </section>
 
 </div>
-
 <!-- LAYAR PENUH PETA MODERN GAYA GOOGLE MAPS -->
 <div class="loc-picker-full" id="modalMapPicker">
   <header class="loc-top-bar">
@@ -2345,6 +2496,7 @@ body.chat-room-locked {
     <button class="cta-button" style="background:#059669;" onclick="tutupModalNrpDanMasuk()">SAYA SUDAH MENCATATNYA ➔</button>
   </div>
 </div>
+
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
@@ -2422,19 +2574,16 @@ let driverClearedRoomTs = {};
 let driverHiddenMsgs = {};
 let driverPrefsRef = null;
 
-/* STATE PETA MODERN, PRIORITAS GPS, JALAN PINTAS (BOLEH TURUN, TIDAK BOLEH NAIK) & DARURAT */
+/* STATE PETA, LINK GOOGLE MAPS, MODE PP (2X), JARAK OTOMATIS/MANUAL & JALAN PINTAS */
 let routeStates = {
-  jastip: { dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null },
-  ambil:  { dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null },
-  ojek:   { pickup: null, dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null },
-  custom: { pickup: null, dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null }
+  jastip: { dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false },
+  ambil:  { dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false },
+  ojek:   { pickup: null, pickupLink: '', dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false },
+  custom: { pickup: null, pickupLink: '', dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false }
 };
 let activeShortcutService = '';
-let gpsFailedSlots = {};
-let emergencyManualKmUnlocked = { jastip: false, ambil: false, ojek: false, custom: false };
-let drvMapTileErrorCount = 0;
-
 let susulanPointCoord = null;
+let susulanPointLink = '';
 let leafletMapInst = null;
 let drvMapRoadLayer = null;
 let drvMapSatLayer = null;
@@ -2564,7 +2713,191 @@ function ambilGpsDenganCadanganDrv(onSuccess, onError) {
   );
 }
 
-/* ==================== MESIN PETA MODERN, PRIORITAS GPS, RUTE & JALAN PINTAS ==================== */
+/* ==================== LINK GOOGLE MAPS GENERATOR, PARSER & VALIDATOR ==================== */
+function buatLinkGoogleMapsTitik(lat, lng) {
+  if (isNaN(lat) || isNaN(lng)) return '';
+  return `https://www.google.com/maps?q=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
+}
+
+function isLinkGoogleMapsValid(rawStr) {
+  const s = String(rawStr || '').trim();
+  if (!s) return false;
+  if (/(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|g\.page|plus\.codes)/i.test(s)) return true;
+  return !!ekstrakKoordinatDariLink(s);
+}
+
+function ekstrakLinkPertamaDariTeks(rawStr) {
+  const s = String(rawStr || '').trim();
+  if (!s) return '';
+  const m = s.match(/https?:\/\/[^\s]+/i);
+  if (m) return m[0];
+  const mNoProto = s.match(/((?:maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.[a-z.]+|google\.[a-z.]+\/maps|g\.page|plus\.codes)[^\s]*)/i);
+  if (mNoProto) return 'https://' + mNoProto[1];
+  const parsed = ekstrakKoordinatDariLink(s);
+  if (parsed) return buatLinkGoogleMapsTitik(parsed.lat, parsed.lng);
+  return s;
+}
+
+function ekstrakKoordinatDariLink(rawStr) {
+  const text = String(rawStr || '').trim();
+  if (!text) return null;
+  let decoded = text;
+  try { decoded = decodeURIComponent(text); } catch (e) {}
+
+  const patterns = [
+    /@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/,
+    /[?&](?:q|query|ll|destination|origin|center)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+    /\/dir\/[^/]*\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
+    /\/place\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
+    /(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/
+  ];
+  for (let i = 0; i < patterns.length; i++) {
+    const m = decoded.match(patterns[i]);
+    if (m) {
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+      }
+    }
+  }
+  return null;
+}
+
+function bukaLinkLokasi(inputId) {
+  const inp = document.getElementById(inputId);
+  const raw = inp ? inp.value.trim() : '';
+  if (!raw) {
+    showToastMessage("⚠️ Kolom link lokasi masih kosong!");
+    return;
+  }
+  const url = ekstrakLinkPertamaDariTeks(raw);
+  if (!/^https?:\/\//i.test(url)) {
+    window.open('https://' + url, '_blank');
+  } else {
+    window.open(url, '_blank');
+  }
+}
+
+function setNilaiInputLink(inputId, linkStr) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  inp.value = linkStr || '';
+  inp.classList.toggle('has-link', isLinkGoogleMapsValid(linkStr));
+}
+
+function onPasteLinkLokasi(targetKey, rawVal) {
+  const cleanLink = ekstrakLinkPertamaDariTeks(rawVal);
+  const coords = ekstrakKoordinatDariLink(rawVal);
+  const hasValid = isLinkGoogleMapsValid(rawVal);
+
+  const inputEl = document.getElementById('linkInput_' + targetKey);
+  if (inputEl) inputEl.classList.toggle('has-link', hasValid);
+
+  const svcKey = getServiceKeyFromTarget(targetKey);
+  const ptObj = coords
+    ? { lat: coords.lat, lng: coords.lng, src: 'LINK MAPS', label: '', link: cleanLink }
+    : null;
+
+  const resetRuteTanpaKoord = (svc) => {
+    if (!routeStates[svc]) return;
+    routeStates[svc].lastRouteMeta = null;
+    routeStates[svc].shortcutKm = null;
+    renderBoxRingkasanRute(svc);
+    simpanDraftSesuaiService(svc);
+  };
+
+  if (targetKey === 'jastip_dest') {
+    routeStates.jastip.destLink = cleanLink;
+    routeStates.jastip.dest = ptObj;
+    perbaruiLabelTitikService('jastip');
+    if (coords) hitungRuteOtomatis('jastip'); else resetRuteTanpaKoord('jastip');
+  } else if (targetKey === 'ambil_dest') {
+    routeStates.ambil.destLink = cleanLink;
+    routeStates.ambil.dest = ptObj;
+    perbaruiLabelTitikService('ambil');
+    if (coords) hitungRuteOtomatis('ambil'); else resetRuteTanpaKoord('ambil');
+  } else if (targetKey === 'ojek_pickup') {
+    routeStates.ojek.pickupLink = cleanLink;
+    routeStates.ojek.pickup = ptObj;
+    perbaruiLabelTitikService('ojek');
+    if (coords) hitungRuteOtomatis('ojek'); else resetRuteTanpaKoord('ojek');
+  } else if (targetKey === 'ojek_dest') {
+    routeStates.ojek.destLink = cleanLink;
+    routeStates.ojek.dest = ptObj;
+    perbaruiLabelTitikService('ojek');
+    if (coords) hitungRuteOtomatis('ojek'); else resetRuteTanpaKoord('ojek');
+  } else if (targetKey === 'custom_pickup') {
+    routeStates.custom.pickupLink = cleanLink;
+    routeStates.custom.pickup = ptObj;
+    perbaruiLabelTitikService('custom');
+    if (coords) hitungRuteOtomatis('custom'); else resetRuteTanpaKoord('custom');
+  } else if (targetKey === 'custom_dest') {
+    routeStates.custom.destLink = cleanLink;
+    routeStates.custom.dest = ptObj;
+    perbaruiLabelTitikService('custom');
+    if (coords) hitungRuteOtomatis('custom'); else resetRuteTanpaKoord('custom');
+  } else if (targetKey.startsWith('jastip_loc_')) {
+    const lid = targetKey.replace('jastip_loc_', '');
+    const box = document.getElementById('jlok-' + lid);
+    if (box) {
+      box.dataset.link = cleanLink;
+      if (coords) {
+        box.dataset.lat = String(coords.lat);
+        box.dataset.lng = String(coords.lng);
+        box.dataset.src = 'LINK MAPS';
+      } else {
+        delete box.dataset.lat;
+        delete box.dataset.lng;
+        box.dataset.src = hasValid ? 'LINK MAPS' : '';
+      }
+      const stEl = document.getElementById('jlok-status-' + lid);
+      if (stEl) {
+        stEl.innerText = formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci lokasi toko', cleanLink);
+        stEl.classList.toggle('locked', hasValid);
+      }
+      if (coords) hitungRuteOtomatis('jastip'); else resetRuteTanpaKoord('jastip');
+    }
+  } else if (targetKey.startsWith('ambil_loc_')) {
+    const lid = targetKey.replace('ambil_loc_', '');
+    const box = document.getElementById('alok-' + lid);
+    if (box) {
+      box.dataset.link = cleanLink;
+      if (coords) {
+        box.dataset.lat = String(coords.lat);
+        box.dataset.lng = String(coords.lng);
+        box.dataset.src = 'LINK MAPS';
+      } else {
+        delete box.dataset.lat;
+        delete box.dataset.lng;
+        box.dataset.src = hasValid ? 'LINK MAPS' : '';
+      }
+      const stEl = document.getElementById('alok-status-' + lid);
+      if (stEl) {
+        stEl.innerText = formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci titik ambil', cleanLink);
+        stEl.classList.toggle('locked', hasValid);
+      }
+      if (coords) hitungRuteOtomatis('ambil'); else resetRuteTanpaKoord('ambil');
+    }
+  } else if (targetKey === 'susulan_loc') {
+    susulanPointLink = cleanLink;
+    susulanPointCoord = ptObj;
+    susulanComputedRouteMeta = null;
+    const el = document.getElementById('lblSusulanLocStatus');
+    if (el) {
+      el.innerText = formatPointPillText(ptObj, 'Belum ditandai (kosongkan jika masih di toko yang sama)', cleanLink);
+      el.classList.toggle('locked', hasValid);
+    }
+    if (coords && typeof hitungUlangRuteSusulan === 'function') hitungUlangRuteSusulan();
+  }
+
+  if (coords && svcKey) {
+    showToastMessage("✅ Koordinat terbaca dari link — menghitung jarak otomatis...");
+  }
+}
+
+/* ==================== MESIN PETA MODERN, RUTE OTOMATIS/MANUAL, PP (2X) & JALAN PINTAS ==================== */
 function getServiceKeyFromTarget(targetKey) {
   if (!targetKey) return '';
   if (targetKey.startsWith('jastip')) return 'jastip';
@@ -2574,37 +2907,99 @@ function getServiceKeyFromTarget(targetKey) {
   return '';
 }
 
-function isTargetWajibGpsDulu(targetKey) {
-  if (!targetKey) return false;
-  return targetKey.startsWith('jastip_loc_') ||
-         targetKey.startsWith('ambil_loc_') ||
-         targetKey === 'ojek_pickup' ||
-         targetKey === 'custom_pickup' ||
-         targetKey === 'susulan_loc';
-}
-
-function bukaKunciPetaManualUntukSlot(targetKey) {
-  gpsFailedSlots[targetKey] = true;
-  const btn = document.getElementById('btnMap_' + targetKey);
-  if (btn) {
-    btn.classList.remove('map-locked');
-    btn.innerText = '🗺️ Pilih di Peta';
-  }
-}
-
 function bukaMapPickerJikaDiizinkan(targetKey) {
-  if (isTargetWajibGpsDulu(targetKey) && !gpsFailedSlots[targetKey]) {
-    alert("📍 PRIORITASKAN GPS OTOMATIS DULU!\n\nSilakan tekan tombol hijau '📍 Kunci GPS' saat berada di lokasi terlebih dahulu.\n\nTombol '🗺️ Pilih di Peta (Manual)' akan terbuka otomatis apabila GPS sedang error atau sinyal lemah.");
-    return;
-  }
   bukaMapPickerUntuk(targetKey);
 }
 
-function bukaKunciDaruratManualKm(serviceKey, pesanToast = '') {
-  if (!serviceKey || !routeStates[serviceKey]) return;
-  emergencyManualKmUnlocked[serviceKey] = true;
+function setModePerjalanan(serviceKey, isPP) {
+  const st = routeStates[serviceKey];
+  if (!st) return;
+  const nextPP = !!isPP;
+  const changed = (st.isPP !== nextPP);
+  st.isPP = nextPP;
+  perbaruiUIModePP(serviceKey);
+
+  const inp = getInputJarakElByService(serviceKey);
+  if (!st.manualKm && st.lastRouteMeta && st.lastRouteMeta.totalKm) {
+    const baseKm = (st.shortcutKm && st.shortcutKm < st.lastRouteMeta.totalKm)
+      ? st.shortcutKm : st.lastRouteMeta.totalKm;
+    const finalKm = st.isPP ? Math.round(baseKm * 2 * 10) / 10 : baseKm;
+    if (inp) inp.value = String(finalKm);
+  } else if (changed && inp) {
+    const curKm = parseAngkaKm(inp.value);
+    if (curKm > 0) {
+      const nextKm = st.isPP
+        ? Math.round(curKm * 2 * 10) / 10
+        : Math.max(0.1, Math.round((curKm / 2) * 10) / 10);
+      inp.value = String(nextKm);
+    }
+  }
   renderBoxRingkasanRute(serviceKey);
-  if (pesanToast) showToastMessage(pesanToast);
+  simpanDraftSesuaiService(serviceKey);
+  showToastMessage(st.isPP ? '🔁 Mode PP (Pulang-Pergi 2x) AKTIF!' : '➡️ Mode Sekali Jalan (1x)');
+}
+
+function perbaruiUIModePP(serviceKey) {
+  const st = routeStates[serviceKey];
+  if (!st) return;
+  const b1 = document.getElementById('btnPpOneWay_' + serviceKey);
+  const b2 = document.getElementById('btnPpRoundTrip_' + serviceKey);
+  if (b1) b1.classList.toggle('active', !st.isPP);
+  if (b2) b2.classList.toggle('active', !!st.isPP);
+}
+
+function perbaruiBadgeKmMode(serviceKey) {
+  const st = routeStates[serviceKey];
+  const badge = document.getElementById('kmBadge_' + serviceKey);
+  const inp = getInputJarakElByService(serviceKey);
+  if (!st) return;
+  if (badge) {
+    badge.innerText = st.manualKm ? 'MANUAL' : 'AUTO';
+    badge.className = 'km-mode-badge ' + (st.manualKm ? 'manual' : 'auto');
+  }
+  if (inp) {
+    inp.readOnly = false;
+    inp.style.background = st.manualKm ? '#fef2f2' : '#fff8e1';
+  }
+}
+
+function onManualKmInput(serviceKey) {
+  const st = routeStates[serviceKey];
+  if (!st) return;
+  const inp = getInputJarakElByService(serviceKey);
+  const typedKm = parseAngkaKm(inp ? inp.value : '0');
+  const autoBase = (st.lastRouteMeta && st.lastRouteMeta.totalKm)
+    ? ((st.shortcutKm && st.shortcutKm < st.lastRouteMeta.totalKm) ? st.shortcutKm : st.lastRouteMeta.totalKm)
+    : null;
+  const expectedAuto = autoBase ? (st.isPP ? Math.round(autoBase * 2 * 10) / 10 : autoBase) : null;
+
+  if (expectedAuto !== null && Math.abs(typedKm - expectedAuto) < 0.05) {
+    st.manualKm = false;
+  } else {
+    st.manualKm = true;
+    st.shortcutKm = null;
+  }
+  perbaruiBadgeKmMode(serviceKey);
+  renderBoxRingkasanRute(serviceKey);
+  simpanDraftSesuaiService(serviceKey);
+}
+
+function kembalikanJarakKeOtomatis(serviceKey) {
+  const st = routeStates[serviceKey];
+  if (!st) return;
+  st.manualKm = false;
+  perbaruiBadgeKmMode(serviceKey);
+  if (st.lastRouteMeta && st.lastRouteMeta.totalKm) {
+    const baseKm = (st.shortcutKm && st.shortcutKm < st.lastRouteMeta.totalKm) ? st.shortcutKm : st.lastRouteMeta.totalKm;
+    const finalKm = st.isPP ? Math.round(baseKm * 2 * 10) / 10 : baseKm;
+    const inp = getInputJarakElByService(serviceKey);
+    if (inp) inp.value = String(finalKm);
+    renderBoxRingkasanRute(serviceKey);
+    simpanDraftSesuaiService(serviceKey);
+    showToastMessage("🧭 Jarak dikembalikan ke hitungan otomatis!");
+  } else {
+    hitungRuteOtomatis(serviceKey);
+  }
 }
 
 function hitungHaversineKm(lat1, lng1, lat2, lng2) {
@@ -2663,60 +3058,51 @@ async function hitungJarakOsrmMultiTitik(waypoints) {
   }
 }
 
-function formatPointPillText(pt, labelPrefix) {
-  if (!pt || !pt.lat || !pt.lng) return `⚠️ ${labelPrefix || 'Belum dikunci'}`;
-  const tag = pt.src === 'GPS' ? 'GPS' : (pt.src === 'SHARELOC' ? 'SHARELOC CUSTOMER' : 'PIN PETA');
-  const lbl = pt.label ? ` • ${pt.label}` : '';
-  return `✅ [${tag}] ${Number(pt.lat).toFixed(5)}, ${Number(pt.lng).toFixed(5)}${lbl}`;
+function formatPointPillText(pt, labelPrefix, rawLink = '') {
+  if (pt && !isNaN(pt.lat) && !isNaN(pt.lng)) {
+    const tag = pt.src === 'GPS' ? 'GPS' : (pt.src === 'SHARELOC' ? 'SHARELOC CUSTOMER' : (pt.src === 'LINK MAPS' ? 'LINK MAPS' : 'PIN PETA'));
+    const lbl = pt.label ? ` • ${pt.label}` : '';
+    return `✅ [${tag}] ${Number(pt.lat).toFixed(5)}, ${Number(pt.lng).toFixed(5)}${lbl}`;
+  }
+  if (isLinkGoogleMapsValid(rawLink)) {
+    return `✅ [LINK MAPS DITEMPEL] Link valid tersimpan (jika jarak otomatis tidak terbaca, ubah KM manual)`;
+  }
+  return `⚠️ ${labelPrefix || 'Wajib isi link Google Maps / kunci lokasi'}`;
 }
 
 function perbaruiLabelTitikService(serviceKey) {
   const st = routeStates[serviceKey];
   if (!st) return;
+  const destLinkVal = st.destLink || (st.dest ? buatLinkGoogleMapsTitik(st.dest.lat, st.dest.lng) : '');
   const destEl = document.getElementById('lblDestStatus_' + serviceKey);
   if (destEl) {
-    destEl.innerText = formatPointPillText(st.dest, 'Belum ditandai — tandai di peta / Shareloc');
-    destEl.classList.toggle('locked', !!(st.dest && st.dest.lat));
+    destEl.innerText = formatPointPillText(st.dest, 'Wajib isi link Google Maps / kunci lokasi tujuan', destLinkVal);
+    destEl.classList.toggle('locked', !!(st.dest && !isNaN(st.dest.lat)) || isLinkGoogleMapsValid(destLinkVal));
   }
-  const pickEl = document.getElementById('lblPickupStatus_' + serviceKey);
-  if (pickEl) {
-    pickEl.innerText = formatPointPillText(st.pickup, 'Belum dikunci (Wajib tekan Kunci GPS dulu)');
-    pickEl.classList.toggle('locked', !!(st.pickup && st.pickup.lat));
+  const destInp = document.getElementById('linkInput_' + serviceKey + '_dest');
+  if (destInp && destInp !== document.activeElement) {
+    setNilaiInputLink('linkInput_' + serviceKey + '_dest', destLinkVal);
   }
+
   if (serviceKey === 'ojek' || serviceKey === 'custom') {
-    const slotKey = serviceKey + '_pickup';
-    const btnMap = document.getElementById('btnMap_' + slotKey);
-    if (btnMap) {
-      const unlocked = !!gpsFailedSlots[slotKey];
-      btnMap.classList.toggle('map-locked', !unlocked);
-      btnMap.innerText = unlocked ? '🗺️ Pilih di Peta' : '🔒 Pilih di Peta';
+    const pickLinkVal = st.pickupLink || (st.pickup ? buatLinkGoogleMapsTitik(st.pickup.lat, st.pickup.lng) : '');
+    const pickEl = document.getElementById('lblPickupStatus_' + serviceKey);
+    if (pickEl) {
+      pickEl.innerText = formatPointPillText(st.pickup, 'Wajib isi link Google Maps / kunci titik awal', pickLinkVal);
+      pickEl.classList.toggle('locked', !!(st.pickup && !isNaN(st.pickup.lat)) || isLinkGoogleMapsValid(pickLinkVal));
+    }
+    const pickInp = document.getElementById('linkInput_' + serviceKey + '_pickup');
+    if (pickInp && pickInp !== document.activeElement) {
+      setNilaiInputLink('linkInput_' + serviceKey + '_pickup', pickLinkVal);
     }
   }
+  perbaruiUIModePP(serviceKey);
+  perbaruiBadgeKmMode(serviceKey);
 }
 
 function getInputJarakElByService(serviceKey) {
   const mapId = { jastip: 'jJarak', ojek: 'oJarak', ambil: 'aJarak', custom: 'cJarak' };
   return document.getElementById(mapId[serviceKey]);
-}
-
-function toggleManualKmMode(serviceKey) {
-  const st = routeStates[serviceKey];
-  if (!st) return;
-  if (!st.manualKm && !emergencyManualKmUnlocked[serviceKey]) {
-    alert("🔒 Mode Darurat KM Manual hanya terbuka jika tombol GPS Otomatis dan Peta Manual benar-benar gagal/error.");
-    return;
-  }
-  st.manualKm = !st.manualKm;
-  if (st.manualKm) st.shortcutKm = null;
-  const inp = getInputJarakElByService(serviceKey);
-  if (inp) {
-    inp.readOnly = !st.manualKm;
-    inp.style.background = st.manualKm ? '#ffffff' : '#fff3cd';
-    if (st.manualKm) inp.focus();
-  }
-  renderBoxRingkasanRute(serviceKey);
-  simpanDraftSesuaiService(serviceKey);
-  showToastMessage(st.manualKm ? '⚠️ Mode darurat KM manual aktif (ditandai di bill)' : '🔒 Kembali ke hitung jarak otomatis');
 }
 
 /* ==================== FITUR JALAN PINTAS (PLAFON MAKSIMAL: BOLEH TURUN, TIDAK BOLEH NAIK) ==================== */
@@ -2755,14 +3141,15 @@ function perbaruiPreviewShortcutKm() {
   }
   if (val >= maxKm) {
     prev.style.background = '#fef2f2'; prev.style.borderColor = '#fca5a5'; prev.style.color = '#991b1b';
-    prev.innerText = `❌ DITOLAK! Jarak (${val} km) tidak boleh sama atau lebih besar dari jarak peta (${maxKm} km). Fitur ini hanya untuk menurunkan jarak saat lewat jalan pintas.`;
+    prev.innerText = `❌ DITOLAK! Jarak (${val} km) tidak boleh sama atau lebih besar dari jarak peta (${maxKm} km).`;
     return;
   }
-  const ongkirBaru = getOngkir(val);
-  const ongkirPeta = getOngkir(maxKm);
+  const effKm = st.isPP ? Math.round(val * 2 * 10) / 10 : val;
+  const ongkirBaru = getOngkir(effKm);
+  const ongkirPeta = getOngkir(st.isPP ? Math.round(maxKm * 2 * 10) / 10 : maxKm);
   const hemat = Math.max(0, ongkirPeta - ongkirBaru);
   prev.style.background = '#ecfdf5'; prev.style.borderColor = '#6ee7b7'; prev.style.color = '#065f46';
-  prev.innerHTML = `✅ Ongkir Baru: <b>Rp ${ongkirBaru.toLocaleString('id-ID')}</b> (${val} km)${hemat > 0 ? ` — Customer hemat <b>Rp ${hemat.toLocaleString('id-ID')}</b> dari rute peta!` : ' (masih masuk tarif minimum Rp 10.000)'}`;
+  prev.innerHTML = `✅ Ongkir Baru: <b>Rp ${ongkirBaru.toLocaleString('id-ID')}</b> (${effKm} km${st.isPP ? ' PP 2x' : ''})${hemat > 0 ? ` — Customer hemat <b>Rp ${hemat.toLocaleString('id-ID')}</b>!` : ' (masuk tarif minimum Rp 10.000)'}`;
 }
 
 function terapkanJalanPintasKm() {
@@ -2778,27 +3165,33 @@ function terapkanJalanPintasKm() {
     return;
   }
   if (val >= maxKm) {
-    alert(`🔒 DITOLAK!\n\nJarak jalan pintas (${val} km) harus LEBIH KECIL dari jarak otomatis peta (${maxKm} km).\n\nSistem mengunci batas atas agar ongkir tidak bisa dinaikkan melebihi peta.`);
+    alert(`🔒 DITOLAK!\n\nJarak jalan pintas (${val} km) harus LEBIH KECIL dari jarak otomatis peta (${maxKm} km).`);
     return;
   }
 
   st.shortcutKm = val;
+  st.manualKm = false;
+  const effKm = st.isPP ? Math.round(val * 2 * 10) / 10 : val;
   const inp = getInputJarakElByService(svc);
-  if (inp) inp.value = String(val);
+  if (inp) inp.value = String(effKm);
+  perbaruiBadgeKmMode(svc);
   renderBoxRingkasanRute(svc);
   simpanDraftSesuaiService(svc);
   tutupModalShortcutKm();
-  showToastMessage(`🛣️ Jarak diturunkan ke ${val} km (Jalan Pintas)!`);
+  showToastMessage(`🛣️ Jarak diturunkan ke ${effKm} km (Jalan Pintas)!`);
 }
 
 function resetJalanPintasKm(serviceKey) {
   const st = routeStates[serviceKey];
   if (!st) return;
   st.shortcutKm = null;
-  if (st.lastRouteMeta && st.lastRouteMeta.totalKm && !st.manualKm) {
+  st.manualKm = false;
+  if (st.lastRouteMeta && st.lastRouteMeta.totalKm) {
+    const effKm = st.isPP ? Math.round(st.lastRouteMeta.totalKm * 2 * 10) / 10 : st.lastRouteMeta.totalKm;
     const inp = getInputJarakElByService(serviceKey);
-    if (inp) inp.value = String(st.lastRouteMeta.totalKm);
+    if (inp) inp.value = String(effKm);
   }
+  perbaruiBadgeKmMode(serviceKey);
   renderBoxRingkasanRute(serviceKey);
   simpanDraftSesuaiService(serviceKey);
   showToastMessage("↩️ Jarak dikembalikan ke hitungan peta otomatis");
@@ -2809,44 +3202,53 @@ function renderBoxRingkasanRute(serviceKey) {
   const st = routeStates[serviceKey];
   if (!box || !st) return;
   const meta = st.lastRouteMeta;
+  const inp = getInputJarakElByService(serviceKey);
+  const curValKm = parseAngkaKm(inp ? inp.value : '1') || 1;
   let infoHtml = '';
   let shortcutHtml = '';
+  let backAutoBtn = '';
 
   if (st.manualKm) {
-    infoHtml = `<div style="color:#fde047;">🚨 <b>MODE DARURAT JARAK MANUAL AKTIF</b><br>Digunakan karena GPS &amp; Peta gagal dimuat. Di nota akan tercetak label <b>[JARAK MANUAL]</b>.</div>`;
+    const ppLabel = st.isPP ? ' • Mode PP (2x)' : '';
+    infoHtml = `<div style="color:#fde047;">✏️ <b>JARAK MANUAL AKTIF (${curValKm} km${ppLabel})</b><br>Ongkir Manual: <b>Rp ${getOngkir(curValKm).toLocaleString('id-ID')}</b> — Di bill otomatis tercetak label <b>[JARAK MANUAL]</b>.</div>`;
+    if (meta && meta.totalKm) {
+      const autoKm = st.isPP ? Math.round(meta.totalKm * 2 * 10) / 10 : meta.totalKm;
+      backAutoBtn = `<button type="button" class="btn-shortcut-reset" onclick="kembalikanJarakKeOtomatis('${serviceKey}')">🧭 Gunakan Jarak Otomatis Peta (${autoKm} km)</button>`;
+    }
   } else if (meta && meta.totalKm) {
     const legDetail = (meta.legKms && meta.legKms.length > 1) ? ` (${meta.legKms.join(' km + ')} km)` : '';
     const estNote = meta.isEstimate ? ' <i>(Estimasi cadangan)</i>' : '';
-    const activeKm = (st.shortcutKm && st.shortcutKm < meta.totalKm) ? st.shortcutKm : meta.totalKm;
+    const baseKm = (st.shortcutKm && st.shortcutKm < meta.totalKm) ? st.shortcutKm : meta.totalKm;
+    const activeKm = st.isPP ? Math.round(baseKm * 2 * 10) / 10 : baseKm;
+    const ppBadgeText = st.isPP ? ` <b style="color:#fde047;">× 2 (PP = ${activeKm} km)</b>` : '';
 
-    infoHtml = `<div>🧭 <b>Rute Peta Otomatis:</b> <b style="color:#4ade80;">${meta.totalKm} km</b>${legDetail}${estNote}</div>
+    infoHtml = `<div>🧭 <b>Rute Peta Otomatis:</b> <b style="color:#4ade80;">${meta.totalKm} km</b>${legDetail}${ppBadgeText}${estNote}</div>
       <div style="font-size:9.5px; color:#bae6fd; margin-top:2px;">${escapeHtml(meta.chainText)} • Ongkir Aktif: <b>Rp ${getOngkir(activeKm).toLocaleString('id-ID')}</b></div>`;
 
     if (meta.isDetour && !st.shortcutKm) {
-      infoHtml += `<div class="detour-alert-box">⚠️ <b>Terindikasi Rute Memutar!</b> Peta menghitung <b>${meta.totalKm} km</b> padahal jarak garis lurus hanya <b>±${meta.straightKm} km</b>. Jika Anda bisa lewat gang/jalan pintas motor yang lebih dekat, tekan tombol <b>Jalan Pintas</b> di bawah agar ongkir adil untuk customer.</div>`;
+      infoHtml += `<div class="detour-alert-box">⚠️ <b>Terindikasi Rute Memutar!</b> Peta menghitung <b>${meta.totalKm} km</b> padahal jarak garis lurus hanya <b>±${meta.straightKm} km</b>. Gunakan tombol <b>Jalan Pintas</b> di bawah jika lewat gang motor lebih dekat.</div>`;
     }
 
     if (st.shortcutKm && st.shortcutKm < meta.totalKm) {
-      const hemat = Math.max(0, getOngkir(meta.totalKm) - getOngkir(st.shortcutKm));
+      const effShort = st.isPP ? Math.round(st.shortcutKm * 2 * 10) / 10 : st.shortcutKm;
+      const effPeta = st.isPP ? Math.round(meta.totalKm * 2 * 10) / 10 : meta.totalKm;
+      const hemat = Math.max(0, getOngkir(effPeta) - getOngkir(effShort));
       shortcutHtml = `
         <div class="shortcut-active-pill">
-          🛣️ <b>JALAN PINTAS AKTIF: ${st.shortcutKm} km</b> (turun dari ${meta.totalKm} km peta${hemat > 0 ? `, hemat Rp ${hemat.toLocaleString('id-ID')}` : ''})
+          🛣️ <b>JALAN PINTAS AKTIF: ${effShort} km</b> (turun dari ${effPeta} km peta${hemat > 0 ? `, hemat Rp ${hemat.toLocaleString('id-ID')}` : ''})
         </div>
         <button type="button" class="btn-shortcut-km" onclick="bukaModalShortcutKm('${serviceKey}')">✏️ Ubah Jarak Jalan Pintas</button>
-        <button type="button" class="btn-shortcut-reset" onclick="resetJalanPintasKm('${serviceKey}')">↩️ Pakai Jarak Peta Otomatis (${meta.totalKm} km)</button>
+        <button type="button" class="btn-shortcut-reset" onclick="resetJalanPintasKm('${serviceKey}')">↩️ Pakai Jarak Peta Otomatis (${effPeta} km)</button>
       `;
     } else if (meta.totalKm > 0.2) {
       shortcutHtml = `<button type="button" class="btn-shortcut-km" onclick="bukaModalShortcutKm('${serviceKey}')">🛣️ Lewat Jalan Pintas? (Turunkan KM)</button>`;
     }
   } else {
-    infoHtml = `<div>🧭 <b>Rute Otomatis:</b> Kunci titik GPS di setiap lokasi &amp; tujuan agar jarak &amp; link rute Google Maps terhitung otomatis.</div>`;
+    infoHtml = `<div>🧭 <b>Rute Otomatis / Manual:</b> Isi semua link lokasi (via GPS / Pilih di Peta / Tempel Link) agar jarak &amp; link rute Google Maps terhitung otomatis. Anda juga bisa langsung ketik angka KM manual di kolom bawah.</div>`;
   }
 
-  const showEmergencyBtn = !!emergencyManualKmUnlocked[serviceKey] || !!st.manualKm;
-  const btnHtml = showEmergencyBtn
-    ? `<button type="button" class="btn-manual-km-toggle" id="btnManualKm_${serviceKey}" onclick="toggleManualKmMode('${serviceKey}')">${st.manualKm ? '🔒 Kembali ke Jarak Otomatis' : '🚨 Mode Darurat: Input KM Manual'}</button>`
-    : '';
-  box.innerHTML = `${infoHtml}${shortcutHtml}${btnHtml}`;
+  box.innerHTML = `${infoHtml}${shortcutHtml}${backAutoBtn}`;
+  perbaruiBadgeKmMode(serviceKey);
 }
 
 function kumpulkanWaypointsService(serviceKey) {
@@ -2854,36 +3256,36 @@ function kumpulkanWaypointsService(serviceKey) {
   if (!st) return [];
   const pts = [];
   if (serviceKey === 'jastip') {
-    document.querySelectorAll('#jastipLokasi .lokasiBox').forEach((box, i) => {
+    const boxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
+    if (boxes.length === 0) return [];
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i];
       const lat = parseFloat(box.dataset.lat);
       const lng = parseFloat(box.dataset.lng);
-      if (!isNaN(lat) && !isNaN(lng)) {
-        const nama = (box.querySelector('.jNama') && box.querySelector('.jNama').value.trim()) || `Toko ${i + 1}`;
-        pts.push({ lat, lng, src: box.dataset.src || 'GPS', label: nama, shortLabel: `Lok ${i + 1}` });
-      }
-    });
-    if (st.dest && !isNaN(st.dest.lat) && !isNaN(st.dest.lng)) {
-      pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Customer', shortLabel: 'Customer' });
+      if (isNaN(lat) || isNaN(lng)) return [];
+      const nama = (box.querySelector('.jNama') && box.querySelector('.jNama').value.trim()) || `Toko ${i + 1}`;
+      pts.push({ lat, lng, src: box.dataset.src || 'GPS', label: nama, shortLabel: `Lok ${i + 1}` });
     }
+    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) return [];
+    pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Customer', shortLabel: 'Customer' });
   } else if (serviceKey === 'ambil') {
-    document.querySelectorAll('#ambilLokasi .lokasiBox').forEach((box, i) => {
+    const boxes = document.querySelectorAll('#ambilLokasi .lokasiBox');
+    if (boxes.length === 0) return [];
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i];
       const lat = parseFloat(box.dataset.lat);
       const lng = parseFloat(box.dataset.lng);
-      if (!isNaN(lat) && !isNaN(lng)) {
-        const nama = (box.querySelector('.aNama') && box.querySelector('.aNama').value.trim()) || `Ambil ${i + 1}`;
-        pts.push({ lat, lng, src: box.dataset.src || 'GPS', label: nama, shortLabel: `Ambil ${i + 1}` });
-      }
-    });
-    if (st.dest && !isNaN(st.dest.lat) && !isNaN(st.dest.lng)) {
-      pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Customer', shortLabel: 'Customer' });
+      if (isNaN(lat) || isNaN(lng)) return [];
+      const nama = (box.querySelector('.aNama') && box.querySelector('.aNama').value.trim()) || `Ambil ${i + 1}`;
+      pts.push({ lat, lng, src: box.dataset.src || 'GPS', label: nama, shortLabel: `Ambil ${i + 1}` });
     }
+    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) return [];
+    pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Customer', shortLabel: 'Customer' });
   } else if (serviceKey === 'ojek' || serviceKey === 'custom') {
-    if (st.pickup && !isNaN(st.pickup.lat) && !isNaN(st.pickup.lng)) {
-      pts.push({ lat: st.pickup.lat, lng: st.pickup.lng, src: st.pickup.src || 'GPS', label: serviceKey === 'ojek' ? 'Jemput' : 'Lokasi Tugas', shortLabel: serviceKey === 'ojek' ? 'Jemput' : 'Awal' });
-    }
-    if (st.dest && !isNaN(st.dest.lat) && !isNaN(st.dest.lng)) {
-      pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Tujuan', shortLabel: 'Tujuan' });
-    }
+    if (!st.pickup || isNaN(st.pickup.lat) || isNaN(st.pickup.lng)) return [];
+    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) return [];
+    pts.push({ lat: st.pickup.lat, lng: st.pickup.lng, src: st.pickup.src || 'GPS', label: serviceKey === 'ojek' ? 'Jemput' : 'Lokasi Tugas', shortLabel: serviceKey === 'ojek' ? 'Jemput' : 'Awal' });
+    pts.push({ lat: st.dest.lat, lng: st.dest.lng, src: st.dest.src || 'PIN PETA', label: 'Tujuan', shortLabel: 'Tujuan' });
   }
   return pts;
 }
@@ -2905,9 +3307,11 @@ async function hitungRuteOtomatis(serviceKey) {
   if (res && st.shortcutKm && st.shortcutKm >= res.totalKm) {
     st.shortcutKm = null;
   }
-  if (res && !st.manualKm) {
+  if (res) {
+    st.manualKm = false;
     const inp = getInputJarakElByService(serviceKey);
-    const kmFinal = (st.shortcutKm && st.shortcutKm < res.totalKm) ? st.shortcutKm : res.totalKm;
+    const baseKm = (st.shortcutKm && st.shortcutKm < res.totalKm) ? st.shortcutKm : res.totalKm;
+    const kmFinal = st.isPP ? Math.round(baseKm * 2 * 10) / 10 : baseKm;
     if (inp) inp.value = String(kmFinal);
   }
   renderBoxRingkasanRute(serviceKey);
@@ -2930,29 +3334,43 @@ function terapkanKoordinatKeTarget(targetKey, lat, lng, src, label = '') {
     }
     return;
   }
-  const pt = { lat: Number(lat), lng: Number(lng), src: src || 'GPS', label: label || '' };
+  const autoLink = buatLinkGoogleMapsTitik(lat, lng);
+  const pt = { lat: Number(lat), lng: Number(lng), src: src || 'GPS', label: label || '', link: autoLink };
+
   if (targetKey === 'jastip_dest') {
     routeStates.jastip.dest = pt;
+    routeStates.jastip.destLink = autoLink;
+    setNilaiInputLink('linkInput_jastip_dest', autoLink);
     perbaruiLabelTitikService('jastip');
     hitungRuteOtomatis('jastip');
   } else if (targetKey === 'ambil_dest') {
     routeStates.ambil.dest = pt;
+    routeStates.ambil.destLink = autoLink;
+    setNilaiInputLink('linkInput_ambil_dest', autoLink);
     perbaruiLabelTitikService('ambil');
     hitungRuteOtomatis('ambil');
   } else if (targetKey === 'ojek_pickup') {
     routeStates.ojek.pickup = pt;
+    routeStates.ojek.pickupLink = autoLink;
+    setNilaiInputLink('linkInput_ojek_pickup', autoLink);
     perbaruiLabelTitikService('ojek');
     hitungRuteOtomatis('ojek');
   } else if (targetKey === 'ojek_dest') {
     routeStates.ojek.dest = pt;
+    routeStates.ojek.destLink = autoLink;
+    setNilaiInputLink('linkInput_ojek_dest', autoLink);
     perbaruiLabelTitikService('ojek');
     hitungRuteOtomatis('ojek');
   } else if (targetKey === 'custom_pickup') {
     routeStates.custom.pickup = pt;
+    routeStates.custom.pickupLink = autoLink;
+    setNilaiInputLink('linkInput_custom_pickup', autoLink);
     perbaruiLabelTitikService('custom');
     hitungRuteOtomatis('custom');
   } else if (targetKey === 'custom_dest') {
     routeStates.custom.dest = pt;
+    routeStates.custom.destLink = autoLink;
+    setNilaiInputLink('linkInput_custom_dest', autoLink);
     perbaruiLabelTitikService('custom');
     hitungRuteOtomatis('custom');
   } else if (targetKey.startsWith('jastip_loc_')) {
@@ -2962,8 +3380,10 @@ function terapkanKoordinatKeTarget(targetKey, lat, lng, src, label = '') {
       box.dataset.lat = String(pt.lat);
       box.dataset.lng = String(pt.lng);
       box.dataset.src = pt.src;
+      box.dataset.link = autoLink;
+      setNilaiInputLink('linkInput_jastip_loc_' + lid, autoLink);
       const stEl = document.getElementById('jlok-status-' + lid);
-      if (stEl) { stEl.innerText = formatPointPillText(pt); stEl.classList.add('locked'); }
+      if (stEl) { stEl.innerText = formatPointPillText(pt, '', autoLink); stEl.classList.add('locked'); }
       hitungRuteOtomatis('jastip');
     }
   } else if (targetKey.startsWith('ambil_loc_')) {
@@ -2973,14 +3393,18 @@ function terapkanKoordinatKeTarget(targetKey, lat, lng, src, label = '') {
       box.dataset.lat = String(pt.lat);
       box.dataset.lng = String(pt.lng);
       box.dataset.src = pt.src;
+      box.dataset.link = autoLink;
+      setNilaiInputLink('linkInput_ambil_loc_' + lid, autoLink);
       const stEl = document.getElementById('alok-status-' + lid);
-      if (stEl) { stEl.innerText = formatPointPillText(pt); stEl.classList.add('locked'); }
+      if (stEl) { stEl.innerText = formatPointPillText(pt, '', autoLink); stEl.classList.add('locked'); }
       hitungRuteOtomatis('ambil');
     }
   } else if (targetKey === 'susulan_loc') {
     susulanPointCoord = pt;
+    susulanPointLink = autoLink;
+    setNilaiInputLink('linkInput_susulan_loc', autoLink);
     const el = document.getElementById('lblSusulanLocStatus');
-    if (el) { el.innerText = formatPointPillText(pt); el.classList.add('locked'); }
+    if (el) { el.innerText = formatPointPillText(pt, '', autoLink); el.classList.add('locked'); }
     if (typeof hitungUlangRuteSusulan === 'function') hitungUlangRuteSusulan();
   }
 }
@@ -2993,11 +3417,10 @@ function kunciTitikGpsLangsung(targetKey) {
       const lng = Number(pos.coords.longitude.toFixed(6));
       drvLastGpsPos = { lat, lng, acc: Math.round(pos.coords.accuracy || 20) };
       terapkanKoordinatKeTarget(targetKey, lat, lng, 'GPS', '');
-      showToastMessage("✅ Titik GPS asli berhasil dikunci!");
+      showToastMessage("✅ Titik GPS & link Google Maps otomatis terisi!");
     },
     () => {
-      bukaKunciPetaManualUntukSlot(targetKey);
-      showToastMessage("⚠️ GPS gagal/lemah — Peta Manual dibuka sebagai cadangan");
+      showToastMessage("⚠️ GPS gagal/lemah — silakan pilih titik di peta atau tempel link Google Maps");
       bukaMapPickerUntuk(targetKey);
     }
   );
@@ -3127,46 +3550,13 @@ function pilihHasilCariPetaDrv(lat, lng, label) {
   showToastMessage("📍 Peta diarahkan! Ketuk 'Gunakan titik' untuk konfirmasi");
 }
 
-function tampilkanOpsiDaruratDiPetaJikaError() {
-  const svc = getServiceKeyFromTarget(activeMapPickerTarget);
-  if (!svc) return;
-  bukaKunciDaruratManualKm(svc);
-  const listEl = document.getElementById('drvLocResultsList');
-  if (listEl && !document.getElementById('btnEmergencyMapFail')) {
-    listEl.insertAdjacentHTML('afterbegin', `
-      <button type="button" id="btnEmergencyMapFail" class="loc-action-row" style="background:#fef2f2;" onclick="aktifkanModeDaruratDariPetaError('${svc}')">
-        <span class="loc-action-ico" style="background:#dc2626;">🚨</span>
-        <div style="flex:1; min-width:0;">
-          <div style="font-size:13.5px; font-weight:800; color:#991b1b;">Peta &amp; GPS Gagal Dimuat?</div>
-          <div style="font-size:11.5px; color:#b91c1c; margin-top:2px;">Ketuk di sini untuk mengaktifkan Mode Darurat Input KM Manual</div>
-        </div>
-      </button>
-    `);
-  }
-}
-
-function aktifkanModeDaruratDariPetaError(svc) {
-  tutupMapPicker();
-  bukaKunciDaruratManualKm(svc);
-  if (routeStates[svc] && !routeStates[svc].manualKm) {
-    toggleManualKmMode(svc);
-  }
-}
-
 function bukaMapPickerUntuk(targetKey) {
   if (typeof tutupPanelChatBawahDriver === 'function') tutupPanelChatBawahDriver();
-  const svcKey = getServiceKeyFromTarget(targetKey);
   if (typeof L === 'undefined') {
-    if (svcKey) {
-      bukaKunciDaruratManualKm(svcKey);
-      alert("⚠️ Peta gagal dimuat karena koneksi internet bermasalah.\n\nTombol 🚨 Mode Darurat Input KM Manual sekarang sudah dibuka di bawah form.");
-    } else {
-      alert("⚠️ Peta gagal dimuat karena koneksi internet lambat. Periksa sinyal Anda.");
-    }
+    alert("⚠️ Peta gagal dimuat karena koneksi internet lambat. Anda tetap bisa menempel link Google Maps langsung di kolom lokasi.");
     return;
   }
   activeMapPickerTarget = targetKey;
-  drvMapTileErrorCount = 0;
   const initPt = getKoordinatAwalUntukTarget(targetKey);
   const sudahAdaTitik =
     (targetKey === 'jastip_dest' && !!(routeStates.jastip.dest && routeStates.jastip.dest.lat)) ||
@@ -3209,12 +3599,6 @@ function bukaMapPickerUntuk(targetKey) {
       drvMapSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=id&x={x}&y={y}&z={z}', {
         maxZoom: 20, attribution: '© Google Satellite'
       });
-      const onTileErr = () => {
-        drvMapTileErrorCount++;
-        if (drvMapTileErrorCount >= 4) tampilkanOpsiDaruratDiPetaJikaError();
-      };
-      drvMapRoadLayer.on('tileerror', onTileErr);
-      drvMapSatLayer.on('tileerror', onTileErr);
       drvMapRoadLayer.addTo(leafletMapInst);
       leafletMapInst.on('move', () => {
         const c = leafletMapInst.getCenter();
@@ -3293,23 +3677,23 @@ function simpanTitikDariMapPicker() {
   const target = activeMapPickerTarget;
   terapkanKoordinatKeTarget(target, pendingMapLat, pendingMapLng, 'PIN PETA', drvPendingAddrLabel);
   tutupMapPicker();
-  if (target !== 'chat_shareloc') showToastMessage("✅ Titik peta disimpan & jarak diperbarui!");
+  if (target !== 'chat_shareloc') showToastMessage("✅ Titik peta & link Google Maps otomatis disimpan!");
 }
 
 function cariTitikLokasiCustomerDariChat() {
   if (activeChatOrder && activeChatOrder.customerLocation && activeChatOrder.customerLocation.lat && activeChatOrder.customerLocation.lng) {
-    return {
-      lat: parseFloat(activeChatOrder.customerLocation.lat),
-      lng: parseFloat(activeChatOrder.customerLocation.lng),
-      src: 'SHARELOC'
-    };
+    const lat = parseFloat(activeChatOrder.customerLocation.lat);
+    const lng = parseFloat(activeChatOrder.customerLocation.lng);
+    return { lat, lng, src: 'SHARELOC', link: buatLinkGoogleMapsTitik(lat, lng) };
   }
   if (typeof activeRoomMessagesMap === 'object' && activeRoomMessagesMap) {
     const custLocMsgs = Object.values(activeRoomMessagesMap)
       .filter(m => m && m.sender === 'customer' && m.mediaType === 'location' && m.lat && m.lng)
       .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     if (custLocMsgs.length > 0) {
-      return { lat: parseFloat(custLocMsgs[0].lat), lng: parseFloat(custLocMsgs[0].lng), src: 'SHARELOC' };
+      const lat = parseFloat(custLocMsgs[0].lat);
+      const lng = parseFloat(custLocMsgs[0].lng);
+      return { lat, lng, src: 'SHARELOC', link: buatLinkGoogleMapsTitik(lat, lng) };
     }
   }
   return null;
@@ -3317,11 +3701,9 @@ function cariTitikLokasiCustomerDariChat() {
 
 function cariTitikTujuanCustomerDariChat() {
   if (activeChatOrder && activeChatOrder.customerDestLocation && activeChatOrder.customerDestLocation.lat && activeChatOrder.customerDestLocation.lng) {
-    return {
-      lat: parseFloat(activeChatOrder.customerDestLocation.lat),
-      lng: parseFloat(activeChatOrder.customerDestLocation.lng),
-      src: 'SHARELOC'
-    };
+    const lat = parseFloat(activeChatOrder.customerDestLocation.lat);
+    const lng = parseFloat(activeChatOrder.customerDestLocation.lng);
+    return { lat, lng, src: 'SHARELOC', link: buatLinkGoogleMapsTitik(lat, lng) };
   }
   return null;
 }
@@ -3332,24 +3714,27 @@ function isiOtomatisTitikCustomerUntukForm(serviceKey) {
   let updated = false;
 
   if (serviceKey === 'jastip' || serviceKey === 'ambil') {
-    if (ptMain && !isNaN(ptMain.lat) && !isNaN(ptMain.lng) && !routeStates[serviceKey].dest) {
+    if (ptMain && !isNaN(ptMain.lat) && !isNaN(ptMain.lng) && !routeStates[serviceKey].dest && !routeStates[serviceKey].destLink) {
       routeStates[serviceKey].dest = ptMain;
+      routeStates[serviceKey].destLink = ptMain.link;
       updated = true;
     }
   } else if (serviceKey === 'ojek' || serviceKey === 'custom') {
-    if (ptMain && !isNaN(ptMain.lat) && !isNaN(ptMain.lng) && !routeStates[serviceKey].pickup) {
+    if (ptMain && !isNaN(ptMain.lat) && !isNaN(ptMain.lng) && !routeStates[serviceKey].pickup && !routeStates[serviceKey].pickupLink) {
       routeStates[serviceKey].pickup = ptMain;
+      routeStates[serviceKey].pickupLink = ptMain.link;
       updated = true;
     }
-    if (ptDest && !isNaN(ptDest.lat) && !isNaN(ptDest.lng) && !routeStates[serviceKey].dest) {
+    if (ptDest && !isNaN(ptDest.lat) && !isNaN(ptDest.lng) && !routeStates[serviceKey].dest && !routeStates[serviceKey].destLink) {
       routeStates[serviceKey].dest = ptDest;
+      routeStates[serviceKey].destLink = ptDest.link;
       updated = true;
     }
   }
   if (updated) {
     perbaruiLabelTitikService(serviceKey);
     hitungRuteOtomatis(serviceKey);
-    showToastMessage("📍 Titik lokasi customer otomatis terisi dari chat!");
+    showToastMessage("📍 Link lokasi customer otomatis terisi dari chat!");
   }
 }
 
@@ -3522,7 +3907,6 @@ function deteksiLokasiGpsDriver(tampilkanNotif = false) {
     }
   );
 }
-
 /* PASANG MANIFEST & IKON LAYAR DEPAN MENGGUNAKAN LOGO ASLI NEXT LEVEL */
 function pasangIkonDanManifestNextLevel() {
   try {
@@ -3670,7 +4054,6 @@ function getFeeTierNew2(h, q) {
   return per * q;
 }
 
-/* Distribusi fee satu grup ke setiap baris produk TANPA selisih pembulatan Rp 1 */
 function distribusiFeeGrupKeList(listItems, feeGrupTotal) {
   const totalQty = listItems.reduce((acc, it) => acc + it.q, 0);
   if (totalQty <= 0 || feeGrupTotal <= 0) {
@@ -4245,6 +4628,7 @@ function simpanDriver() {
   document.getElementById('formCard').classList.add('hidden'); document.getElementById('haloBox').classList.remove('hidden'); document.getElementById('haloName').innerText = driverData.driver; document.getElementById('haloNrp').innerText = savedNrp;
   perbaruiTampilanTopikNtfyHome(); updateFinancialDashboard(); alert("✅ Data driver & LOT berhasil disimpan!");
 }
+
 function toggleDrawer() { document.getElementById('drawer').classList.toggle('open'); }
 const BILL_LOCK_PAGES = ['jastip', 'ojek', 'ambil', 'custom'];
 const SETORAN_LOCK_LIMIT = 50000;
@@ -4534,7 +4918,6 @@ function putarSiklusAlarm() {
     }
   }, durasiTotalSirineMs + 60);
 }
-
 /* ==================== MENU TITIK TIGA INBOX & HELPERS ==================== */
 function toggleDrvInboxMenu() {
   const m = document.getElementById('drvInboxDropdown');
@@ -5946,6 +6329,7 @@ function tanganiSinyalCallDiDriver(orderId, callData) {
     showToastMessage('📵 Panggilan berakhir');
   }
 }
+
 /* ==================== TOKEN RESET T & PANEL OWNER ==================== */
 function bukaModalResetT() {
   const now = Date.now();
@@ -6308,8 +6692,7 @@ function ambilOrderanMock(title, incDriver, poinFee) {
   updateFinancialDashboard();
   alert(`Pesanan "${title}" berhasil diambil!`);
 }
-
-/* ==================== SIMPAN & PULIHKAN FORM + VALIDASI LOKASI URUT, GPS-DULU & JALAN PINTAS ==================== */
+/* ==================== SIMPAN & PULIHKAN FORM + VALIDASI LINK MAPS WAJIB & MODE PP ==================== */
 function simpanDraftSesuaiService(serviceKey) {
   if (serviceKey === 'jastip') saveJastipState();
   else if (serviceKey === 'ojek') saveOjekState();
@@ -6317,24 +6700,39 @@ function simpanDraftSesuaiService(serviceKey) {
   else if (serviceKey === 'custom') saveCustomState();
 }
 
+function getLinkLokasiDariBox(box, inputId) {
+  const inp = document.getElementById(inputId);
+  const fromInp = inp ? inp.value.trim() : '';
+  const fromDs = (box && box.dataset && box.dataset.link) ? box.dataset.link.trim() : '';
+  if (fromInp) return ekstrakLinkPertamaDariTeks(fromInp);
+  if (fromDs) return ekstrakLinkPertamaDariTeks(fromDs);
+  if (box && box.dataset.lat && box.dataset.lng) {
+    return buatLinkGoogleMapsTitik(parseFloat(box.dataset.lat), parseFloat(box.dataset.lng));
+  }
+  return '';
+}
+
 function saveJastipState() {
   const lokasiData = [];
   document.querySelectorAll('#jastipLokasi .lokasiBox').forEach(box => {
-    const toko = box.querySelector('.jNama').value || '';
+    const lid = box.id.replace('jlok-', '');
+    const toko = box.querySelector('.jNama')?.value || '';
+    const linkVal = getLinkLokasiDariBox(box, 'linkInput_jastip_loc_' + lid);
     const prods = [];
     box.querySelectorAll('.prodCardBox').forEach(r => {
       prods.push({
-        nama: r.querySelector('.dNama').value || '',
-        jml: r.querySelector('.dJml').value || '1',
-        harga: r.querySelector('.dHarga').value || '0',
+        nama: r.querySelector('.dNama')?.value || '',
+        jml: r.querySelector('.dJml')?.value || '1',
+        harga: r.querySelector('.dHarga')?.value || '0',
         rawFee: (r.querySelector('.feeVal') ? r.querySelector('.feeVal').getAttribute('data-fee') : '0')
       });
     });
-    lokasiData.push({ toko, prods, lat: box.dataset.lat || '', lng: box.dataset.lng || '', src: box.dataset.src || '' });
+    lokasiData.push({ toko, prods, lat: box.dataset.lat || '', lng: box.dataset.lng || '', src: box.dataset.src || '', link: linkVal });
   });
   localStorage.setItem('nl_jastip_draft', JSON.stringify({
     lokasi: lokasiData,
     dest: routeStates.jastip.dest || null,
+    destLink: routeStates.jastip.destLink || (document.getElementById('linkInput_jastip_dest')?.value.trim() || ''),
     manualKm: !!routeStates.jastip.manualKm,
     shortcutKm: routeStates.jastip.shortcutKm || null,
     lastRouteMeta: routeStates.jastip.lastRouteMeta || null,
@@ -6350,26 +6748,31 @@ function restoreJastipState() {
   try {
     const data = JSON.parse(raw); if (!data.lokasi || data.lokasi.length === 0) return false;
     routeStates.jastip.dest = data.dest || null;
+    routeStates.jastip.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
     routeStates.jastip.manualKm = !!data.manualKm;
     routeStates.jastip.shortcutKm = data.shortcutKm || null;
     routeStates.jastip.lastRouteMeta = data.lastRouteMeta || null;
-    if (routeStates.jastip.manualKm) emergencyManualKmUnlocked.jastip = true;
     document.getElementById('jastipLokasi').innerHTML = ''; jastipId = 0;
     data.lokasi.forEach(lok => {
       jastipId++; const lid = jastipId;
       const slotKey = 'jastip_loc_' + lid;
       const div = document.createElement('div'); div.className = 'lokasiBox'; div.id = 'jlok-' + lid;
-      if (lok.lat && lok.lng) { div.dataset.lat = lok.lat; div.dataset.lng = lok.lng; div.dataset.src = lok.src || 'GPS'; }
       const ptObj = (lok.lat && lok.lng) ? { lat: parseFloat(lok.lat), lng: parseFloat(lok.lng), src: lok.src || 'GPS' } : null;
-      const mapUnlocked = !!gpsFailedSlots[slotKey] || (ptObj && ptObj.src === 'PIN PETA');
-      if (mapUnlocked) gpsFailedSlots[slotKey] = true;
+      const lokLink = lok.link || (ptObj ? buatLinkGoogleMapsTitik(ptObj.lat, ptObj.lng) : '');
+      if (lok.lat && lok.lng) { div.dataset.lat = lok.lat; div.dataset.lng = lok.lng; div.dataset.src = lok.src || 'GPS'; }
+      if (lokLink) div.dataset.link = lokLink;
+      const hasValid = !!ptObj || isLinkGoogleMapsValid(lokLink);
       div.innerHTML = `<div class="flex justify-between items-center mb-2"><b class="text-yellow-400 text-xs">LOKASI ${lid}</b>${lid > 1 ? `<button class="btn-sm bg-transparent text-red-300 border-red-300" onclick="document.getElementById('jlok-${lid}').remove(); hitungRuteOtomatis('jastip'); saveJastipState();">HAPUS</button>` : ''}</div>
       <div class="field mb-1"><label>NAMA WARUNG / TOKO</label><input class="jNama" value="${escapeHtml(lok.toko)}" oninput="saveJastipState()"></div>
       <div class="loc-pin-bar">
         <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Kunci GPS di Toko</button>
-        <button type="button" class="btn-loc-map ${mapUnlocked ? '' : 'map-locked'}" id="btnMap_${slotKey}" onclick="bukaMapPickerJikaDiizinkan('${slotKey}')">${mapUnlocked ? '🗺️ Pilih di Peta' : '🔒 Pilih di Peta'}</button>
+        <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Pilih di Peta</button>
       </div>
-      <div class="loc-status-pill ${ptObj ? 'locked' : ''}" id="jlok-status-${lid}">${formatPointPillText(ptObj, 'Wajib tekan Kunci GPS saat tiba di toko')}</div>
+      <div class="loc-link-wrap">
+        <input type="url" class="loc-link-input ${hasValid ? 'has-link' : ''}" id="linkInput_${slotKey}" value="${escapeHtml(lokLink)}" placeholder="Tempel link Google Maps toko ini (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+        <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+      </div>
+      <div class="loc-status-pill ${hasValid ? 'locked' : ''}" id="jlok-status-${lid}">${formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci lokasi toko', lokLink)}</div>
       <div id="jprod-${lid}"></div><button class="btn-sm mt-2" onclick="addJastipProduk(${lid})">+ DESKRIPSI PRODUK</button>`;
       document.getElementById('jastipLokasi').appendChild(div); const pbox = div.querySelector('#jprod-' + lid);
       if (lok.prods && lok.prods.length > 0) {
@@ -6387,9 +6790,8 @@ function restoreJastipState() {
     });
     const jInp = document.getElementById('jJarak');
     if (jInp) {
-      jInp.value = routeStates.jastip.shortcutKm ? String(routeStates.jastip.shortcutKm) : (data.jarak || '1');
-      jInp.readOnly = !routeStates.jastip.manualKm;
-      jInp.style.background = routeStates.jastip.manualKm ? '#ffffff' : '#fff3cd';
+      jInp.value = routeStates.jastip.manualKm ? (data.jarak || '1') : (routeStates.jastip.shortcutKm ? String(routeStates.jastip.shortcutKm) : (data.jarak || '1'));
+      jInp.readOnly = false;
     }
     if (document.getElementById('jTunggu')) document.getElementById('jTunggu').value = data.tunggu || '0';
     if (document.getElementById('jParkir')) document.getElementById('jParkir').value = data.parkir || '0';
@@ -6403,16 +6805,21 @@ function restoreJastipState() {
 function saveAmbilState() {
   const loks = [];
   document.querySelectorAll('#ambilLokasi .lokasiBox').forEach(box => {
+    const lid = box.id.replace('alok-', '');
     loks.push({
       nama: box.querySelector('.aNama') ? box.querySelector('.aNama').value : '',
       lat: box.dataset.lat || '',
       lng: box.dataset.lng || '',
-      src: box.dataset.src || ''
+      src: box.dataset.src || '',
+      link: getLinkLokasiDariBox(box, 'linkInput_ambil_loc_' + lid)
     });
   });
   localStorage.setItem('nl_ambil_draft', JSON.stringify({
     lokasi: loks,
     dest: routeStates.ambil.dest || null,
+    destLink: routeStates.ambil.destLink || (document.getElementById('linkInput_ambil_dest')?.value.trim() || ''),
+    isPP: !!routeStates.ambil.isPP,
+    keterangan: document.getElementById('aKeterangan') ? document.getElementById('aKeterangan').value : '',
     manualKm: !!routeStates.ambil.manualKm,
     shortcutKm: routeStates.ambil.shortcutKm || null,
     lastRouteMeta: routeStates.ambil.lastRouteMeta || null,
@@ -6426,10 +6833,11 @@ function restoreAmbilState() {
   try {
     const data = JSON.parse(raw); if (!data.lokasi || data.lokasi.length === 0) return false;
     routeStates.ambil.dest = data.dest || null;
+    routeStates.ambil.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
+    routeStates.ambil.isPP = !!data.isPP;
     routeStates.ambil.manualKm = !!data.manualKm;
     routeStates.ambil.shortcutKm = data.shortcutKm || null;
     routeStates.ambil.lastRouteMeta = data.lastRouteMeta || null;
-    if (routeStates.ambil.manualKm) emergencyManualKmUnlocked.ambil = true;
     document.getElementById('ambilLokasi').innerHTML = ''; ambilId = 0;
     data.lokasi.forEach(item => {
       ambilId++; const lid = ambilId;
@@ -6439,26 +6847,31 @@ function restoreAmbilState() {
       const lng = typeof item === 'object' ? (item.lng || '') : '';
       const src = typeof item === 'object' ? (item.src || 'GPS') : '';
       const ptObj = (lat && lng) ? { lat: parseFloat(lat), lng: parseFloat(lng), src } : null;
-      const mapUnlocked = !!gpsFailedSlots[slotKey] || (ptObj && ptObj.src === 'PIN PETA');
-      if (mapUnlocked) gpsFailedSlots[slotKey] = true;
+      const lokLink = (typeof item === 'object' && item.link) ? item.link : (ptObj ? buatLinkGoogleMapsTitik(ptObj.lat, ptObj.lng) : '');
+      const hasValid = !!ptObj || isLinkGoogleMapsValid(lokLink);
       const div = document.createElement('div'); div.className = 'lokasiBox'; div.id = 'alok-' + lid;
       if (lat && lng) { div.dataset.lat = lat; div.dataset.lng = lng; div.dataset.src = src; }
+      if (lokLink) div.dataset.link = lokLink;
       div.innerHTML = `<div class="flex justify-between items-center mb-1"><b class="text-yellow-400 text-xs">LOKASI AMBIL ${lid}</b>${lid > 1 ? `<button class="btn-sm bg-transparent text-red-300 border-red-300" onclick="document.getElementById('alok-${lid}').remove(); hitungRuteOtomatis('ambil'); saveAmbilState();">HAPUS</button>` : ''}</div>
-      <div class="field"><label>KETERANGAN BARANG & LOKASI</label><input class="aNama" value="${escapeHtml(lokNama)}" oninput="saveAmbilState()"></div>
+      <div class="field"><label>KETERANGAN BARANG &amp; LOKASI</label><input class="aNama" value="${escapeHtml(lokNama)}" oninput="saveAmbilState()"></div>
       <div class="loc-pin-bar">
         <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Kunci GPS di Lokasi</button>
-        <button type="button" class="btn-loc-map ${mapUnlocked ? '' : 'map-locked'}" id="btnMap_${slotKey}" onclick="bukaMapPickerJikaDiizinkan('${slotKey}')">${mapUnlocked ? '🗺️ Pilih di Peta' : '🔒 Pilih di Peta'}</button>
+        <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Pilih di Peta</button>
       </div>
-      <div class="loc-status-pill ${ptObj ? 'locked' : ''}" id="alok-status-${lid}">${formatPointPillText(ptObj, 'Wajib tekan Kunci GPS saat tiba di titik ambil')}</div>`;
+      <div class="loc-link-wrap">
+        <input type="url" class="loc-link-input ${hasValid ? 'has-link' : ''}" id="linkInput_${slotKey}" value="${escapeHtml(lokLink)}" placeholder="Tempel link Google Maps titik ambil (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+        <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+      </div>
+      <div class="loc-status-pill ${hasValid ? 'locked' : ''}" id="alok-status-${lid}">${formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci titik ambil', lokLink)}</div>`;
       document.getElementById('ambilLokasi').appendChild(div);
     });
     const aInp = document.getElementById('aJarak');
     if (aInp) {
-      aInp.value = routeStates.ambil.shortcutKm ? String(routeStates.ambil.shortcutKm) : (data.jarak || '1');
-      aInp.readOnly = !routeStates.ambil.manualKm;
-      aInp.style.background = routeStates.ambil.manualKm ? '#ffffff' : '#fff3cd';
+      aInp.value = routeStates.ambil.manualKm ? (data.jarak || '1') : (data.jarak || '1');
+      aInp.readOnly = false;
     }
     if (document.getElementById('aParkir')) document.getElementById('aParkir').value = data.parkir || '0';
+    if (document.getElementById('aKeterangan')) document.getElementById('aKeterangan').value = data.keterangan || '';
     perbaruiLabelTitikService('ambil');
     renderBoxRingkasanRute('ambil');
     return true;
@@ -6466,11 +6879,13 @@ function restoreAmbilState() {
 }
 
 function addAmbilLokasi(skipCheck = false) {
-  if (!skipCheck && !routeStates.ambil.manualKm) {
+  if (!skipCheck) {
     const existing = document.querySelectorAll('#ambilLokasi .lokasiBox');
     for (let i = 0; i < existing.length; i++) {
-      if (!existing[i].dataset.lat || !existing[i].dataset.lng) {
-        alert(`⚠️ LOKASI AMBIL ${i + 1} BELUM DIKUNCI!\n\nKunci titik lokasi di Lokasi Ambil ${i + 1} terlebih dahulu (GPS otomatis atau Peta jika GPS gagal) sebelum menambahkan lokasi berikutnya.`);
+      const lid = existing[i].id.replace('alok-', '');
+      const lnk = getLinkLokasiDariBox(existing[i], 'linkInput_ambil_loc_' + lid);
+      if (!isLinkGoogleMapsValid(lnk)) {
+        alert(`⚠️ LINK GOOGLE MAPS LOKASI AMBIL ${i + 1} MASIH KOSONG!\n\nIsi dulu lokasi ambil ${i + 1} (GPS / Pilih di Peta / Tempel Link) sebelum menambahkan lokasi berikutnya.`);
         return;
       }
     }
@@ -6478,12 +6893,16 @@ function addAmbilLokasi(skipCheck = false) {
   ambilId++; const lid = ambilId; const slotKey = 'ambil_loc_' + lid;
   const box = document.getElementById('ambilLokasi'); const div = document.createElement('div'); div.className = 'lokasiBox'; div.id = 'alok-' + lid;
   div.innerHTML = `<div class="flex justify-between items-center mb-1"><b class="text-yellow-400 text-xs">LOKASI AMBIL ${lid}</b>${lid > 1 ? `<button class="btn-sm bg-transparent text-red-300 border-red-300" onclick="document.getElementById('alok-${lid}').remove(); hitungRuteOtomatis('ambil'); saveAmbilState();">HAPUS</button>` : ''}</div>
-  <div class="field"><label>KETERANGAN BARANG & LOKASI</label><input class="aNama" value="Lokasi Pengambilan ${lid}" oninput="saveAmbilState()"></div>
+  <div class="field"><label>KETERANGAN BARANG &amp; LOKASI</label><input class="aNama" value="Lokasi Pengambilan ${lid}" oninput="saveAmbilState()"></div>
   <div class="loc-pin-bar">
     <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Kunci GPS di Lokasi</button>
-    <button type="button" class="btn-loc-map map-locked" id="btnMap_${slotKey}" onclick="bukaMapPickerJikaDiizinkan('${slotKey}')">🔒 Pilih di Peta</button>
+    <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Pilih di Peta</button>
   </div>
-  <div class="loc-status-pill" id="alok-status-${lid}">⚠️ Wajib tekan Kunci GPS saat tiba di titik ambil</div>`;
+  <div class="loc-link-wrap">
+    <input type="url" class="loc-link-input" id="linkInput_${slotKey}" placeholder="Tempel link Google Maps titik ambil (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+    <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+  </div>
+  <div class="loc-status-pill" id="alok-status-${lid}">⚠️ Wajib isi link Google Maps / kunci titik ambil</div>`;
   box.appendChild(div); saveAmbilState();
 }
 
@@ -6491,7 +6910,11 @@ function saveOjekState() {
   localStorage.setItem('nl_ojek_draft', JSON.stringify({
     jarak: document.getElementById('oJarak') ? document.getElementById('oJarak').value : '1',
     pickup: routeStates.ojek.pickup || null,
+    pickupLink: routeStates.ojek.pickupLink || (document.getElementById('linkInput_ojek_pickup')?.value.trim() || ''),
     dest: routeStates.ojek.dest || null,
+    destLink: routeStates.ojek.destLink || (document.getElementById('linkInput_ojek_dest')?.value.trim() || ''),
+    isPP: !!routeStates.ojek.isPP,
+    keterangan: document.getElementById('oKeterangan') ? document.getElementById('oKeterangan').value : '',
     manualKm: !!routeStates.ojek.manualKm,
     shortcutKm: routeStates.ojek.shortcutKm || null,
     lastRouteMeta: routeStates.ojek.lastRouteMeta || null
@@ -6503,17 +6926,19 @@ function restoreOjekState() {
   try {
     const data = JSON.parse(raw);
     routeStates.ojek.pickup = data.pickup || null;
+    routeStates.ojek.pickupLink = data.pickupLink || (data.pickup ? buatLinkGoogleMapsTitik(data.pickup.lat, data.pickup.lng) : '');
     routeStates.ojek.dest = data.dest || null;
+    routeStates.ojek.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
+    routeStates.ojek.isPP = !!data.isPP;
     routeStates.ojek.manualKm = !!data.manualKm;
     routeStates.ojek.shortcutKm = data.shortcutKm || null;
     routeStates.ojek.lastRouteMeta = data.lastRouteMeta || null;
-    if (routeStates.ojek.manualKm) emergencyManualKmUnlocked.ojek = true;
     const oInp = document.getElementById('oJarak');
     if (oInp) {
-      oInp.value = routeStates.ojek.shortcutKm ? String(routeStates.ojek.shortcutKm) : (data.jarak || '1');
-      oInp.readOnly = !routeStates.ojek.manualKm;
-      oInp.style.background = routeStates.ojek.manualKm ? '#ffffff' : '#fff3cd';
+      oInp.value = data.jarak || '1';
+      oInp.readOnly = false;
     }
+    if (document.getElementById('oKeterangan')) document.getElementById('oKeterangan').value = data.keterangan || '';
     perbaruiLabelTitikService('ojek');
     renderBoxRingkasanRute('ojek');
     return true;
@@ -6528,7 +6953,11 @@ function saveCustomState() {
     parkir: document.getElementById('cParkir') ? document.getElementById('cParkir').value : '0',
     tunggu: document.getElementById('cTunggu') ? document.getElementById('cTunggu').value : '0',
     pickup: routeStates.custom.pickup || null,
+    pickupLink: routeStates.custom.pickupLink || (document.getElementById('linkInput_custom_pickup')?.value.trim() || ''),
     dest: routeStates.custom.dest || null,
+    destLink: routeStates.custom.destLink || (document.getElementById('linkInput_custom_dest')?.value.trim() || ''),
+    isPP: !!routeStates.custom.isPP,
+    keterangan: document.getElementById('cKeterangan') ? document.getElementById('cKeterangan').value : '',
     manualKm: !!routeStates.custom.manualKm,
     shortcutKm: routeStates.custom.shortcutKm || null,
     lastRouteMeta: routeStates.custom.lastRouteMeta || null
@@ -6540,17 +6969,19 @@ function restoreCustomState() {
   try {
     const data = JSON.parse(raw);
     routeStates.custom.pickup = data.pickup || null;
+    routeStates.custom.pickupLink = data.pickupLink || (data.pickup ? buatLinkGoogleMapsTitik(data.pickup.lat, data.pickup.lng) : '');
     routeStates.custom.dest = data.dest || null;
+    routeStates.custom.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
+    routeStates.custom.isPP = !!data.isPP;
     routeStates.custom.manualKm = !!data.manualKm;
     routeStates.custom.shortcutKm = data.shortcutKm || null;
     routeStates.custom.lastRouteMeta = data.lastRouteMeta || null;
-    if (routeStates.custom.manualKm) emergencyManualKmUnlocked.custom = true;
     if (document.getElementById('cDeskripsi')) document.getElementById('cDeskripsi').value = data.desc || '';
+    if (document.getElementById('cKeterangan')) document.getElementById('cKeterangan').value = data.keterangan || '';
     const cInp = document.getElementById('cJarak');
     if (cInp) {
-      cInp.value = routeStates.custom.shortcutKm ? String(routeStates.custom.shortcutKm) : (data.jarak || '1');
-      cInp.readOnly = !routeStates.custom.manualKm;
-      cInp.style.background = routeStates.custom.manualKm ? '#ffffff' : '#fff3cd';
+      cInp.value = data.jarak || '1';
+      cInp.readOnly = false;
     }
     if (document.getElementById('cSepakat')) document.getElementById('cSepakat').value = data.sepakat || '15000';
     if (document.getElementById('cParkir')) document.getElementById('cParkir').value = data.parkir || '0';
@@ -6562,11 +6993,13 @@ function restoreCustomState() {
 }
 
 function addJastipLokasi(skipCheck = false) {
-  if (!skipCheck && !routeStates.jastip.manualKm) {
+  if (!skipCheck) {
     const existing = document.querySelectorAll('#jastipLokasi .lokasiBox');
     for (let i = 0; i < existing.length; i++) {
-      if (!existing[i].dataset.lat || !existing[i].dataset.lng) {
-        alert(`⚠️ LOKASI ${i + 1} BELUM DIKUNCI!\n\nKunci titik lokasi di Lokasi ${i + 1} terlebih dahulu (tekan GPS otomatis, atau Peta jika GPS gagal) sebelum menambahkan lokasi baru.`);
+      const lid = existing[i].id.replace('jlok-', '');
+      const lnk = getLinkLokasiDariBox(existing[i], 'linkInput_jastip_loc_' + lid);
+      if (!isLinkGoogleMapsValid(lnk)) {
+        alert(`⚠️ LINK GOOGLE MAPS LOKASI ${i + 1} MASIH KOSONG!\n\nIsi dulu link lokasi ${i + 1} (GPS / Pilih di Peta / Tempel Link) sebelum menambahkan lokasi baru.`);
         return;
       }
     }
@@ -6577,9 +7010,13 @@ function addJastipLokasi(skipCheck = false) {
   <div class="field mb-1"><label>NAMA WARUNG / TOKO</label><input class="jNama" value="Warung ${lid}" oninput="saveJastipState()"></div>
   <div class="loc-pin-bar">
     <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Kunci GPS di Toko</button>
-    <button type="button" class="btn-loc-map map-locked" id="btnMap_${slotKey}" onclick="bukaMapPickerJikaDiizinkan('${slotKey}')">🔒 Pilih di Peta</button>
+    <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Pilih di Peta</button>
   </div>
-  <div class="loc-status-pill" id="jlok-status-${lid}">⚠️ Wajib tekan Kunci GPS saat tiba di toko</div>
+  <div class="loc-link-wrap">
+    <input type="url" class="loc-link-input" id="linkInput_${slotKey}" placeholder="Tempel link Google Maps toko ini (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+    <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+  </div>
+  <div class="loc-status-pill" id="jlok-status-${lid}">⚠️ Wajib isi link Google Maps / kunci lokasi toko</div>
   <div id="jprod-${lid}"></div><button class="btn-sm mt-2" onclick="addJastipProduk(${lid})">+ DESKRIPSI PRODUK</button>`;
   box.appendChild(div); addJastipProduk(lid); saveJastipState();
 }
@@ -6592,7 +7029,6 @@ function addJastipProduk(lid) {
   pbox.appendChild(div); recalcLokasi(lid); saveJastipState();
 }
 
-/* PRINSIP SATU LOKASI: Gabung semua produk dalam 1 lokasi sesuai Grup A-NEW2 walaupun beda jenis */
 function recalcLokasi(lid) {
   const box = document.getElementById('jlok-' + lid); if (!box) return;
   const prods = [];
@@ -6706,6 +7142,233 @@ function kumpulkanJasaTambahanText(targetPage) {
   return { text, extraBiayaTotal, extraFeeDriver, extraFeeCount, extraBarangTotal };
 }
 
+/* ==================== VALIDASI PRASYARAT, PENGUMPUL LINK, INFO JARAK & FORMAT STRUK ==================== */
+function kumpulkanDaftarLinkLokasi(serviceKey) {
+  const links = [];
+  const st = routeStates[serviceKey];
+  if (!st) return links;
+
+  if (serviceKey === 'jastip') {
+    document.querySelectorAll('#jastipLokasi .lokasiBox').forEach((box, idx) => {
+      const lid = box.id.replace('jlok-', '');
+      const nm = (box.querySelector('.jNama')?.value || `Toko ${idx + 1}`).trim();
+      const lnk = getLinkLokasiDariBox(box, 'linkInput_jastip_loc_' + lid);
+      if (lnk) links.push({ label: `Toko ${idx + 1} (${nm})`, url: lnk });
+    });
+    const destLink = (document.getElementById('linkInput_jastip_dest')?.value.trim()) || st.destLink || (st.dest ? buatLinkGoogleMapsTitik(st.dest.lat, st.dest.lng) : '');
+    if (destLink) links.push({ label: 'Lokasi Customer', url: ekstrakLinkPertamaDariTeks(destLink) });
+  } else if (serviceKey === 'ambil') {
+    document.querySelectorAll('#ambilLokasi .lokasiBox').forEach((box, idx) => {
+      const lid = box.id.replace('alok-', '');
+      const nm = (box.querySelector('.aNama')?.value || `Ambil ${idx + 1}`).trim();
+      const lnk = getLinkLokasiDariBox(box, 'linkInput_ambil_loc_' + lid);
+      if (lnk) links.push({ label: `Ambil ${idx + 1} (${nm})`, url: lnk });
+    });
+    const destLink = (document.getElementById('linkInput_ambil_dest')?.value.trim()) || st.destLink || (st.dest ? buatLinkGoogleMapsTitik(st.dest.lat, st.dest.lng) : '');
+    if (destLink) links.push({ label: 'Lokasi Customer', url: ekstrakLinkPertamaDariTeks(destLink) });
+  } else if (serviceKey === 'ojek') {
+    const pLink = (document.getElementById('linkInput_ojek_pickup')?.value.trim()) || st.pickupLink || (st.pickup ? buatLinkGoogleMapsTitik(st.pickup.lat, st.pickup.lng) : '');
+    const dLink = (document.getElementById('linkInput_ojek_dest')?.value.trim()) || st.destLink || (st.dest ? buatLinkGoogleMapsTitik(st.dest.lat, st.dest.lng) : '');
+    if (pLink) links.push({ label: 'Titik Jemput', url: ekstrakLinkPertamaDariTeks(pLink) });
+    if (dLink) links.push({ label: 'Titik Tujuan', url: ekstrakLinkPertamaDariTeks(dLink) });
+  } else if (serviceKey === 'custom') {
+    const pLink = (document.getElementById('linkInput_custom_pickup')?.value.trim()) || st.pickupLink || (st.pickup ? buatLinkGoogleMapsTitik(st.pickup.lat, st.pickup.lng) : '');
+    const dLink = (document.getElementById('linkInput_custom_dest')?.value.trim()) || st.destLink || (st.dest ? buatLinkGoogleMapsTitik(st.dest.lat, st.dest.lng) : '');
+    if (pLink) links.push({ label: 'Titik Awal / Tugas', url: ekstrakLinkPertamaDariTeks(pLink) });
+    if (dLink) links.push({ label: 'Titik Tujuan / Customer', url: ekstrakLinkPertamaDariTeks(dLink) });
+  }
+  return links;
+}
+
+function cekSemuaLinkLokasiTerisi(serviceKey) {
+  const st = routeStates[serviceKey];
+  if (!st) return false;
+
+  if (serviceKey === 'jastip') {
+    const destVal = (document.getElementById('linkInput_jastip_dest')?.value.trim()) || st.destLink || '';
+    if (!isLinkGoogleMapsValid(destVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps LOKASI CUSTOMER (Tujuan Antar) masih kosong atau tidak valid!\n\nGunakan tombol GPS, Pilih di Peta, atau tempel (paste) link Google Maps dari customer terlebih dahulu.");
+      return false;
+    }
+    const boxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
+    if (boxes.length === 0) { alert("⚠️ Minimal harus ada 1 lokasi toko!"); return false; }
+    for (let i = 0; i < boxes.length; i++) {
+      const lid = boxes[i].id.replace('jlok-', '');
+      const lnk = getLinkLokasiDariBox(boxes[i], 'linkInput_jastip_loc_' + lid);
+      if (!isLinkGoogleMapsValid(lnk)) {
+        alert(`🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps pada LOKASI ${i + 1} (Toko/Warung) masih kosong atau tidak valid!\n\nWajib isi semua link lokasi terlebih dahulu.`);
+        return false;
+      }
+    }
+  } else if (serviceKey === 'ambil') {
+    const destVal = (document.getElementById('linkInput_ambil_dest')?.value.trim()) || st.destLink || '';
+    if (!isLinkGoogleMapsValid(destVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps LOKASI CUSTOMER (Tujuan Antar) masih kosong atau tidak valid!\n\nWajib isi link lokasi customer terlebih dahulu.");
+      return false;
+    }
+    const boxes = document.querySelectorAll('#ambilLokasi .lokasiBox');
+    if (boxes.length === 0) { alert("⚠️ Minimal harus ada 1 lokasi pengambilan!"); return false; }
+    for (let i = 0; i < boxes.length; i++) {
+      const lid = boxes[i].id.replace('alok-', '');
+      const lnk = getLinkLokasiDariBox(boxes[i], 'linkInput_ambil_loc_' + lid);
+      if (!isLinkGoogleMapsValid(lnk)) {
+        alert(`🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps pada LOKASI AMBIL ${i + 1} masih kosong atau tidak valid!\n\nWajib isi semua link lokasi terlebih dahulu.`);
+        return false;
+      }
+    }
+  } else if (serviceKey === 'ojek') {
+    const pickVal = (document.getElementById('linkInput_ojek_pickup')?.value.trim()) || st.pickupLink || '';
+    const destVal = (document.getElementById('linkInput_ojek_dest')?.value.trim()) || st.destLink || '';
+    if (!isLinkGoogleMapsValid(pickVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps TITIK JEMPUT PENUMPANG masih kosong atau tidak valid!\n\nWajib isi via GPS, Pilih di Peta, atau tempel link Google Maps terlebih dahulu.");
+      return false;
+    }
+    if (!isLinkGoogleMapsValid(destVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps TITIK TUJUAN ANTAR masih kosong atau tidak valid!\n\nWajib isi via GPS, Pilih di Peta, atau tempel link Google Maps terlebih dahulu.");
+      return false;
+    }
+  } else if (serviceKey === 'custom') {
+    const pickVal = (document.getElementById('linkInput_custom_pickup')?.value.trim()) || st.pickupLink || '';
+    const destVal = (document.getElementById('linkInput_custom_dest')?.value.trim()) || st.destLink || '';
+    if (!isLinkGoogleMapsValid(pickVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps TITIK AWAL / LOKASI TUGAS masih kosong atau tidak valid!\n\nWajib isi link lokasi terlebih dahulu.");
+      return false;
+    }
+    if (!isLinkGoogleMapsValid(destVal)) {
+      alert("🚫 TIDAK BISA BUAT BILL!\n\nLink Google Maps TITIK TUJUAN / CUSTOMER masih kosong atau tidak valid!\n\nWajib isi link lokasi terlebih dahulu.");
+      return false;
+    }
+  }
+  return true;
+}
+
+function cekPraSyaratBuatBill(serviceKey) {
+  if (isSetoranLocked()) {
+    alertSetoranLocked();
+    return false;
+  }
+  if (!driverData || !driverData.saved || !driverData.driver) {
+    alert("⚠️ Lengkapi & simpan data Driver (Nama, Motor, Rekening) di Halaman Utama terlebih dahulu!");
+    openPageDriver('home');
+    return false;
+  }
+  if (!cekSemuaLinkLokasiTerisi(serviceKey)) {
+    return false;
+  }
+  return true;
+}
+
+function ambilInfoJarakDanShortcut(serviceKey) {
+  const st = routeStates[serviceKey] || {};
+  const inp = getInputJarakElByService(serviceKey);
+  const rawInputKm = parseAngkaKm(inp ? inp.value : '1') || 1;
+  const routeMeta = st.lastRouteMeta || null;
+  const isPP = !!st.isPP;
+  let isManualKm = !!st.manualKm;
+  let shortcutInfo = null;
+  let jarak = rawInputKm;
+  let baseJarak = rawInputKm;
+
+  if (!isManualKm && routeMeta && routeMeta.totalKm) {
+    if (st.shortcutKm && st.shortcutKm < routeMeta.totalKm) {
+      baseJarak = st.shortcutKm;
+      jarak = isPP ? Math.round(baseJarak * 2 * 10) / 10 : baseJarak;
+      shortcutInfo = {
+        originalKm: isPP ? Math.round(routeMeta.totalKm * 2 * 10) / 10 : routeMeta.totalKm,
+        shortcutKm: jarak
+      };
+    } else {
+      baseJarak = routeMeta.totalKm;
+      jarak = isPP ? Math.round(baseJarak * 2 * 10) / 10 : baseJarak;
+    }
+    if (Math.abs(rawInputKm - jarak) >= 0.05) {
+      isManualKm = true;
+      jarak = rawInputKm;
+      shortcutInfo = null;
+    }
+  } else if (!routeMeta) {
+    isManualKm = true;
+    jarak = rawInputKm;
+  }
+
+  let keterangan = '';
+  if (serviceKey === 'ojek') keterangan = (document.getElementById('oKeterangan')?.value || '').trim();
+  else if (serviceKey === 'ambil') keterangan = (document.getElementById('aKeterangan')?.value || '').trim();
+  else if (serviceKey === 'custom') keterangan = (document.getElementById('cKeterangan')?.value || '').trim();
+
+  return { jarak, baseJarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan };
+}
+
+function buatTagOngkirBill(info) {
+  const tags = [];
+  if (info.isPP) {
+    if (!info.isManualKm && info.baseJarak) {
+      tags.push(`[PP 2x: ${info.baseJarak} km x 2]`);
+    } else {
+      tags.push('[PP / PULANG-PERGI]');
+    }
+  }
+  if (info.isManualKm) tags.push('[JARAK MANUAL]');
+  else if (info.shortcutInfo) tags.push('[JALAN PINTAS]');
+  return tags.length > 0 ? ' ' + tags.join(' ') : '';
+}
+
+function buildReceiptPlainText(serviceTitle, lotCode, bodyContent, grandTotalStr, payMethod, routeMeta, shortcutInfo, extraOpts = {}) {
+  const nowStr = new Date().toLocaleString('id-ID', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+  const custLine = (activeChatOrder && activeChatOrder.customerName)
+    ? `Customer : ${getCustomerDisplayName(activeChatOrder)}\n` : '';
+
+  let ketBlock = '';
+  if (extraOpts && (extraOpts.isPP || extraOpts.keterangan)) {
+    ketBlock += `\n----------------------------------------`;
+    if (extraOpts.isPP) {
+      ketBlock += `\nTipe Perjalanan : PULANG-PERGI (PP 2x)`;
+    }
+    if (extraOpts.keterangan) {
+      ketBlock += `\nKeterangan Bill : ${extraOpts.keterangan}`;
+    }
+  }
+
+  let routeBlock = '';
+  if (shortcutInfo && shortcutInfo.originalKm && shortcutInfo.shortcutKm) {
+    routeBlock += `\nInfo Rute : Jalan Pintas (${shortcutInfo.shortcutKm} km, peta ${shortcutInfo.originalKm} km)`;
+  }
+  if (extraOpts && extraOpts.isManualKm) {
+    routeBlock += `\nMode Jarak: JARAK MANUAL (Diubah Manual oleh Driver)`;
+  }
+  if (routeMeta && routeMeta.mapsUrl) {
+    routeBlock += `\nLink Rute Google Maps:\n${routeMeta.mapsUrl}`;
+  }
+  if (extraOpts && Array.isArray(extraOpts.locationLinks) && extraOpts.locationLinks.length > 0) {
+    routeBlock += `\n\nTitik Lokasi Google Maps:`;
+    extraOpts.locationLinks.forEach((lk, idx) => {
+      routeBlock += `\n${idx + 1}. ${lk.label}:\n${lk.url}`;
+    });
+  }
+
+  const payInfo = (payMethod && payMethod.toUpperCase().includes('TRANSFER'))
+    ? `\nTransfer ke Rekening Driver:\n${driverData.bank || '-'} - ${driverData.rek || '-'}\na.n. ${driverData.an || '-'}`
+    : `\nPembayaran : ${payMethod || 'TUNAI (COD)'}`;
+
+  return `========================================
+        NEXT LEVEL OFFICIAL BILL
+========================================
+Layanan  : ${serviceTitle}
+No. LOT  : ${lotCode}
+Tanggal  : ${nowStr}
+Driver   : ${driverData.driver || '-'} (${driverData.motor || '-'})
+${custLine}----------------------------------------
+${bodyContent}${ketBlock}
+========================================
+TOTAL BAYAR : Rp ${grandTotalStr}
+========================================${payInfo}${routeBlock ? '\n----------------------------------------' + routeBlock : ''}
+----------------------------------------
+Keluhan/CS NEXT LEVEL: ${CS_COMPLAINT_PHONE_DISPLAY}
+Terima kasih sudah order di NEXT LEVEL! 🙏`;
+}
+
 /* ==================== BILL SUSULAN + UPDATE RUTE OTOMATIS ==================== */
 let activeOpenBill = null;
 let susulanComputedRouteMeta = null;
@@ -6718,6 +7381,46 @@ function simpanActiveOpenBill() {
   if (activeOpenBill) localStorage.setItem('nl_active_open_bill', JSON.stringify(activeOpenBill));
   else localStorage.removeItem('nl_active_open_bill');
   renderBannerBillAktif();
+}
+
+function hitungKomponenDanSimpanBillAwal(serviceName, rincianBlocksText, lockedSummaryText, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incomeDriver, totalFeeComponents, appliedFForOrder, lotCode, routeMeta, isManualKm, shortcutInfo, extraOpts = {}) {
+  const jenisHurufMap = { 'JASTIP': 'J', 'OJEK': 'O', 'AMBIL PESANAN': 'A', 'CUSTOM KHUSUS': 'C' };
+  const svcKeyMap = { 'JASTIP': 'jastip', 'OJEK': 'ojek', 'AMBIL PESANAN': 'ambil', 'CUSTOM KHUSUS': 'custom' };
+  const latestBookEntry = (Array.isArray(orderIncomeBook) && orderIncomeBook.length > 0) ? orderIncomeBook[0] : null;
+  activeOpenBill = {
+    lot: driverData.lot,
+    tgl: getTodayDDMMYY(),
+    jenisHuruf: jenisHurufMap[serviceName] || 'J',
+    serviceKey: activeBillServiceSource || svcKeyMap[serviceName] || 'jastip',
+    lotCode: lotCode,
+    bookEntryId: latestBookEntry ? latestBookEntry.id : null,
+    services: [serviceName],
+    rincianBlocksText: rincianBlocksText + (extra && extra.text ? extra.text : ''),
+    lockedSummaryText: lockedSummaryText,
+    subtotalBarang: subtotalBarang || 0,
+    totalFeeProduk: totalFeeProduk || 0,
+    ongkir: ongkir || 10000,
+    jarak: jarak || 1,
+    parkir: parkir || 0,
+    uangTunggu: uangTunggu || 0,
+    tungguMenit: tungguMenit || 0,
+    sepakat: sepakat || 0,
+    extraBiayaTotal: (extra && extra.extraBiayaTotal) || 0,
+    extraFeeDriver: (extra && extra.extraFeeDriver) || 0,
+    extraBarangTotal: (extra && extra.extraBarangTotal) || 0,
+    grandTotal: grandTotal || 0,
+    incomeDriver: incomeDriver || 0,
+    totalFeeComponents: totalFeeComponents || 0,
+    appliedFForOrder: appliedFForOrder || 0,
+    susulanCount: 0,
+    routeMeta: routeMeta || null,
+    isManualKm: !!isManualKm,
+    shortcutInfo: shortcutInfo || null,
+    isPP: !!(extraOpts && extraOpts.isPP),
+    keterangan: (extraOpts && extraOpts.keterangan) || '',
+    locationLinks: (extraOpts && Array.isArray(extraOpts.locationLinks)) ? extraOpts.locationLinks.slice() : []
+  };
+  simpanActiveOpenBill();
 }
 
 function pasangUIBillSusulan() {
@@ -6748,18 +7451,22 @@ function pasangUIBillSusulan() {
 
         <div class="cust-dest-card" style="padding:8px 9px; margin-bottom:8px;">
           <div class="font-black text-yellow-300" style="font-size:10px;">📍 TITIK LOKASI TOKO / AMBIL SUSULAN (OPSIONAL):</div>
-          <div style="font-size:9px; color:#d1fae5; margin-top:1px;">Kunci titik GPS jika mampir ke lokasi baru agar total jarak &amp; link rute Google Maps ikut ter-update otomatis.</div>
+          <div style="font-size:9px; color:#d1fae5; margin-top:1px;">Bisa pakai GPS, Pilih di Peta, atau tempel link Google Maps toko susulan.</div>
           <div class="loc-pin-bar">
             <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('susulan_loc')">📍 Kunci GPS di Toko</button>
-            <button type="button" class="btn-loc-map map-locked" id="btnMap_susulan_loc" onclick="bukaMapPickerJikaDiizinkan('susulan_loc')">🔒 Pilih di Peta</button>
+            <button type="button" class="btn-loc-map" id="btnMap_susulan_loc" onclick="bukaMapPickerUntuk('susulan_loc')">🗺️ Pilih di Peta</button>
+          </div>
+          <div class="loc-link-wrap">
+            <input type="url" class="loc-link-input" id="linkInput_susulan_loc" placeholder="Tempel link Google Maps toko susulan (opsional)..." oninput="onPasteLinkLokasi('susulan_loc', this.value)">
+            <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_susulan_loc')">🔗 Buka</button>
           </div>
           <div class="loc-status-pill" id="lblSusulanLocStatus">Belum ditandai (kosongkan jika masih di toko yang sama)</div>
         </div>
 
         <div id="boxSusulanJastip"><div class="field mb-2"><label>NAMA WARUNG / TOKO SUSULAN</label><input id="susulanNamaToko" placeholder="Contoh: Minimarket" value="Toko Susulan"></div><div id="susulanProdukList"></div><button type="button" class="btn-sm w-full mt-1 mb-2" onclick="tambahBarisProdukSusulan()">+ TAMBAH BARIS PRODUK SUSULAN</button></div>
-        <div id="boxSusulanAmbil" class="hidden"><div class="field mb-2"><label>KETERANGAN BARANG & LOKASI AMBIL</label><input id="susulanAmbilKet" placeholder="Contoh: Ambil paket toko B"></div><div class="field mb-2"><label>JUMLAH TITIK AMBIL SUSULAN (FEE RP 2.000/TITIK)</label><input id="susulanAmbilTitik" type="text" inputmode="numeric" value="1"></div></div>
+        <div id="boxSusulanAmbil" class="hidden"><div class="field mb-2"><label>KETERANGAN BARANG &amp; LOKASI AMBIL</label><input id="susulanAmbilKet" placeholder="Contoh: Ambil paket toko B"></div><div class="field mb-2"><label>JUMLAH TITIK AMBIL SUSULAN (FEE RP 2.000/TITIK)</label><input id="susulanAmbilTitik" type="text" inputmode="numeric" value="1"></div></div>
         <div id="boxSusulanCustom" class="hidden"><div class="field mb-2"><label>RINCIAN TUGAS / RUTE TAMBAHAN</label><input id="susulanCustomKet" placeholder="Contoh: Antar penumpang"></div><div class="field mb-2"><label>BIAYA / FEE KESEPAKATAN TAMBAHAN (RP)</label><input id="susulanCustomBiaya" type="text" inputmode="numeric" value="10000"></div></div>
-        <div style="background:rgba(250,204,21,0.12); border:1.5px solid #facc15; border-radius:10px; padding:8px; margin-top:8px; margin-bottom:8px;"><div class="font-bold text-yellow-300" style="font-size:10px; margin-bottom:4px;">🛵 PENYESUAIAN ONGKOS KIRIM:</div><div style="font-size:9px; color:#fef08a; margin-bottom:6px;">*Otomatis terhitung jika titik susulan dikunci di atas (Tidak mengubah K & A).</div>
+        <div style="background:rgba(250,204,21,0.12); border:1.5px solid #facc15; border-radius:10px; padding:8px; margin-top:8px; margin-bottom:8px;"><div class="font-bold text-yellow-300" style="font-size:10px; margin-bottom:4px;">🛵 PENYESUAIAN ONGKOS KIRIM (OTOMATIS / MANUAL):</div><div style="font-size:9px; color:#fef08a; margin-bottom:6px;">*Otomatis terhitung jika titik susulan dikunci, atau bisa diubah manual (Tidak mengubah K &amp; A).</div>
         <div class="grid grid-cols-2 gap-2"><div class="field"><label>JARAK TOTAL (KM)</label><input id="susulanJarakKm" type="text" inputmode="decimal" oninput="hitungOngkirSusulanDariKm()"></div><div class="field"><label>ONGKOS KIRIM BARU (RP)</label><input id="susulanOngkirRp" type="text" inputmode="numeric"></div></div></div>
         <div class="grid grid-cols-3 gap-2 mb-3"><div class="field"><label>+ TUNGGU (MNT)</label><input id="susulanTungguMnt" type="text" inputmode="numeric" value="0"></div><div class="field"><label>+ PARKIR (RP)</label><input id="susulanParkirRp" type="text" inputmode="numeric" value="0"></div><div class="field"><label>+ SEPAKAT (RP)</label><input id="susulanSepakatRp" type="text" inputmode="numeric" value="0"></div></div>
         <button type="button" class="btn-y w-full py-3" onclick="prosesCetakBillSusulan()">🚀 PROSES &amp; CETAK BILL SUSULAN</button>
@@ -6805,10 +7512,11 @@ async function hitungUlangRuteSusulan() {
   const res = await hitungJarakOsrmMultiTitik(combined);
   susulanComputedRouteMeta = res;
   if (res) {
-    document.getElementById('susulanJarakKm').value = String(res.totalKm);
-    document.getElementById('susulanOngkirRp').value = String(getOngkir(res.totalKm));
+    const finalKm = activeOpenBill.isPP ? Math.round(res.totalKm * 2 * 10) / 10 : res.totalKm;
+    document.getElementById('susulanJarakKm').value = String(finalKm);
+    document.getElementById('susulanOngkirRp').value = String(getOngkir(finalKm));
     if (el) {
-      el.innerText = `✅ [${newStop.src}] Rute baru: ${res.totalKm} km (${res.chainText})`;
+      el.innerText = `✅ [${newStop.src}] Rute baru: ${finalKm} km (${res.chainText})`;
       el.classList.add('locked');
     }
   }
@@ -6817,10 +7525,9 @@ async function hitungUlangRuteSusulan() {
 window.bukaModalBillSusulan = function() {
   if (!activeOpenBill) { alert("Tidak ada bill aktif saat ini."); return; }
   susulanPointCoord = null;
+  susulanPointLink = '';
   susulanComputedRouteMeta = null;
-  delete gpsFailedSlots['susulan_loc'];
-  const btnMapSus = document.getElementById('btnMap_susulan_loc');
-  if (btnMapSus) { btnMapSus.classList.add('map-locked'); btnMapSus.innerText = '🔒 Pilih di Peta'; }
+  setNilaiInputLink('linkInput_susulan_loc', '');
   const locStEl = document.getElementById('lblSusulanLocStatus');
   if (locStEl) { locStEl.innerText = 'Belum ditandai (kosongkan jika masih di toko yang sama)'; locStEl.classList.remove('locked'); }
   document.getElementById('susulanLockedPreview').innerHTML = activeOpenBill.lockedSummaryText || "Bill Awal";
@@ -6843,6 +7550,20 @@ window.bukaModalBillSusulan = function() {
 
 window.tutupModalBillSusulan = function() {
   document.getElementById('modalBillSusulan').classList.remove('open');
+};
+
+window.tutupBillAktifSelesai = function() {
+  if (!activeOpenBill) return;
+  if (!confirm("✅ TUTUP BILL AKTIF INI SEBAGAI SELESAI?\n\nForm layanan akan dibersihkan dan siap dipakai untuk pesanan berikutnya.")) return;
+  const svcToReset = activeBillServiceSource || (activeOpenBill && activeOpenBill.serviceKey) || '';
+  activeOpenBill = null;
+  simpanActiveOpenBill();
+  if (svcToReset) {
+    resetFormService(svcToReset);
+    activeBillServiceSource = '';
+  }
+  document.getElementById('billPage').classList.remove('open');
+  showToastMessage("✅ Bill selesai & form telah direset!");
 };
 
 window.gantiJenisLayananSusulan = function() {
@@ -6905,7 +7626,7 @@ window.prosesCetakBillSusulan = async function() {
   }
   const jenis = document.getElementById('susulanJenisLayanan').value;
   const susulanNo = (activeOpenBill.susulanCount || 0) + 1;
-  const srcTag = susulanPointCoord ? ` [${susulanPointCoord.src || 'GPS'}]` : '';
+  const srcTag = susulanPointCoord ? ` [${susulanPointCoord.src || 'GPS'}]` : (isLinkGoogleMapsValid(susulanPointLink) ? ' [LINK MAPS]' : '');
   let addBarang = 0, addFeeNominal = 0, addFeeComponents = 0;
   let addBlockText = `\n----------------------------------------\n[SUSULAN #${susulanNo} - ${jenis}]`;
   let addSummaryText = "";
@@ -6951,7 +7672,17 @@ window.prosesCetakBillSusulan = async function() {
   if (susulanComputedRouteMeta) {
     activeOpenBill.routeMeta = susulanComputedRouteMeta;
     activeOpenBill.shortcutInfo = null;
+    const expectedKm = activeOpenBill.isPP ? Math.round(susulanComputedRouteMeta.totalKm * 2 * 10) / 10 : susulanComputedRouteMeta.totalKm;
+    activeOpenBill.isManualKm = Math.abs(newJarak - expectedKm) >= 0.05;
+  } else if (Math.abs(newJarak - (activeOpenBill.jarak || 1)) >= 0.05) {
+    activeOpenBill.isManualKm = true;
   }
+
+  if (isLinkGoogleMapsValid(susulanPointLink)) {
+    if (!Array.isArray(activeOpenBill.locationLinks)) activeOpenBill.locationLinks = [];
+    activeOpenBill.locationLinks.push({ label: `Susulan #${susulanNo}`, url: susulanPointLink });
+  }
+
   activeOpenBill.susulanCount = susulanNo;
   if (!activeOpenBill.services.includes(jenis)) activeOpenBill.services.push(jenis);
   activeOpenBill.rincianBlocksText += addBlockText;
@@ -6986,217 +7717,61 @@ window.prosesCetakBillSusulan = async function() {
   activeOpenBill.lotCode = lotCode;
   const gabunganTitle = activeOpenBill.services.join(' + ');
   const headerUpdateBanner = `*** BILL UPDATE / SUSULAN #${susulanNo} ***\n(${gabunganTitle})\n`;
-  const manualTag = activeOpenBill.isManualKm ? ' [JARAK MANUAL]' : (activeOpenBill.shortcutInfo ? ' [JALAN PINTAS]' : '');
-  const biayaText = `\n----------------------------------------\nSubtotal Barang Gabungan : Rp ${activeOpenBill.subtotalBarang.toLocaleString('id-ID')}\nTotal Fee Layanan/Produk : Rp ${activeOpenBill.totalFeeProduk.toLocaleString('id-ID')} (${formatFeeKVal(activeOpenBill.totalFeeProduk)})\nOngkos Kirim (${activeOpenBill.jarak} km)${manualTag} : Rp ${activeOpenBill.ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${activeOpenBill.parkir > 0 ? 'Rp ' + activeOpenBill.parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${activeOpenBill.tungguMenit} Menit)  : ${activeOpenBill.uangTunggu > 0 ? 'Rp ' + activeOpenBill.uangTunggu.toLocaleString('id-ID') : '-'}\nFee Kesepakatan          : ${activeOpenBill.sepakat > 0 ? 'Rp ' + activeOpenBill.sepakat.toLocaleString('id-ID') : '-'}\nBiaya Admin              : Rp 1.000`;
-  const finalBillText = buildReceiptPlainText(`BILL UPDATE / SUSULAN (${gabunganTitle})`, lotCode, headerUpdateBanner + activeOpenBill.rincianBlocksText + biayaText, newGrandTotal.toLocaleString('id-ID'), activeOpenBill.payMethod, activeOpenBill.routeMeta, activeOpenBill.shortcutInfo);
+  const kmTag = buatTagOngkirBill({ isPP: activeOpenBill.isPP, isManualKm: activeOpenBill.isManualKm, shortcutInfo: activeOpenBill.shortcutInfo });
+  const biayaText = `\n----------------------------------------\nSubtotal Barang Gabungan : Rp ${activeOpenBill.subtotalBarang.toLocaleString('id-ID')}\nTotal Fee Layanan/Produk : Rp ${activeOpenBill.totalFeeProduk.toLocaleString('id-ID')} (${formatFeeKVal(activeOpenBill.totalFeeProduk)})\nOngkos Kirim (${activeOpenBill.jarak} km)${kmTag} : Rp ${activeOpenBill.ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${activeOpenBill.parkir > 0 ? 'Rp ' + activeOpenBill.parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${activeOpenBill.tungguMenit} Menit)  : ${activeOpenBill.uangTunggu > 0 ? 'Rp ' + activeOpenBill.uangTunggu.toLocaleString('id-ID') : '-'}\nFee Kesepakatan          : ${activeOpenBill.sepakat > 0 ? 'Rp ' + activeOpenBill.sepakat.toLocaleString('id-ID') : '-'}${activeOpenBill.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${activeOpenBill.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
-  const fFinalOrder = (leadSt.isLead && leadSt.exemptF) ? 0 : activeOpenBill.appliedFForOrder;
-  const netCleanOrder = Math.max(0, newIncomeDriver - 2000 - fFinalOrder);
-  const sumberStr = [
-    `Ongkir Rp ${activeOpenBill.ongkir.toLocaleString('id-ID')}`,
-    activeOpenBill.totalFeeProduk > 0 ? `Fee Rp ${activeOpenBill.totalFeeProduk.toLocaleString('id-ID')}` : '',
-    activeOpenBill.uangTunggu > 0 ? `Tunggu Rp ${activeOpenBill.uangTunggu.toLocaleString('id-ID')}` : '',
-    activeOpenBill.sepakat > 0 ? `Sepakat Rp ${activeOpenBill.sepakat.toLocaleString('id-ID')}` : '',
-    activeOpenBill.extraFeeDriver > 0 ? `Ekstra Rp ${activeOpenBill.extraFeeDriver.toLocaleString('id-ID')}` : ''
-  ].filter(Boolean).join(' + ');
+  const finalBillText = buildReceiptPlainText(
+    `UPDATE SUSULAN #${susulanNo}`,
+    lotCode,
+    headerUpdateBanner + activeOpenBill.rincianBlocksText + biayaText,
+    newGrandTotal.toLocaleString('id-ID'),
+    currentPaymentMethod,
+    activeOpenBill.routeMeta,
+    activeOpenBill.shortcutInfo,
+    {
+      isPP: activeOpenBill.isPP,
+      keterangan: activeOpenBill.keterangan,
+      isManualKm: activeOpenBill.isManualKm,
+      locationLinks: activeOpenBill.locationLinks
+    }
+  );
 
-  const idxBook = orderIncomeBook.findIndex(o => o.id === activeOpenBill.bookEntryId);
-  if (idxBook !== -1) {
-    orderIncomeBook[idxBook].serviceName = `[UPDATE SUSULAN] ${gabunganTitle}`;
-    orderIncomeBook[idxBook].lotNo = lotCode;
-    orderIncomeBook[idxBook].incomeDriver = newIncomeDriver;
-    orderIncomeBook[idxBook].netIncome = netCleanOrder;
-    orderIncomeBook[idxBook].setoranT = driverData.t;
-    orderIncomeBook[idxBook].details = `Bill Susulan #${susulanNo}: ${sumberStr}`;
-    orderIncomeBook[idxBook].billText = finalBillText;
-    localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook));
+  if (activeOpenBill.bookEntryId) {
+    const idxBook = orderIncomeBook.findIndex(item => item && item.id === activeOpenBill.bookEntryId);
+    if (idxBook !== -1) {
+      orderIncomeBook[idxBook].serviceName = `🔄 ${gabunganTitle}`;
+      orderIncomeBook[idxBook].lotNo = lotCode;
+      orderIncomeBook[idxBook].incomeDriver = newIncomeDriver;
+      orderIncomeBook[idxBook].netIncome = Math.max(0, newIncomeDriver - 2000 - (activeOpenBill.appliedFForOrder || 0));
+      orderIncomeBook[idxBook].setoranT = driverData.t;
+      orderIncomeBook[idxBook].billText = finalBillText;
+    }
   }
+  localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook));
   localStorage.setItem('nl_driver_income', accumulatedDriverIncome.toString());
-  lastGeneratedBillMeta = {
-    service: `[BILL UPDATE / SUSULAN] ${gabunganTitle}`,
-    lotCode: lotCode,
-    grandTotal: newGrandTotal.toLocaleString('id-ID'),
-    incomeDriver: newIncomeDriver.toLocaleString('id-ID'),
-    setoranT: driverData.t.toLocaleString('id-ID'),
-    payMethod: activeOpenBill.payMethod,
-    isSusulan: true
-  };
+  simpanActiveOpenBill();
   syncDriverToFormAndStorage();
   updateFinancialDashboard();
-  simpanActiveOpenBill();
   tutupModalBillSusulan();
-  tampilkanBill(finalBillText, `BILL UPDATE / SUSULAN #${susulanNo}`, false);
+  lastGeneratedBillMeta = { service: gabunganTitle, lotCode, grandTotal: newGrandTotal.toLocaleString('id-ID'), incomeDriver: newIncomeDriver.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: true };
+  tampilkanBill(finalBillText, `STRUK SUSULAN #${susulanNo} — LOT ${activeOpenBill.lot}`, false);
   tampilkanPengingatPembagianUang({
-    kOrder: 2000, aOrder: 1000, fOrder: fFinalOrder,
+    kOrder: 2000, aOrder: 1000, fOrder: activeOpenBill.appliedFForOrder || 0,
     fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${combinedFeeComponents} komponen fee`,
-    modalBarang: activeOpenBill.subtotalBarang + (activeOpenBill.extraBarangTotal || 0),
+    modalBarang: activeOpenBill.subtotalBarang + activeOpenBill.extraBarangTotal,
     parkirRp: activeOpenBill.parkir,
     grossDriver: newIncomeDriver
   });
 };
-
-window.tutupBillAktifSelesai = function() {
-  if (!activeOpenBill) return;
-  if (!confirm("✅ TUTUP BILL SEKARANG?\n\nPastikan pesanan sudah sampai di rumah customer dan tidak ada tambahan order susulan lagi.")) return;
-  const linkedOrderId = activeOpenBill.chatOrderId || activeChatOrderId;
-  activeOpenBill = null;
-  simpanActiveOpenBill();
-  document.getElementById('billPage').classList.remove('open');
-  if (activeBillServiceSource) {
-    resetFormService(activeBillServiceSource);
-    activeBillServiceSource = '';
-  }
-  isBillSentToAdmin = false;
-  if (linkedOrderId) {
-    const ord = chatOrderDatabase.find(o => o.id === linkedOrderId);
-    if (ord && ord.status === 'aktif' && confirm("Tandai juga chat pesanan ini sebagai SELESAI?")) {
-      activeChatOrderId = linkedOrderId;
-      activeChatOrder = ord;
-      selesaikanOrderDariChat();
-      return;
-    }
-  }
-  alert("✅ Bill resmi ditutup! Form sudah dibersihkan untuk pesanan berikutnya.");
-};
-
-function hitungKomponenDanSimpanBillAwal(jenisLayanan, rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, totalBayar, incThisOrder, feeItemCount, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo = null) {
-  const latestBookEntry = orderIncomeBook[0];
-  const hurufMap = { 'JASTIP': 'J', 'OJEK': 'O', 'AMBIL PESANAN': 'A', 'CUSTOM KHUSUS': 'C' };
-  activeOpenBill = {
-    lot: driverData.lot, tgl: driverData.tgl, jenisHuruf: hurufMap[jenisLayanan] || 'J',
-    baseFBeforeOrder: (driverData.f || 0) - (fTambahan || 0),
-    appliedFForOrder: fTambahan || 0,
-    totalFeeComponents: feeItemCount || 0,
-    services: [jenisLayanan],
-    rincianBlocksText: `[BILL AWAL - ${jenisLayanan}]\n${rincianItemText}${extra && extra.text ? extra.text : ''}`,
-    lockedSummaryText: ringkasanTeks,
-    subtotalBarang: subtotalBarang || 0,
-    totalFeeProduk: totalFeeProduk || 0,
-    ongkir: ongkir || 0,
-    jarak: jarak || 0,
-    parkir: parkir || 0,
-    uangTunggu: uangTunggu || 0,
-    tungguMenit: tungguMenit || 0,
-    sepakat: sepakat || 0,
-    extraBiayaTotal: (extra && extra.extraBiayaTotal) || 0,
-    extraFeeDriver: (extra && extra.extraFeeDriver) || 0,
-    extraBarangTotal: (extra && extra.extraBarangTotal) || 0,
-    grandTotal: totalBayar || 0,
-    incomeDriver: incThisOrder || 0,
-    payMethod: currentPaymentMethod || "TUNAI (COD)",
-    susulanCount: 0,
-    bookEntryId: latestBookEntry ? latestBookEntry.id : null,
-    lotCode: lotCode,
-    routeMeta: routeMeta || null,
-    isManualKm: !!isManualKm,
-    shortcutInfo: shortcutInfo || null,
-    chatOrderId: (navigatedFromChatRoom && activeChatOrderId) ? activeChatOrderId : null
-  };
-  simpanActiveOpenBill();
-}
-
-/* ==================== BILL TEKS MURNI + LINK TRANSPARANSI RUTE & JALAN PINTAS ==================== */
-function buildReceiptPlainText(jenisStruk, lotCode, contentText, totalBayarStr, payMethod, routeMeta, shortcutInfo = null) {
-  const tglWaktu = new Date().toLocaleString('id-ID');
-  let routeBlock = '';
-  if (routeMeta && routeMeta.mapsUrl) {
-    const legStr = (routeMeta.legKms && routeMeta.legKms.length > 1)
-      ? `${routeMeta.legKms.join(' km + ')} km = ${routeMeta.totalKm} km`
-      : `${routeMeta.totalKm} km`;
-    const shortcutNote = shortcutInfo
-      ? `\n🛣️ *Potongan Jalan Pintas Motor:* Driver melewati rute pintas lebih dekat *${shortcutInfo.kmPintasan} km* (turun dari rute peta ${shortcutInfo.kmPeta} km${shortcutInfo.hematRp > 0 ? `, Kakak hemat Rp ${shortcutInfo.hematRp.toLocaleString('id-ID')}` : ''}).`
-      : '';
-    routeBlock = `
-📍 *TRANSPARANSI RUTE & JARAK:*
-Pelanggan yang terhormat, demi kenyamanan dan transparansi bersama, silakan klik link di bawah ini untuk mengecek kesesuaian rute serta jarak pengantaran:
-Rute Peta (${legStr}): ${routeMeta.chainText}${shortcutNote}
-${routeMeta.mapsUrl}
-`;
-  }
-
-  const rekBlock = (driverData && driverData.bank && driverData.rek)
-    ? `\n💳 *INFO TRANSFER / NON-TUNAI:*\nBank   : ${driverData.bank}\nNo.Rek : ${driverData.rek}\nA/N    : ${driverData.an || driverData.driver || '-'}\n`
-    : '';
-
-  return `========================================
-             *NEXT LEVEL*
-   JASTIP ON THE SPOT - AMBIL PESANAN
-    OJEK PANGGILAN - ORDERAN KHUSUS
-    NOTA RESMI DRIVER / BUKTI TAGIHAN
-========================================
-LOT No       : ${lotCode}
-Tanggal      : ${tglWaktu}
-Driver       : ${driverData.driver || '-'} (${driverData.motor || '-'})
-Layanan      : ${jenisStruk}
-Pembayaran   : ${payMethod || 'TUNAI (COD)'}
-----------------------------------------
-${contentText}
-========================================
-*TOTAL TAGIHAN : Rp ${totalBayarStr}*
-========================================${rekBlock}${routeBlock}
-🙏 Terima kasih telah menggunakan jasa *NEXT LEVEL*!
-Kritik, saran, atau keluhan layanan hubungi CS:
-📞 ${CS_COMPLAINT_PHONE_DISPLAY}
-========================================`;
-}
-
-function cekPraSyaratBuatBill(serviceKey) {
-  if (isSetoranLocked()) { alertSetoranLocked(); return false; }
-  if (!driverData || !driverData.saved) {
-    alert("⚠️ Harap lengkapi dan simpan Data Driver terlebih dahulu di Halaman Utama!");
-    openPageDriver('home');
-    return false;
-  }
-  if (activeOpenBill) {
-    const lanjutBaru = confirm(`📌 Anda masih memiliki BILL AKTIF (LOT ${activeOpenBill.lot}).\n\n• Klik BATAL jika ingin menambah barang ke Bill Susulan (LOT tetap).\n• Klik OK jika ini pesanan BARU yang berbeda (LOT naik).`);
-    if (!lanjutBaru) return false;
-  }
-  return true;
-}
-
-function ambilInfoJarakDanShortcut(serviceKey) {
-  const st = routeStates[serviceKey];
-  const inp = getInputJarakElByService(serviceKey);
-  const manualVal = Math.max(0.1, parseAngkaKm(inp ? inp.value : '1') || 1);
-  if (st.manualKm) {
-    return { jarak: manualVal, isManualKm: true, shortcutInfo: null, routeMeta: st.lastRouteMeta || null };
-  }
-  if (st.lastRouteMeta && st.lastRouteMeta.totalKm) {
-    if (st.shortcutKm && st.shortcutKm > 0 && st.shortcutKm < st.lastRouteMeta.totalKm) {
-      const kmPintasan = Math.round(st.shortcutKm * 10) / 10;
-      const kmPeta = st.lastRouteMeta.totalKm;
-      const hematRp = Math.max(0, getOngkir(kmPeta) - getOngkir(kmPintasan));
-      return {
-        jarak: kmPintasan,
-        isManualKm: false,
-        shortcutInfo: { kmPeta, kmPintasan, hematRp },
-        routeMeta: st.lastRouteMeta
-      };
-    }
-    return { jarak: st.lastRouteMeta.totalKm, isManualKm: false, shortcutInfo: null, routeMeta: st.lastRouteMeta };
-  }
-  return { jarak: manualVal, isManualKm: false, shortcutInfo: null, routeMeta: null };
-}
 
 /* ==================== 1. CETAK BILL JASTIP ==================== */
 async function buatBillJastip() {
   if (!cekPraSyaratBuatBill('jastip')) return;
   const st = routeStates.jastip;
   const lokasiBoxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
-  if (lokasiBoxes.length === 0) { alert("⚠️ Minimal harus ada 1 lokasi toko!"); return; }
 
-  if (!st.manualKm) {
-    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) {
-      alert("⚠️ Titik Lokasi Customer (Tujuan Antar) belum ditandai! Tandai dulu di peta atau pakai GPS.");
-      return;
-    }
-    for (let i = 0; i < lokasiBoxes.length; i++) {
-      if (!lokasiBoxes[i].dataset.lat || !lokasiBoxes[i].dataset.lng) {
-        alert(`⚠️ Titik GPS/Peta pada LOKASI ${i + 1} belum dikunci!\n\nKunci titik lokasi terlebih dahulu agar jarak otomatis terhitung akurat.`);
-        return;
-      }
-    }
-    if (!st.lastRouteMeta) await hitungRuteOtomatis('jastip');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('jastip').length >= 2) {
+    await hitungRuteOtomatis('jastip');
   }
 
   let rincianItemText = "", ringkasanTeks = "";
@@ -7206,7 +7781,7 @@ async function buatBillJastip() {
     const lid = box.id.replace('jlok-', '');
     recalcLokasi(lid);
     const namaToko = (box.querySelector('.jNama')?.value || `Warung ${idx + 1}`).trim();
-    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : '';
+    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : ' [LINK MAPS]';
     rincianItemText += (idx > 0 ? '\n' : '') + `LOKASI ${idx + 1}: ${namaToko.toUpperCase()}${srcTag}`;
     box.querySelectorAll('.prodCardBox').forEach(r => {
       const nm = (r.querySelector('.dNama')?.value || '').trim() || 'Produk Jastip';
@@ -7228,7 +7803,9 @@ async function buatBillJastip() {
     return;
   }
 
-  const { jarak, isManualKm, shortcutInfo, routeMeta } = ambilInfoJarakDanShortcut('jastip');
+  const infoJarak = ambilInfoJarakDanShortcut('jastip');
+  const { jarak, isManualKm, shortcutInfo, routeMeta } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('jastip');
   const ongkir = getOngkir(jarak);
   const tungguMenit = parseAngkaRp(document.getElementById('jTunggu')?.value);
   const uangTunggu = getTunggu(tungguMenit);
@@ -7253,12 +7830,16 @@ async function buatBillJastip() {
   accumulatedDriverIncome += incThisOrder;
 
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'J', driverData.k, driverData.a, driverData.f, driverData.t);
-  const kmTag = isManualKm ? ' [JARAK MANUAL]' : (shortcutInfo ? ' [JALAN PINTAS]' : '');
+  const kmTag = buatTagOngkirBill(infoJarak);
   const biayaText = `\n----------------------------------------\nSubtotal Belanja Barang  : Rp ${subtotalBarang.toLocaleString('id-ID')}\nTotal Fee Produk         : Rp ${totalFeeProduk.toLocaleString('id-ID')} (${formatFeeKVal(totalFeeProduk)})\nOngkos Kirim (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${tungguMenit} Menit)  : ${uangTunggu > 0 ? 'Rp ' + uangTunggu.toLocaleString('id-ID') : '-'}\nFee Kesepakatan          : ${sepakat > 0 ? 'Rp ' + sepakat.toLocaleString('id-ID') : '-'}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
-  const finalBillText = buildReceiptPlainText("JASTIP / BELANJA", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo);
+  const finalBillText = buildReceiptPlainText(
+    "JASTIP / BELANJA", lotCode, rincianItemText + (extra.text || '') + biayaText,
+    grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo,
+    { isPP: false, keterangan: '', isManualKm, locationLinks }
+  );
   const sumberStr = [
-    `Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km)`,
+    `Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isManualKm ? ' Manual' : ''})`,
     totalFeeProduk > 0 ? `Fee Produk Rp ${totalFeeProduk.toLocaleString('id-ID')}` : '',
     uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '',
     sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '',
@@ -7269,7 +7850,7 @@ async function buatBillJastip() {
   lastGeneratedBillMeta = { service: "JASTIP", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
   catatKeBukuKas("🛍️ JASTIP", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('JASTIP', rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo);
+  hitungKomponenDanSimpanBillAwal('JASTIP', rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP: false, keterangan: '', locationLinks });
   syncDriverToFormAndStorage();
   updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK JASTIP — LOT ${driverData.lot}`, false);
@@ -7282,24 +7863,18 @@ async function buatBillJastip() {
   });
 }
 
-/* ==================== 2. CETAK BILL OJEK PANGGILAN ==================== */
+/* ==================== 2. CETAK BILL OJEK PANGGILAN (DUKUNG PP 2X & KETERANGAN) ==================== */
 async function buatBillOjek() {
   if (!cekPraSyaratBuatBill('ojek')) return;
   const st = routeStates.ojek;
 
-  if (!st.manualKm) {
-    if (!st.pickup || isNaN(st.pickup.lat) || isNaN(st.pickup.lng)) {
-      alert("⚠️ Titik Jemput Penumpang belum dikunci! Tekan '📍 Kunci GPS Sekarang' terlebih dahulu.");
-      return;
-    }
-    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) {
-      alert("⚠️ Titik Tujuan Antar belum ditandai! Tandai tujuan di peta terlebih dahulu.");
-      return;
-    }
-    if (!st.lastRouteMeta) await hitungRuteOtomatis('ojek');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('ojek').length >= 2) {
+    await hitungRuteOtomatis('ojek');
   }
 
-  const { jarak, isManualKm, shortcutInfo, routeMeta } = ambilInfoJarakDanShortcut('ojek');
+  const infoJarak = ambilInfoJarakDanShortcut('ojek');
+  const { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ojek');
   const ongkir = getOngkir(jarak);
   const extra = kumpulkanJasaTambahanText('ojek');
   const totalFeeComponents = extra.extraFeeCount;
@@ -7320,19 +7895,27 @@ async function buatBillOjek() {
   accumulatedDriverIncome += incThisOrder;
 
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'O', driverData.k, driverData.a, driverData.f, driverData.t);
-  const kmTag = isManualKm ? ' [JARAK MANUAL]' : (shortcutInfo ? ' [JALAN PINTAS]' : '');
-  const rincianItemText = `LAYANAN OJEK PANGGILAN\n- Jarak Tempuh : ${jarak} km${kmTag}\n- Tarif Ojek   : Rp ${ongkir.toLocaleString('id-ID')}`;
-  const ringkasanTeks = `• Ojek Panggilan (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`;
+  const kmTag = buatTagOngkirBill(infoJarak);
+  const rincianItemText = `LAYANAN OJEK PANGGILAN${isPP ? ' (PULANG-PERGI / PP)' : ''}\n- Jarak Tempuh : ${jarak} km${kmTag}\n- Tarif Ojek   : Rp ${ongkir.toLocaleString('id-ID')}`;
+  const ringkasanTeks = `• Ojek Panggilan${isPP ? ' (PP 2x)' : ''} (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`;
   const biayaText = `\n----------------------------------------\nTarif Ojek (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
-  const finalBillText = buildReceiptPlainText("OJEK PANGGILAN", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo);
-  const sumberStr = [`Tarif Ojek Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km)`, extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+  const finalBillText = buildReceiptPlainText(
+    isPP ? "OJEK PANGGILAN (PP)" : "OJEK PANGGILAN",
+    lotCode, rincianItemText + (extra.text || '') + biayaText,
+    grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo,
+    { isPP, keterangan, isManualKm, locationLinks }
+  );
+  const sumberStr = [
+    `Tarif Ojek Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`,
+    extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''
+  ].filter(Boolean).join(' + ');
 
   activeBillServiceSource = 'ojek';
   lastGeneratedBillMeta = { service: "OJEK PANGGILAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
-  catatKeBukuKas("🏍️ OJEK PANGGILAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, ringkasanTeks, 0, 0, ongkir, jarak, 0, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo);
+  catatKeBukuKas(isPP ? "🏍️ OJEK (PP)" : "🏍️ OJEK PANGGILAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, ringkasanTeks, 0, 0, ongkir, jarak, 0, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
   syncDriverToFormAndStorage();
   updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK OJEK — LOT ${driverData.lot}`, false);
@@ -7345,25 +7928,14 @@ async function buatBillOjek() {
   });
 }
 
-/* ==================== 3. CETAK BILL AMBIL PESANAN (SUDAH DIBAYAR) ==================== */
+/* ==================== 3. CETAK BILL AMBIL PESANAN (DUKUNG PP 2X & KETERANGAN) ==================== */
 async function buatBillAmbil() {
   if (!cekPraSyaratBuatBill('ambil')) return;
   const st = routeStates.ambil;
   const boxes = document.querySelectorAll('#ambilLokasi .lokasiBox');
-  if (boxes.length === 0) { alert("⚠️ Minimal harus ada 1 lokasi pengambilan!"); return; }
 
-  if (!st.manualKm) {
-    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) {
-      alert("⚠️ Titik Lokasi Customer (Tujuan Antar) belum ditandai!");
-      return;
-    }
-    for (let i = 0; i < boxes.length; i++) {
-      if (!boxes[i].dataset.lat || !boxes[i].dataset.lng) {
-        alert(`⚠️ Titik GPS/Peta pada LOKASI AMBIL ${i + 1} belum dikunci!`);
-        return;
-      }
-    }
-    if (!st.lastRouteMeta) await hitungRuteOtomatis('ambil');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('ambil').length >= 2) {
+    await hitungRuteOtomatis('ambil');
   }
 
   let rincianItemText = "", ringkasanTeks = "";
@@ -7372,12 +7944,14 @@ async function buatBillAmbil() {
 
   boxes.forEach((box, idx) => {
     const ket = (box.querySelector('.aNama')?.value || `Lokasi Pengambilan ${idx + 1}`).trim();
-    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : '';
+    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : ' [LINK MAPS]';
     rincianItemText += (idx > 0 ? '\n' : '') + `- Ambil ${idx + 1}: ${ket}${srcTag} (Fee Rp 2.000)`;
     ringkasanTeks += `• Ambil ${idx + 1}: ${ket} (Fee Rp 2.000)<br>`;
   });
 
-  const { jarak, isManualKm, shortcutInfo, routeMeta } = ambilInfoJarakDanShortcut('ambil');
+  const infoJarak = ambilInfoJarakDanShortcut('ambil');
+  const { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ambil');
   const ongkir = getOngkir(jarak);
   const parkir = parseAngkaRp(document.getElementById('aParkir')?.value);
   const extra = kumpulkanJasaTambahanText('ambil');
@@ -7399,17 +7973,26 @@ async function buatBillAmbil() {
   accumulatedDriverIncome += incThisOrder;
 
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'A', driverData.k, driverData.a, driverData.f, driverData.t);
-  const kmTag = isManualKm ? ' [JARAK MANUAL]' : (shortcutInfo ? ' [JALAN PINTAS]' : '');
+  const kmTag = buatTagOngkirBill(infoJarak);
   const biayaText = `\n----------------------------------------\nFee Ambil (${jumlahTitik} Titik)        : Rp ${feeAmbil.toLocaleString('id-ID')}\nOngkos Kirim (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
-  const finalBillText = buildReceiptPlainText("AMBIL PESANAN (LUNAS)", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo);
-  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km)`, `Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`, extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+  const finalBillText = buildReceiptPlainText(
+    isPP ? "AMBIL PESANAN (PP)" : "AMBIL PESANAN (LUNAS)",
+    lotCode, rincianItemText + (extra.text || '') + biayaText,
+    grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo,
+    { isPP, keterangan, isManualKm, locationLinks }
+  );
+  const sumberStr = [
+    `Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`,
+    `Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`,
+    extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''
+  ].filter(Boolean).join(' + ');
 
   activeBillServiceSource = 'ambil';
   lastGeneratedBillMeta = { service: "AMBIL PESANAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
-  catatKeBukuKas("📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo);
+  catatKeBukuKas(isPP ? "📦 AMBIL PESANAN (PP)" : "📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
   syncDriverToFormAndStorage();
   updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK AMBIL PESANAN — LOT ${driverData.lot}`, false);
@@ -7422,25 +8005,19 @@ async function buatBillAmbil() {
   });
 }
 
-/* ==================== 4. CETAK BILL ORDERAN CUSTOM / KHUSUS ==================== */
+/* ==================== 4. CETAK BILL ORDERAN CUSTOM / KHUSUS (DUKUNG PP 2X & KETERANGAN) ==================== */
 async function buatBillCustom() {
   if (!cekPraSyaratBuatBill('custom')) return;
   const st = routeStates.custom;
 
-  if (!st.manualKm) {
-    if (!st.pickup || isNaN(st.pickup.lat) || isNaN(st.pickup.lng)) {
-      alert("⚠️ Titik Awal / Lokasi Tugas belum dikunci! Tekan '📍 Kunci GPS Sekarang' terlebih dahulu.");
-      return;
-    }
-    if (!st.dest || isNaN(st.dest.lat) || isNaN(st.dest.lng)) {
-      alert("⚠️ Titik Tujuan / Customer belum ditandai!");
-      return;
-    }
-    if (!st.lastRouteMeta) await hitungRuteOtomatis('custom');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('custom').length >= 2) {
+    await hitungRuteOtomatis('custom');
   }
 
   const deskripsi = (document.getElementById('cDeskripsi')?.value || '').trim() || 'Tugas Khusus NEXT LEVEL';
-  const { jarak, isManualKm, shortcutInfo, routeMeta } = ambilInfoJarakDanShortcut('custom');
+  const infoJarak = ambilInfoJarakDanShortcut('custom');
+  const { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('custom');
   const ongkir = getOngkir(jarak);
   const sepakat = parseAngkaRp(document.getElementById('cSepakat')?.value);
   const parkir = parseAngkaRp(document.getElementById('cParkir')?.value);
@@ -7465,14 +8042,19 @@ async function buatBillCustom() {
   accumulatedDriverIncome += incThisOrder;
 
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'C', driverData.k, driverData.a, driverData.f, driverData.t);
-  const kmTag = isManualKm ? ' [JARAK MANUAL]' : (shortcutInfo ? ' [JALAN PINTAS]' : '');
-  const rincianItemText = `TUGAS KHUSUS / CUSTOM:\n- ${deskripsi}`;
-  const ringkasanTeks = `• Custom: ${deskripsi} - Fee Rp ${sepakat.toLocaleString('id-ID')}<br>`;
+  const kmTag = buatTagOngkirBill(infoJarak);
+  const rincianItemText = `TUGAS KHUSUS / CUSTOM${isPP ? ' (PULANG-PERGI / PP)' : ''}:\n- ${deskripsi}`;
+  const ringkasanTeks = `• Custom${isPP ? ' (PP 2x)' : ''}: ${deskripsi} - Fee Rp ${sepakat.toLocaleString('id-ID')}<br>`;
   const biayaText = `\n----------------------------------------\nOngkos Kirim (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${tungguMenit} Menit)  : ${uangTunggu > 0 ? 'Rp ' + uangTunggu.toLocaleString('id-ID') : '-'}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
-  const finalBillText = buildReceiptPlainText("ORDERAN CUSTOM / KHUSUS", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo);
+  const finalBillText = buildReceiptPlainText(
+    isPP ? "ORDERAN CUSTOM (PP)" : "ORDERAN CUSTOM / KHUSUS",
+    lotCode, rincianItemText + (extra.text || '') + biayaText,
+    grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo,
+    { isPP, keterangan, isManualKm, locationLinks }
+  );
   const sumberStr = [
-    `Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km)`,
+    `Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`,
     sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '',
     uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '',
     extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''
@@ -7481,8 +8063,8 @@ async function buatBillCustom() {
   activeBillServiceSource = 'custom';
   lastGeneratedBillMeta = { service: "ORDERAN CUSTOM", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
-  catatKeBukuKas("⭐ ORDERAN CUSTOM", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('CUSTOM KHUSUS', rincianItemText, ringkasanTeks, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo);
+  catatKeBukuKas(isPP ? "⭐ ORDERAN CUSTOM (PP)" : "⭐ ORDERAN CUSTOM", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('CUSTOM KHUSUS', rincianItemText, ringkasanTeks, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
   syncDriverToFormAndStorage();
   updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK CUSTOM — LOT ${driverData.lot}`, false);
@@ -7543,18 +8125,15 @@ function closeBill() {
 function resetFormService(serviceKey) {
   if (!serviceKey || !routeStates[serviceKey]) return;
   routeStates[serviceKey] = (serviceKey === 'ojek' || serviceKey === 'custom')
-    ? { pickup: null, dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null }
-    : { dest: null, manualKm: false, shortcutKm: null, lastRouteMeta: null };
-  emergencyManualKmUnlocked[serviceKey] = false;
-  Object.keys(gpsFailedSlots).forEach(k => {
-    if (k.startsWith(serviceKey)) delete gpsFailedSlots[k];
-  });
+    ? { pickup: null, pickupLink: '', dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false }
+    : { dest: null, destLink: '', manualKm: false, shortcutKm: null, lastRouteMeta: null, isPP: false };
   localStorage.removeItem('nl_' + serviceKey + '_draft');
 
   const extraBox = document.getElementById(serviceKey + 'ExtraServices');
   if (extraBox) extraBox.innerHTML = '';
 
   if (serviceKey === 'jastip') {
+    setNilaiInputLink('linkInput_jastip_dest', '');
     document.getElementById('jastipLokasi').innerHTML = '';
     jastipId = 0;
     addJastipLokasi(true);
@@ -7562,19 +8141,25 @@ function resetFormService(serviceKey) {
       const el = document.getElementById(id);
       if (el) el.value = (id === 'jJarak' ? '1' : '0');
     });
-    const jInp = document.getElementById('jJarak');
-    if (jInp) { jInp.readOnly = true; jInp.style.background = '#fff3cd'; }
   } else if (serviceKey === 'ambil') {
+    setNilaiInputLink('linkInput_ambil_dest', '');
     document.getElementById('ambilLokasi').innerHTML = '';
     ambilId = 0;
     addAmbilLokasi(true);
-    if (document.getElementById('aJarak')) { document.getElementById('aJarak').value = '1'; document.getElementById('aJarak').readOnly = true; document.getElementById('aJarak').style.background = '#fff3cd'; }
+    if (document.getElementById('aJarak')) document.getElementById('aJarak').value = '1';
     if (document.getElementById('aParkir')) document.getElementById('aParkir').value = '0';
+    if (document.getElementById('aKeterangan')) document.getElementById('aKeterangan').value = '';
   } else if (serviceKey === 'ojek') {
-    if (document.getElementById('oJarak')) { document.getElementById('oJarak').value = '1'; document.getElementById('oJarak').readOnly = true; document.getElementById('oJarak').style.background = '#fff3cd'; }
+    setNilaiInputLink('linkInput_ojek_pickup', '');
+    setNilaiInputLink('linkInput_ojek_dest', '');
+    if (document.getElementById('oJarak')) document.getElementById('oJarak').value = '1';
+    if (document.getElementById('oKeterangan')) document.getElementById('oKeterangan').value = '';
   } else if (serviceKey === 'custom') {
+    setNilaiInputLink('linkInput_custom_pickup', '');
+    setNilaiInputLink('linkInput_custom_dest', '');
     if (document.getElementById('cDeskripsi')) document.getElementById('cDeskripsi').value = '';
-    if (document.getElementById('cJarak')) { document.getElementById('cJarak').value = '1'; document.getElementById('cJarak').readOnly = true; document.getElementById('cJarak').style.background = '#fff3cd'; }
+    if (document.getElementById('cKeterangan')) document.getElementById('cKeterangan').value = '';
+    if (document.getElementById('cJarak')) document.getElementById('cJarak').value = '1';
     if (document.getElementById('cSepakat')) document.getElementById('cSepakat').value = '15000';
     if (document.getElementById('cParkir')) document.getElementById('cParkir').value = '0';
     if (document.getElementById('cTunggu')) document.getElementById('cTunggu').value = '0';
@@ -7713,7 +8298,6 @@ async function bootDriverApp() {
     evaluasiStatusLeadDriverSaya();
     updateFinancialDashboard();
 
-    /* Sinkronisasi latar belakang dari Firebase agar data LOT/rekening/buku kas selalu terbaru */
     ambilDataDriverCepat(savedNrp).then((freshData) => {
       if (freshData) {
         terapkanDataDriverKeUI(freshData);
