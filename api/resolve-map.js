@@ -31,25 +31,32 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Hanya mendukung link Google Maps' });
   }
 
-  function extractCoords(text) {
+  // Validasi ketat koordinat khusus wilayah Indonesia (mencegah nyasar ke luar negeri / ongkir jutaan)
+  function isInsideIndonesia(lat, lng) {
+    return !isNaN(lat) && !isNaN(lng) && lat >= -11.5 && lat <= 6.5 && lng >= 94.5 && lng <= 141.5;
+  }
+
+  // Hanya pola koordinat resmi Google Maps (HAPUS regex angka acak dari HTML)
+  function extractOfficialCoords(text) {
     if (!text) return null;
     let decoded = String(text);
     try { decoded = decodeURIComponent(decoded); } catch (e) {}
-    const patterns = [
-      /@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/,
-      /[?&](?:q|query|ll|destination|origin|center)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
-      /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
-      /\/dir\/[^/]*\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
-      /\/place\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i,
-      /\[null,null,(-?\d+\.\d+),(-?\d+\.\d+)\]/,
-      /(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})/
+
+    const officialPatterns = [
+      /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g,
+      /@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/g,
+      /[?&](?:q|query|ll|destination|origin|center)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/gi,
+      /\/dir\/[^/]*\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/gi,
+      /\/place\/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/gi,
+      /\[null,null,(-?\d+\.\d+),(-?\d+\.\d+)\]/g
     ];
-    for (const pat of patterns) {
-      const m = decoded.match(pat);
-      if (m) {
+
+    for (const pat of officialPatterns) {
+      let m;
+      while ((m = pat.exec(decoded)) !== null) {
         const lat = parseFloat(m[1]);
         const lng = parseFloat(m[2]);
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        if (isInsideIndonesia(lat, lng)) {
           return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
         }
       }
@@ -57,7 +64,7 @@ export default async function handler(req, res) {
     return null;
   }
 
-  const direct = extractCoords(parsedUrl.toString());
+  const direct = extractOfficialCoords(parsedUrl.toString());
   if (direct) {
     return res.status(200).json({ ok: true, lat: direct.lat, lng: direct.lng, resolvedUrl: parsedUrl.toString() });
   }
@@ -77,17 +84,21 @@ export default async function handler(req, res) {
     clearTimeout(timer);
 
     const finalUrl = resp.url || parsedUrl.toString();
-    let coords = extractCoords(finalUrl);
+    let coords = extractOfficialCoords(finalUrl);
 
     if (!coords) {
       const html = await resp.text();
-      coords = extractCoords(html);
+      coords = extractOfficialCoords(html);
     }
 
     if (coords) {
       return res.status(200).json({ ok: true, lat: coords.lat, lng: coords.lng, resolvedUrl: finalUrl });
     }
-    return res.status(200).json({ ok: false, resolvedUrl: finalUrl, error: 'Koordinat tidak ditemukan di link' });
+    return res.status(200).json({
+      ok: false,
+      resolvedUrl: finalUrl,
+      error: 'Koordinat lokasi Indonesia tidak ditemukan di link ini. Silakan tempel ulang link Maps yang valid atau pilih titik di peta.'
+    });
   } catch (err) {
     return res.status(502).json({ ok: false, error: 'Gagal mengurai link Google Maps' });
   }
