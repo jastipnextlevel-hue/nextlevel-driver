@@ -2229,9 +2229,17 @@ body.chat-room-locked {
           
           <div id="jastipLokasi"></div>
           
-          <div class="flex gap-2 items-center my-3">
-            <button class="btn-sm flex-1 py-2" onclick="addJastipLokasi()">+ TAMBAH LOKASI</button>
-            <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('jastip')">💼 + TAMBAH JASA LAIN</button>
+          <div class="my-2">
+            <button class="btn-sm w-full py-2" onclick="addJastipLokasi()">+ TAMBAH LOKASI TOKO</button>
+          </div>
+          <div class="card" style="background:rgba(124,58,237,0.22); border:2px solid #c4b5fd; margin-top:8px; margin-bottom:10px; padding:10px;">
+            <div class="font-black text-yellow-300 mb-2" style="font-size:11px; letter-spacing:0.4px;">💼 TAMBAH JASA (1 BILL)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="btn-sm py-2" style="background:#fff7ed; color:#9a3412; border-color:#fdba74; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('jastip', 'jastip')">🛍️ Jastip</button>
+              <button type="button" class="btn-sm py-2" style="background:#eff6ff; color:#1e40af; border-color:#93c5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('jastip', 'ambil')">📦 Ambil Pesanan</button>
+              <button type="button" class="btn-sm py-2" style="background:#f0fdf4; color:#166534; border-color:#86efac; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('jastip', 'ojek')">🏍️ Ojek Panggilan</button>
+              <button type="button" class="btn-sm py-2" style="background:#faf5ff; color:#6d28d9; border-color:#c4b5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('jastip', 'custom')">⭐ Pesanan Custom</button>
+            </div>
           </div>
 
           <div id="jastipExtraServices" class="flex-col flex gap-2 mb-3"></div>
@@ -2320,8 +2328,14 @@ body.chat-room-locked {
             <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ojek" class="km-mode-badge auto">AUTO</span></label>
             <input id="oJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ojek')">
           </div>
-          <div class="flex gap-2 mb-3">
-            <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('ojek')">💼 + TAMBAH JASA LAIN</button>
+          <div class="card" style="background:rgba(124,58,237,0.22); border:2px solid #c4b5fd; margin-top:8px; margin-bottom:10px; padding:10px;">
+            <div class="font-black text-yellow-300 mb-2" style="font-size:11px; letter-spacing:0.4px;">💼 TAMBAH JASA (1 BILL)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="btn-sm py-2" style="background:#fff7ed; color:#9a3412; border-color:#fdba74; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ojek', 'jastip')">🛍️ Jastip</button>
+              <button type="button" class="btn-sm py-2" style="background:#eff6ff; color:#1e40af; border-color:#93c5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ojek', 'ambil')">📦 Ambil Pesanan</button>
+              <button type="button" class="btn-sm py-2" style="background:#f0fdf4; color:#166534; border-color:#86efac; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ojek', 'ojek')">🏍️ Ojek Panggilan</button>
+              <button type="button" class="btn-sm py-2" style="background:#faf5ff; color:#6d28d9; border-color:#c4b5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ojek', 'custom')">⭐ Pesanan Custom</button>
+            </div>
           </div>
           <div id="ojekExtraServices" class="flex-col flex gap-2 mb-3"></div>
           <button class="btn-y w-full py-3" onclick="buatBillOjek()">🚀 BUAT BILL OJEK PANGGILAN</button>
@@ -2349,9 +2363,17 @@ body.chat-room-locked {
           </div>
 
           <div id="ambilLokasi"></div>
-          <div class="flex gap-2 items-center my-3">
-            <button class="btn-sm flex-1 py-2" onclick="addAmbilLokasi()">+ TAMBAH LOKASI</button>
-            <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('ambil')">💼 + TAMBAH JASA LAIN</button>
+          <div class="my-2">
+            <button class="btn-sm w-full py-2" onclick="addAmbilLokasi()">+ TAMBAH LOKASI AMBIL</button>
+          </div>
+          <div class="card" style="background:rgba(124,58,237,0.22); border:2px solid #c4b5fd; margin-top:8px; margin-bottom:10px; padding:10px;">
+            <div class="font-black text-yellow-300 mb-2" style="font-size:11px; letter-spacing:0.4px;">💼 TAMBAH JASA (1 BILL)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="btn-sm py-2" style="background:#fff7ed; color:#9a3412; border-color:#fdba74; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ambil', 'jastip')">🛍️ Jastip</button>
+              <button type="button" class="btn-sm py-2" style="background:#eff6ff; color:#1e40af; border-color:#93c5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ambil', 'ambil')">📦 Ambil Pesanan</button>
+              <button type="button" class="btn-sm py-2" style="background:#f0fdf4; color:#166534; border-color:#86efac; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ambil', 'ojek')">🏍️ Ojek Panggilan</button>
+              <button type="button" class="btn-sm py-2" style="background:#faf5ff; color:#6d28d9; border-color:#c4b5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('ambil', 'custom')">⭐ Pesanan Custom</button>
+            </div>
           </div>
           <div id="ambilExtraServices" class="flex-col flex gap-2 mb-3"></div>
 
@@ -2434,8 +2456,14 @@ body.chat-room-locked {
             </div>
           </div>
 
-          <div class="flex gap-2 mb-3">
-            <button class="btn-sm flex-1 py-2 btn-purple" style="border-color:white;" onclick="openTambahJasaModal('custom')">💼 + TAMBAH JASA LAIN</button>
+          <div class="card" style="background:rgba(124,58,237,0.22); border:2px solid #c4b5fd; margin-top:8px; margin-bottom:10px; padding:10px;">
+            <div class="font-black text-yellow-300 mb-2" style="font-size:11px; letter-spacing:0.4px;">💼 TAMBAH JASA (1 BILL)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="btn-sm py-2" style="background:#fff7ed; color:#9a3412; border-color:#fdba74; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('custom', 'jastip')">🛍️ Jastip</button>
+              <button type="button" class="btn-sm py-2" style="background:#eff6ff; color:#1e40af; border-color:#93c5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('custom', 'ambil')">📦 Ambil Pesanan</button>
+              <button type="button" class="btn-sm py-2" style="background:#f0fdf4; color:#166534; border-color:#86efac; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('custom', 'ojek')">🏍️ Ojek Panggilan</button>
+              <button type="button" class="btn-sm py-2" style="background:#faf5ff; color:#6d28d9; border-color:#c4b5fd; font-size:10.5px;" onclick="tambahJasaEkstraLangsung('custom', 'custom')">⭐ Pesanan Custom</button>
+            </div>
           </div>
           <div id="customExtraServices" class="flex-col flex gap-2 mb-3"></div>
 
@@ -2816,7 +2844,7 @@ body.chat-room-locked {
     </div>
 
     <button type="button" class="cta-button" style="background:linear-gradient(90deg, #059669 0%, #10b981 100%); padding:12px;" onclick="tutupModalPengingatUang()">
-      ✅ SIAP, SAYA MENGERTI (LIHAT BILL)
+      ✅ OKE, SUDAH SAYA SISIHKAN
     </button>
   </div>
 </div>
@@ -2828,6 +2856,56 @@ body.chat-room-locked {
       ✕
     </button>
     <img id="fullImageTarget" src="" alt="Pratinjau Layar Penuh" style="max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.85);">
+  </div>
+</div>
+
+
+<!-- ==================== REVISI #7: POP-UP CEK TITIK MAPS SEBELUM BUAT BILL ==================== -->
+<div class="custom-modal" id="modalConfirmMapsBeforeBill" style="z-index:620;">
+  <div class="modal-inner" style="border:2.5px solid #0284c7; max-height:90vh; overflow-y:auto;">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="font-black" style="font-size:13px; color:#0369a1;">🗺️ CEK KESESUAIAN TITIK MAPS SEBELUM BUAT BILL</h3>
+      <button type="button" onclick="tutupModalConfirmMapsBill()" style="background:none; border:none; color:#64748b; font-size:18px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:11px; color:#475569; margin-bottom:9px; line-height:1.45;">
+      Pastikan satu per satu titik lokasi &amp; jarak di bawah ini sudah benar sebelum LOT dicatat agar tidak terjadi salah ongkir atau bill dobel.
+    </p>
+    <div id="confirmMapsPointsList" class="flex-col flex gap-2 mb-2"></div>
+    <div id="confirmMapsSummaryBox" class="p-2 mb-2" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; font-size:11.5px; color:#065f46;"></div>
+    <div id="confirmMapsFarWarn" class="hidden p-2 mb-2" style="background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; font-size:11px; color:#92400e; font-weight:700;"></div>
+    <div class="flex gap-2 mt-3">
+      <button type="button" class="cta-button" style="width:auto; background:#64748b; box-shadow:none; padding:11px 12px; font-size:11px;" onclick="tutupModalConfirmMapsBill()">✏️ Perbaiki Dulu</button>
+      <button type="button" class="cta-button flex-1" style="background:linear-gradient(90deg, #059669 0%, #10b981 100%); padding:11px; font-size:11.5px;" onclick="eksekusiBuatBillSetelahKonfirmasi()">✅ Semua Titik Sesuai, Buat Bill</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REVISI #10: KUNCI LAYAR TOTAL BILL BELUM TERSIMPAN ==================== -->
+<div class="custom-modal" id="modalPendingBillLock" style="z-index:9990; background:rgba(15,23,42,0.92);">
+  <div class="modal-inner text-center" style="border:3px solid #dc2626;">
+    <div style="font-size:38px; margin-bottom:6px;">⚠️🔒</div>
+    <h3 class="font-black" style="font-size:14.5px; color:#b91c1c; margin-bottom:6px;">BILL BELUM TERSIMPAN KE SERVER!</h3>
+    <p style="font-size:11.5px; color:#334155; line-height:1.5; margin-bottom:10px;">
+      Koneksi internet sempat terputus saat mengirim bill ke Firebase. Demi mencegah <b>bill hantu</b> dan ketidaksesuaian setoran, layar dikunci sampai bill ini benar-benar masuk ke server.
+    </p>
+    <div id="pendingBillLockInfo" class="p-2 mb-3 text-left" style="background:#fef2f2; border:1px solid #fca5a5; border-radius:10px; font-size:11px; color:#7f1d1d;"></div>
+    <button type="button" id="btnRetryPendingBill" class="cta-button" style="background:linear-gradient(90deg, #dc2626 0%, #ea580c 100%); padding:13px; font-size:12.5px;" onclick="kirimUlangPendingBillKeServer()">
+      🔄 KIRIM ULANG KE SERVER FIREBASE
+    </button>
+  </div>
+</div>
+
+<!-- ==================== REVISI #14: KUNCI VERSI WAJIB (ANTI-CACHE LAMA) ==================== -->
+<div class="custom-modal" id="modalForceUpdateVersion" style="z-index:9995; background:rgba(15,23,42,0.95);">
+  <div class="modal-inner text-center" style="border:3px solid #facc15;">
+    <div style="font-size:38px; margin-bottom:6px;">🔄✨</div>
+    <h3 class="font-black" style="font-size:15px; color:#0f172a; margin-bottom:6px;">PEMBARUAN APLIKASI TERSEDIA</h3>
+    <p style="font-size:12px; color:#475569; line-height:1.5; margin-bottom:14px;">
+      Versi aplikasi di browser HP Anda masih menggunakan cache lama. Tekan tombol di bawah untuk memuat versi terbaru NEXT LEVEL Driver agar semua fitur &amp; hitungan LOT akurat 100%.
+    </p>
+    <button type="button" class="cta-button" style="background:linear-gradient(90deg, #16a34a 0%, #059669 100%); padding:13px; font-size:12.5px;" onclick="paksaRefreshVersiBaruDriver()">
+      🔄 WAJIB PERBARUI APLIKASI SEKARANG
+    </button>
   </div>
 </div>
 
@@ -9590,6 +9668,794 @@ async function bootDriverApp() {
     switchMainScreen('screen-landing', false);
   }
 }
+
+
+/* ==================== REVISI V6: FIREBASE-FIRST BILLS, ANTI-HANTU, KONFIRMASI MAPS, PENGINGAT KELUAR & VERSION LOCK ==================== */
+const APP_DRIVER_VERSION = 'v6';
+const PENDING_BILL_LOCK_KEY = 'nl_pending_bill_lock_v6';
+let driverBillsV2Map = {};
+let driverBillsV2Ref = null;
+let pendingConfirmBillAction = null;
+let pendingLeaveBillAfterReminder = false;
+let lastReminderPayload = null;
+let activeOrderBillIdMap = {};
+
+function paksaRefreshVersiBaruDriver() {
+  if ('caches' in window) {
+    caches.keys().then(names => names.forEach(n => caches.delete(n))).catch(() => {});
+  }
+  const sep = window.location.href.includes('?') ? '&' : '?';
+  window.location.replace(window.location.href.split('#')[0] + sep + 'v=' + Date.now());
+}
+
+function pasangWatcherVersiWajibDriver() {
+  db.ref('system_config/minDriverVersion').on('value', (snap) => {
+    const minVer = String(snap.val() || '').trim();
+    if (minVer && minVer !== APP_DRIVER_VERSION) {
+      const curNum = parseInt(APP_DRIVER_VERSION.replace(/\D/g, ''), 10) || 6;
+      const minNum = parseInt(minVer.replace(/\D/g, ''), 10) || 6;
+      if (minNum > curNum) {
+        document.getElementById('modalForceUpdateVersion')?.classList.add('open');
+      }
+    }
+  });
+}
+
+// REVISI #11: Hitung LOT, K, A, F, T 100% dari Firebase driver_bills_v2/{nrp} (hanya yang status === 'unpaid')
+function pasangListenerBillsV2Driver(nrp) {
+  if (driverBillsV2Ref) { driverBillsV2Ref.off(); driverBillsV2Ref = null; }
+  driverBillsV2Map = {};
+  if (!nrp) return;
+  driverBillsV2Ref = db.ref('driver_bills_v2/' + nrp);
+  driverBillsV2Ref.on('value', (snap) => {
+    driverBillsV2Map = snap.val() || {};
+    const billsArr = Object.keys(driverBillsV2Map).map(k => ({ id: k, ...driverBillsV2Map[k] }));
+    if (billsArr.length > 0) {
+      const unpaid = billsArr.filter(b => b && b.status === 'unpaid');
+      const totalLot = unpaid.length;
+      const totalK = unpaid.reduce((s, b) => s + (parseInt(b.k || 0, 10) || 0), 0);
+      const totalA = unpaid.reduce((s, b) => s + (parseInt(b.a || 0, 10) || 0), 0);
+      const totalF = unpaid.reduce((s, b) => s + (parseInt(b.f || 0, 10) || 0), 0);
+      const totalT = totalK + totalA + totalF;
+
+      driverData.lot = totalLot;
+      driverData.k = totalK;
+      driverData.a = totalA;
+      driverData.f = totalF;
+      driverData.t = totalT;
+      if (document.getElementById('fLot')) document.getElementById('fLot').value = totalLot;
+      if (document.getElementById('fK')) document.getElementById('fK').value = totalK;
+      if (document.getElementById('fA')) document.getElementById('fA').value = totalA;
+      if (document.getElementById('fF')) document.getElementById('fF').value = totalF;
+      if (document.getElementById('fT')) document.getElementById('fT').value = totalT;
+
+      // Sinkronkan Buku Kas & Pendapatan 100% dari server (tidak terpecah di localStorage)
+      const validBills = billsArr.filter(b => b && b.status !== 'void').sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      accumulatedDriverIncome = validBills.reduce((s, b) => s + (parseInt(b.incomeDriver || 0, 10) || 0), 0);
+      updateFinancialDashboard();
+      if (currentActiveDriverPage === 'keuangan-detail') renderBukuKas();
+    }
+  });
+}
+
+// REVISI #10: Cek sesi profil, NRP & status LEAD DRIVER dari Firebase sebelum buat bill
+async function pastikanSesiProfilUtuhSebelumBill() {
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) {
+    alert('⚠️ Sesi NRP tidak ditemukan. Silakan login ulang.');
+    return false;
+  }
+  if (!driverData || !driverData.driver || !leadDriversMap) {
+    tampilkanLoadingNextLevel(true, 'Memverifikasi Akun...', 'Memastikan profil & status LEAD DRIVER dari server');
+    try {
+      const [drvSnap, leadSnap] = await Promise.all([
+        db.ref('drivers/' + nrp).once('value'),
+        db.ref('lead_drivers/' + nrp).once('value')
+      ]);
+      if (drvSnap.exists()) {
+        const val = drvSnap.val();
+        driverData.driver = driverData.driver || val.driver || '';
+        driverData.motor = driverData.motor || val.motor || '';
+      }
+      if (leadSnap.exists()) {
+        if (!leadDriversMap) leadDriversMap = {};
+        leadDriversMap[nrp] = leadSnap.val();
+        evaluasiStatusLeadDriverSaya();
+      }
+    } catch (e) {
+      tampilkanLoadingNextLevel(false);
+      alert('⚠️ Koneksi ke server terputus saat mengecek profil akun. Pastikan sinyal stabil sebelum membuat bill.');
+      return false;
+    }
+    tampilkanLoadingNextLevel(false);
+  }
+  return true;
+}
+
+// REVISI #10 & #8: Simpan Bill ke Firebase (driver_bills_v2) + Kunci Layar Jika Gagal Kirim + 1 Order = 1 Bill
+async function simpanBillV2KeFirebaseDenganKunci(billRecord) {
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) return false;
+  const orderIdKey = billRecord.orderId || '';
+  let billId = billRecord.id || (orderIdKey && activeOrderBillIdMap[orderIdKey]) || ('bill_' + Date.now() + '_' + Math.floor(100 + Math.random() * 900));
+  billRecord.id = billId;
+  billRecord.nrp = nrp;
+  billRecord.status = 'unpaid';
+  billRecord.updatedAt = Date.now();
+  if (!billRecord.timestamp) billRecord.timestamp = Date.now();
+
+  // Simpan antrean wajib kirim dulu sebelum kirim ke Firebase
+  try { localStorage.setItem(PENDING_BILL_LOCK_KEY, JSON.stringify(billRecord)); } catch (e) {}
+
+  try {
+    await db.ref(`driver_bills_v2/${nrp}/${billId}`).set(billRecord);
+    if (orderIdKey) activeOrderBillIdMap[orderIdKey] = billId;
+    localStorage.removeItem(PENDING_BILL_LOCK_KEY);
+    document.getElementById('modalPendingBillLock')?.classList.remove('open');
+    return true;
+  } catch (err) {
+    tampilkanKunciLayarPendingBill(billRecord);
+    return false;
+  }
+}
+
+function tampilkanKunciLayarPendingBill(rec) {
+  const infoEl = document.getElementById('pendingBillLockInfo');
+  if (infoEl && rec) {
+    infoEl.innerHTML = `<b>Layanan:</b> ${escapeHtml(rec.serviceName || 'ORDER')}<br><b>LOT:</b> ${escapeHtml(rec.lotCode || '-')}<br><b>Total Bayar:</b> Rp ${(rec.grandTotal || 0).toLocaleString('id-ID')}<br><b>Setoran (K/A/F):</b> Rp ${(rec.k||0).toLocaleString('id-ID')} / Rp ${(rec.a||0).toLocaleString('id-ID')} / Rp ${(rec.f||0).toLocaleString('id-ID')}`;
+  }
+  document.getElementById('modalPendingBillLock')?.classList.add('open');
+}
+
+function cekDanKunciPendingBillSaatBoot() {
+  try {
+    const raw = localStorage.getItem(PENDING_BILL_LOCK_KEY);
+    if (!raw) return;
+    const rec = JSON.parse(raw);
+    if (rec && rec.id) {
+      tampilkanKunciLayarPendingBill(rec);
+    }
+  } catch (e) {}
+}
+
+async function kirimUlangPendingBillKeServer() {
+  const btn = document.getElementById('btnRetryPendingBill');
+  try {
+    const raw = localStorage.getItem(PENDING_BILL_LOCK_KEY);
+    if (!raw) { document.getElementById('modalPendingBillLock')?.classList.remove('open'); return; }
+    const rec = JSON.parse(raw);
+    if (btn) { btn.disabled = true; btn.innerText = '⏳ Mengirim ke Firebase...'; }
+    const ok = await simpanBillV2KeFirebaseDenganKunci(rec);
+    if (ok) {
+      showToastMessage('✅ Bill berhasil tersimpan ke server Firebase! Kunci layar dibuka.');
+    } else {
+      alert('⚠️ Masih gagal terhubung ke Firebase. Cek koneksi data/WiFi Anda lalu tekan Kirim Ulang.');
+    }
+  } catch (e) {
+    alert('⚠️ Gagal mengirim ulang bill.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = '🔄 KIRIM ULANG KE SERVER FIREBASE'; }
+  }
+}
+
+window.addEventListener('online', () => {
+  if (localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
+    kirimUlangPendingBillKeServer();
+  }
+});
+
+// REVISI #7: Pop-up Cek & Konfirmasi Kesesuaian Titik Maps Sebelum Buat Bill (Semua Jasa)
+function bukaModalConfirmMapsSebelumBill(serviceKey, onConfirmFn) {
+  const listEl = document.getElementById('confirmMapsPointsList');
+  const sumEl = document.getElementById('confirmMapsSummaryBox');
+  const warnEl = document.getElementById('confirmMapsFarWarn');
+  if (!listEl || !sumEl) { onConfirmFn(); return; }
+
+  const st = routeStates[serviceKey] || {};
+  const points = [];
+  if (serviceKey === 'ojek' || serviceKey === 'custom') {
+    const pLink = document.getElementById('linkInput_' + serviceKey + '_pickup')?.value.trim() || st.pickupLink || '';
+    const dLink = document.getElementById('linkInput_' + serviceKey + '_dest')?.value.trim() || st.destLink || '';
+    points.push({ title: serviceKey === 'ojek' ? '📍 Titik Jemput Customer' : '📍 Titik Awal / Customer', link: pLink });
+    points.push({ title: serviceKey === 'ojek' ? '🏁 Lokasi Tujuan Antar' : '🏁 Lokasi Tujuan / Tugas', link: dLink });
+  } else {
+    const sel = serviceKey === 'jastip' ? '#jastipLokasi .lokasiBox' : '#ambilLokasi .lokasiBox';
+    document.querySelectorAll(sel).forEach((box, idx) => {
+      const nm = box.querySelector(serviceKey === 'jastip' ? '.jNama' : '.aNama')?.value.trim() || `Lokasi ${idx + 1}`;
+      const lnk = box.dataset.link || box.querySelector('.loc-link-input')?.value.trim() || '';
+      points.push({ title: `🏪 ${nm}`, link: lnk });
+    });
+    const destLink = document.getElementById('linkInput_' + serviceKey + '_dest')?.value.trim() || st.destLink || '';
+    points.push({ title: '🏠 Lokasi Pengiriman (Customer)', link: destLink });
+  }
+
+  listEl.innerHTML = points.map((pt, i) => `
+    <div class="p-2" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; font-size:11px;">
+      <div class="flex justify-between items-center gap-2">
+        <b style="color:#0f172a;">${i + 1}. ${escapeHtml(pt.title)}</b>
+        ${pt.link ? `<a href="${escapeHtml(pt.link)}" target="_blank" style="background:#0284c7; color:#fff; padding:4px 8px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none; white-space:nowrap;">📍 Cek di Maps</a>` : `<span style="color:#dc2626; font-weight:800;">Link Kosong</span>`}
+      </div>
+    </div>
+  `).join('');
+
+  const kmInp = getInputJarakElByService(serviceKey);
+  const kmVal = parseAngkaKm(kmInp ? kmInp.value : '1') || 1;
+  const ongkirVal = getOngkir(kmVal);
+  const routeUrl = (st.lastRouteMeta && st.lastRouteMeta.mapsUrl) ? st.lastRouteMeta.mapsUrl : '';
+  sumEl.innerHTML = `
+    <div>🛵 <b>Jarak Tercatat:</b> ${kmVal} km ${st.manualKm ? '(Manual)' : '(Otomatis)'} • <b>Ongkir:</b> Rp ${ongkirVal.toLocaleString('id-ID')}</div>
+    ${routeUrl ? `<div class="mt-1"><a href="${escapeHtml(routeUrl)}" target="_blank" style="display:inline-block; background:#16a34a; color:#fff; padding:5px 10px; border-radius:7px; font-size:10.5px; font-weight:800; text-decoration:none;">🗺️ Cek Rute Lengkap di Google Maps</a></div>` : ''}
+  `;
+
+  if (warnEl) {
+    if (kmVal > 25) {
+      warnEl.innerText = `⚠️ Jarak rute tercatat cukup jauh (${kmVal} km / Ongkir Rp ${ongkirVal.toLocaleString('id-ID')}). Orderan jauh resmi tetap bisa diproses, namun mohon cek ulang tombol "Cek Rute Lengkap" di atas untuk memastikan tidak ada pin Maps yang meleset.`;
+      warnEl.classList.remove('hidden');
+    } else {
+      warnEl.classList.add('hidden');
+    }
+  }
+
+  pendingConfirmBillAction = onConfirmFn;
+  document.getElementById('modalConfirmMapsBeforeBill').classList.add('open');
+  dorongStateHistoryDriver('modal-confirm-maps');
+}
+
+function tutupModalConfirmMapsBill() {
+  document.getElementById('modalConfirmMapsBeforeBill')?.classList.remove('open');
+  pendingConfirmBillAction = null;
+}
+
+async function eksekusiBuatBillSetelahKonfirmasi() {
+  const fn = pendingConfirmBillAction;
+  tutupModalConfirmMapsBill();
+  if (!fn) return;
+  const okSesi = await pastikanSesiProfilUtuhSebelumBill();
+  if (!okSesi) return;
+  fn();
+}
+
+// Wrap buatBillJastip, buatBillOjek, buatBillAmbil, buatBillCustom with Maps confirmation
+window._origBuatBillJastip = buatBillJastip;
+window._origBuatBillOjek = buatBillOjek;
+window._origBuatBillAmbil = buatBillAmbil;
+window._origBuatBillCustom = buatBillCustom;
+
+buatBillJastip = function() { bukaModalConfirmMapsSebelumBill('jastip', () => window._origBuatBillJastip()); };
+buatBillOjek = function() { bukaModalConfirmMapsSebelumBill('ojek', () => window._origBuatBillOjek()); };
+buatBillAmbil = function() { bukaModalConfirmMapsSebelumBill('ambil', () => window._origBuatBillAmbil()); };
+buatBillCustom = function() { bukaModalConfirmMapsSebelumBill('custom', () => window._origBuatBillCustom()); };
+
+// REVISI #9: Pop-up Pengingat "Sisihkan Kas, Admin & Fee" muncul SAAT KELUAR dari halaman Bill
+window._origTampilkanPengingatUang = tampilkanPengingatPembagianUang;
+tampilkanPengingatPembagianUang = function(args) {
+  lastReminderPayload = args;
+  pendingLeaveBillAfterReminder = true;
+};
+
+window._origCloseBill = closeBill;
+closeBill = function() {
+  if (localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
+    cekDanKunciPendingBillSaatBoot();
+    return;
+  }
+  if (pendingLeaveBillAfterReminder && lastReminderPayload) {
+    pendingLeaveBillAfterReminder = false;
+    window._origTampilkanPengingatUang(lastReminderPayload);
+    return;
+  }
+  window._origCloseBill();
+};
+
+window._origTutupModalPengingatUang = tutupModalPengingatUang;
+tutupModalPengingatUang = function() {
+  window._origTutupModalPengingatUang();
+  lastReminderPayload = null;
+  if (document.getElementById('billPage')?.classList.contains('open')) {
+    window._origCloseBill();
+  }
+};
+
+// Hook hitungKomponenDanSimpanBillAwal to also persist to Firebase driver_bills_v2 with lock guard
+window._origHitungKomponenDanSimpanBillAwal = hitungKomponenDanSimpanBillAwal;
+hitungKomponenDanSimpanBillAwal = function(serviceName, rincianBlocksText, lockedSummaryText, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incomeDriver, totalFeeComponents, appliedFForOrder, lotCode, routeMeta, isManualKm, shortcutInfo, extraOpts) {
+  window._origHitungKomponenDanSimpanBillAwal(serviceName, rincianBlocksText, lockedSummaryText, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incomeDriver, totalFeeComponents, appliedFForOrder, lotCode, routeMeta, isManualKm, shortcutInfo, extraOpts);
+  const myNrp = localStorage.getItem('nl_driver_nrp');
+  const leadSt = hitungStatusLeadDriver(myNrp);
+  const fOrder = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(appliedFForOrder || 0, 10) || 0);
+  simpanBillV2KeFirebaseDenganKunci({
+    orderId: activeChatOrderId || '',
+    serviceName: serviceName || 'ORDER',
+    lotCode: lotCode || '',
+    lot: driverData.lot || 1,
+    k: 2000,
+    a: 1000,
+    f: fOrder,
+    t: 2000 + 1000 + fOrder,
+    grandTotal: grandTotal || 0,
+    incomeDriver: incomeDriver || 0,
+    dateISO: getTodayString(),
+    time: getJamSekarang(),
+    text: currentGeneratedPlainBillText || ''
+  });
+};
+
+// Hook pasangListenerKhususAkunDriver & bootDriverApp
+window._origPasangListenerKhusus = pasangListenerKhususAkunDriver;
+pasangListenerKhususAkunDriver = function(nrp) {
+  window._origPasangListenerKhusus(nrp);
+  pasangListenerBillsV2Driver(nrp);
+};
+
+window._origBootDriverApp = bootDriverApp;
+bootDriverApp = function() {
+  window._origBootDriverApp();
+  pasangWatcherVersiWajibDriver();
+  cekDanKunciPendingBillSaatBoot();
+  const nrpNow = localStorage.getItem('nl_driver_nrp');
+  if (nrpNow) pasangListenerBillsV2Driver(nrpNow);
+};
+
+
+/* ==================== REVISI V7: JASA TAMBAHAN FULL-FEATURED (AUTO-FEE A-D/NEW1/NEW2, GPS/MAPS, AUTO-JARAK) ==================== */
+let extraSvcSeq = 0;
+
+function tambahJasaEkstraLangsung(targetSvc, jenis) {
+  activeTargetService = targetSvc || 'jastip';
+  pilihJasaEkstra(jenis, null, true);
+}
+
+function addExtraJastipProduk(extraId, existingProd = null) {
+  const pbox = document.getElementById('exJastipProds-' + extraId);
+  if (!pbox) return;
+  const div = document.createElement('div');
+  div.className = 'prodCardBox exProdRow';
+  const nm = existingProd ? escapeHtml(existingProd.nama || '') : '';
+  const qty = existingProd ? (existingProd.jml || '1') : '1';
+  const hrg = existingProd ? (existingProd.harga || '') : '';
+  div.innerHTML = `
+    <div class="field mb-1">
+      <div class="flex justify-between items-center">
+        <label>NAMA / DESKRIPSI PRODUK</label>
+        <button type="button" class="text-red-300 font-bold" style="font-size:10px; background:none; border:none; cursor:pointer;" onclick="this.closest('.exProdRow').remove(); recalcExtraJastip('${extraId}');">✕ Hapus</button>
+      </div>
+      <textarea class="exdNama" rows="1" placeholder="Tulis nama barang..." style="resize:none; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; recalcExtraJastip('${extraId}');">${nm}</textarea>
+    </div>
+    <div class="flex items-end" style="gap:6px;">
+      <div class="field" style="flex:0.6;"><label>JML</label><input class="exdJml" type="text" inputmode="numeric" value="${qty}" oninput="recalcExtraJastip('${extraId}')"></div>
+      <div class="field" style="flex:1;"><label>HARGA RP</label><input class="exdHarga" type="text" inputmode="numeric" value="${hrg}" placeholder="0" oninput="recalcExtraJastip('${extraId}')"></div>
+      <div class="feeBadge exFeeBadge">FEE 0K</div>
+    </div>
+  `;
+  pbox.appendChild(div);
+  recalcExtraJastip(extraId);
+}
+
+function recalcExtraJastip(extraId) {
+  const block = document.getElementById('extra-' + extraId);
+  if (!block) return;
+  const rows = block.querySelectorAll('.exProdRow');
+  const items = [];
+  let totalBarang = 0;
+  rows.forEach(row => {
+    const q = parseAngkaRp(row.querySelector('.exdJml')?.value || '0');
+    const h = parseAngkaRp(row.querySelector('.exdHarga')?.value || '0');
+    const badge = row.querySelector('.exFeeBadge');
+    if (q > 0 && h > 0) {
+      totalBarang += (q * h);
+      items.push({ q, h, badge });
+    } else if (badge) {
+      badge.innerText = 'FEE 0K';
+      badge.dataset.fee = '0';
+    }
+  });
+
+  const grups = {};
+  items.forEach(it => {
+    const g = getGrupHarga(it.h);
+    if (!grups[g]) grups[g] = { totalHarga: 0, totalQty: 0, list: [] };
+    grups[g].totalHarga += (it.h * it.q);
+    grups[g].totalQty += it.q;
+    grups[g].list.push(it);
+  });
+
+  let totalFee = 0;
+  Object.keys(grups).forEach(g => {
+    const gd = grups[g];
+    if (g === 'NEW2') {
+      gd.list.forEach(it => {
+        const f = getFeeTierNew2(it.h, it.q);
+        totalFee += f;
+        if (it.badge) { it.badge.innerText = 'FEE ' + formatFeeKVal(f); it.badge.dataset.fee = String(f); }
+      });
+    } else {
+      const fg = hitungFeeGrup(g, gd.totalHarga, gd.totalQty);
+      totalFee += fg;
+      const dist = distribusiFeeGrupKeList(gd.list, fg);
+      gd.list.forEach((it, i) => {
+        const f = dist[i] || 0;
+        if (it.badge) { it.badge.innerText = 'FEE ' + formatFeeKVal(f); it.badge.dataset.fee = String(f); }
+      });
+    }
+  });
+
+  block.dataset.totalBarang = String(totalBarang);
+  block.dataset.totalFee = String(totalFee);
+  const sumEl = document.getElementById('exJastipSum-' + extraId);
+  if (sumEl) {
+    sumEl.innerHTML = `Total Barang: <b>Rp ${totalBarang.toLocaleString('id-ID')}</b> • Fee Otomatis: <b class="text-yellow-300">Rp ${totalFee.toLocaleString('id-ID')}</b>`;
+  }
+  const svc = block.getAttribute('data-svc') || 'jastip';
+  simpanDraftSesuaiService(svc);
+}
+
+function recalcExtraOjekOngkir(extraId) {
+  const block = document.getElementById('extra-' + extraId);
+  if (!block) return;
+  const kmInp = block.querySelector('.exOjekKm');
+  const ongkInp = block.querySelector('.exOjekOngkir');
+  const km = parseAngkaKm(kmInp ? kmInp.value : '1') || 1;
+  const ongkir = getOngkir(km);
+  if (ongkInp) ongkInp.value = String(ongkir);
+  const svc = block.getAttribute('data-svc') || 'jastip';
+  simpanDraftSesuaiService(svc);
+}
+
+// Override pilihJasaEkstra with Full-Featured blocks (GPS, Maps Picker, Link Maps + Buka, Patokan, Auto-Fee & Auto-Route)
+pilihJasaEkstra = function(jenis, existingData = null, triggerSave = true) {
+  closeTambahJasaModal();
+  const targetSvc = activeTargetService || 'jastip';
+  const targetBox = document.getElementById(targetSvc + 'ExtraServices');
+  if (!targetBox) return;
+  extraSvcSeq++;
+  const extraId = String(Date.now()) + '_' + extraSvcSeq;
+  const slotKey = 'extra_' + extraId;
+
+  const locControlsHtml = (placeholderLink, placeholderPatokan, statusDefault) => `
+    <div class="loc-pin-bar">
+      <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Lokasi Saya Saat Ini</button>
+      <button type="button" class="btn-loc-map" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Cari di Google Maps</button>
+    </div>
+    <div class="loc-link-wrap">
+      <input type="url" class="loc-link-input exLinkInput" id="linkInput_${slotKey}" value="${escapeHtml(existingData ? (existingData.link || '') : '')}" placeholder="${placeholderLink}" oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+      <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+    </div>
+    <div class="field mt-1">
+      <label>PATOKAN MANUAL (OPSIONAL)</label>
+      <input class="exPatokan" value="${escapeHtml(existingData ? (existingData.patokan || '') : '')}" placeholder="${placeholderPatokan}" oninput="simpanDraftSesuaiService('${targetSvc}')">
+    </div>
+    <div class="loc-status-pill" id="extra-status-${extraId}">⚠️ ${statusDefault}</div>
+  `;
+
+  let blockHtml = '';
+  if (jenis === 'jastip') {
+    blockHtml = `
+      <div class="extra-block" id="extra-${extraId}" data-type="jastip" data-svc="${targetSvc}">
+        <div class="flex justify-between items-center mb-2">
+          <b class="text-yellow-300 text-xs">🛍️ + JASTIP TAMBAHAN (AUTO-FEE &amp; MAPS)</b>
+          <button type="button" class="btn-sm bg-transparent text-red-300 border-red-300" onclick="removeExtraService('${extraId}', '${targetSvc}')">✕ HAPUS</button>
+        </div>
+        <div class="field mb-1">
+          <label>NAMA WARUNG / TOKO</label>
+          <input class="exJastipNama" value="${escapeHtml(existingData ? (existingData.nama || '') : '')}" placeholder="Contoh: Indomaret / Kopi Kenangan" oninput="simpanDraftSesuaiService('${targetSvc}')">
+        </div>
+        ${locControlsHtml('Tempel link Google Maps toko tambahan...', 'Sebelah minimarket / depan gang...', 'Tandai lokasi toko agar jarak ikut terhitung otomatis')}
+        <div id="exJastipProds-${extraId}" class="mt-2"></div>
+        <button type="button" class="btn-sm w-full mt-2" onclick="addExtraJastipProduk('${extraId}')">+ DESKRIPSI PRODUK</button>
+        <div id="exJastipSum-${extraId}" class="mt-2 p-2" style="background:rgba(0,0,0,0.35); border-radius:8px; font-size:10.5px; color:#e5e7eb;">
+          Total Barang: <b>Rp 0</b> • Fee Otomatis: <b class="text-yellow-300">Rp 0</b>
+        </div>
+      </div>`;
+  } else if (jenis === 'ambil') {
+    blockHtml = `
+      <div class="extra-block" id="extra-${extraId}" data-type="ambil" data-svc="${targetSvc}">
+        <div class="flex justify-between items-center mb-2">
+          <b class="text-yellow-300 text-xs">📦 + AMBIL PESANAN TAMBAHAN (FEE AUTO RP 2.000)</b>
+          <button type="button" class="btn-sm bg-transparent text-red-300 border-red-300" onclick="removeExtraService('${extraId}', '${targetSvc}')">✕ HAPUS</button>
+        </div>
+        <div class="field mb-1">
+          <label>KETERANGAN BARANG &amp; LOKASI</label>
+          <input class="exAmbilNama" value="${escapeHtml(existingData ? (existingData.nama || '') : '')}" placeholder="Contoh: Laundry Bersih — baju atas nama Siska" oninput="simpanDraftSesuaiService('${targetSvc}')">
+        </div>
+        ${locControlsHtml('Tempel link Google Maps lokasi ambil...', 'Ruko biru depan bengkel...', 'Tandai titik ambil agar jarak ikut terhitung otomatis')}
+        <div class="field mt-2">
+          <label>FEE AMBIL OTOMATIS (RP)</label>
+          <input class="exAmbilFee" type="text" inputmode="numeric" value="${existingData ? (existingData.fee || '2000') : '2000'}" readonly style="background:#fff3cd">
+        </div>
+      </div>`;
+  } else if (jenis === 'ojek') {
+    blockHtml = `
+      <div class="extra-block" id="extra-${extraId}" data-type="ojek" data-svc="${targetSvc}">
+        <div class="flex justify-between items-center mb-2">
+          <b class="text-yellow-300 text-xs">🏍️ + OJEK PANGGILAN TAMBAHAN (MAPS &amp; AUTO-ONGKIR)</b>
+          <button type="button" class="btn-sm bg-transparent text-red-300 border-red-300" onclick="removeExtraService('${extraId}', '${targetSvc}')">✕ HAPUS</button>
+        </div>
+        <div class="field mb-1">
+          <label>KETERANGAN RUTE / TUJUAN OJEK</label>
+          <input class="exOjekRute" value="${escapeHtml(existingData ? (existingData.rute || '') : '')}" placeholder="Contoh: Antar adik ke Stasiun Padalarang" oninput="simpanDraftSesuaiService('${targetSvc}')">
+        </div>
+        ${locControlsHtml('Tempel link Google Maps tujuan ojek...', 'Depan gerbang sekolah / stasiun...', 'Tandai tujuan ojek agar jarak & rute terverifikasi')}
+        <div class="flex mt-2" style="gap:6px;">
+          <div class="field"><label>JARAK (KM)</label><input class="exOjekKm" type="text" inputmode="decimal" value="${existingData ? (existingData.km || '1') : '1'}" oninput="recalcExtraOjekOngkir('${extraId}')"></div>
+          <div class="field"><label>ONGKIR OJEK (RP)</label><input class="exOjekOngkir" type="text" inputmode="numeric" value="${existingData ? (existingData.ongkir || '10000') : '10000'}" oninput="simpanDraftSesuaiService('${targetSvc}')"></div>
+        </div>
+      </div>`;
+  } else {
+    blockHtml = `
+      <div class="extra-block" id="extra-${extraId}" data-type="custom" data-svc="${targetSvc}">
+        <div class="flex justify-between items-center mb-2">
+          <b class="text-yellow-300 text-xs">⭐ + PESANAN CUSTOM TAMBAHAN (MAPS &amp; FEE)</b>
+          <button type="button" class="btn-sm bg-transparent text-red-300 border-red-300" onclick="removeExtraService('${extraId}', '${targetSvc}')">✕ HAPUS</button>
+        </div>
+        <div class="field mb-1">
+          <label>DESKRIPSI TUGAS KHUSUS</label>
+          <input class="exCustomDesc" value="${escapeHtml(existingData ? (existingData.desc || '') : '')}" placeholder="Contoh: Antre obat di apotek / beli materai" oninput="simpanDraftSesuaiService('${targetSvc}')">
+        </div>
+        ${locControlsHtml('Tempel link Google Maps lokasi tugas...', 'Apotek sebelah RS / klinik...', 'Tandai lokasi tugas agar jarak ikut terhitung otomatis')}
+        <div class="field mt-2">
+          <label>FEE KESEPAKATAN (RP)</label>
+          <input class="exCustomFee" type="text" inputmode="numeric" value="${existingData ? (existingData.fee || '15000') : '15000'}" oninput="simpanDraftSesuaiService('${targetSvc}')">
+        </div>
+      </div>`;
+  }
+
+  const wrapper = document.createElement('div');
+  wrapper.innerHTML = blockHtml.trim();
+  const blockEl = wrapper.firstElementChild;
+  targetBox.appendChild(blockEl);
+
+  if (jenis === 'jastip') {
+    if (existingData && Array.isArray(existingData.prods) && existingData.prods.length > 0) {
+      existingData.prods.forEach(p => addExtraJastipProduk(extraId, p));
+    } else {
+      addExtraJastipProduk(extraId);
+    }
+  }
+  if (triggerSave) {
+    simpanDraftSesuaiService(targetSvc);
+    showToastMessage("✅ Jasa tambahan full-fitur ditambahkan!");
+  }
+};
+
+// Override removeExtraService to also recalculate route
+window._origRemoveExtraService = removeExtraService;
+removeExtraService = function(id, svc) {
+  window._origRemoveExtraService(id, svc);
+  if (svc) hitungRuteOtomatis(svc);
+};
+
+// Extend terapkanKoordinatKeTarget, onPasteLinkLokasi, getKoordinatAwalUntukTarget for extra_{id}
+window._origTerapkanKoord = terapkanKoordinatKeTarget;
+terapkanKoordinatKeTarget = function(targetKey, lat, lng, src, label = '') {
+  if (targetKey && targetKey.startsWith('extra_')) {
+    const extraId = targetKey.replace('extra_', '');
+    const block = document.getElementById('extra-' + extraId);
+    if (block) {
+      const autoLink = buatLinkGoogleMapsTitik(lat, lng);
+      block.dataset.lat = String(Number(lat));
+      block.dataset.lng = String(Number(lng));
+      block.dataset.src = src || 'GPS';
+      block.dataset.link = autoLink;
+      setNilaiInputLink('linkInput_' + targetKey, autoLink);
+      const stEl = document.getElementById('extra-status-' + extraId);
+      if (stEl) {
+        stEl.innerText = formatPointPillText({ lat: Number(lat), lng: Number(lng), src: src || 'GPS', label }, '', autoLink);
+        stEl.classList.add('locked');
+      }
+      const svc = block.getAttribute('data-svc') || 'jastip';
+      hitungRuteOtomatis(svc);
+      simpanDraftSesuaiService(svc);
+    }
+    return;
+  }
+  window._origTerapkanKoord(targetKey, lat, lng, src, label);
+};
+
+window._origOnPasteLinkLokasi = onPasteLinkLokasi;
+onPasteLinkLokasi = function(targetKey, rawVal) {
+  if (targetKey && targetKey.startsWith('extra_')) {
+    const extraId = targetKey.replace('extra_', '');
+    const block = document.getElementById('extra-' + extraId);
+    if (!block) return;
+    const cleanLink = ekstrakLinkPertamaDariTeks(rawVal);
+    const coords = ekstrakKoordinatDariLink(rawVal);
+    const hasValid = isLinkGoogleMapsValid(rawVal);
+    const svc = block.getAttribute('data-svc') || 'jastip';
+    const inp = document.getElementById('linkInput_' + targetKey);
+    if (inp) inp.classList.toggle('has-link', hasValid);
+
+    block.dataset.link = cleanLink;
+    if (coords) {
+      block.dataset.lat = String(coords.lat);
+      block.dataset.lng = String(coords.lng);
+      block.dataset.src = 'LINK MAPS';
+    } else {
+      delete block.dataset.lat;
+      delete block.dataset.lng;
+      block.dataset.src = hasValid ? 'LINK MAPS' : '';
+    }
+    const stEl = document.getElementById('extra-status-' + extraId);
+    if (stEl) {
+      const pt = coords ? { lat: coords.lat, lng: coords.lng, src: 'LINK MAPS' } : null;
+      stEl.innerText = formatPointPillText(pt, 'Tandai lokasi jasa tambahan', cleanLink);
+      stEl.classList.toggle('locked', hasValid);
+    }
+    if (coords) {
+      hitungRuteOtomatis(svc);
+      showToastMessage("✅ Koordinat jasa tambahan terbaca — rute dihitung ulang!");
+    } else if (hasValid && /(maps\.app\.goo\.gl|goo\.gl\/maps|g\.page)/i.test(cleanLink) && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+      showToastMessage("⏳ Mengurai link pendek Maps jasa tambahan...");
+      fetch(`/api/resolve-map?url=${encodeURIComponent(cleanLink)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.ok && !isNaN(data.lat) && !isNaN(data.lng)) {
+            block.dataset.lat = String(Number(data.lat));
+            block.dataset.lng = String(Number(data.lng));
+            block.dataset.src = 'LINK MAPS';
+            if (stEl) {
+              stEl.innerText = formatPointPillText({ lat: Number(data.lat), lng: Number(data.lng), src: 'LINK MAPS' }, '', cleanLink);
+              stEl.classList.add('locked');
+            }
+            hitungRuteOtomatis(svc);
+            showToastMessage("✅ Koordinat short link jasa tambahan terbaca!");
+          }
+        }).catch(() => {});
+    }
+    simpanDraftSesuaiService(svc);
+    return;
+  }
+  window._origOnPasteLinkLokasi(targetKey, rawVal);
+};
+
+window._origGetKoordAwal = getKoordinatAwalUntukTarget;
+getKoordinatAwalUntukTarget = function(targetKey) {
+  if (targetKey && targetKey.startsWith('extra_')) {
+    const extraId = targetKey.replace('extra_', '');
+    const b = document.getElementById('extra-' + extraId);
+    if (b && b.dataset.lat && b.dataset.lng) {
+      return { lat: parseFloat(b.dataset.lat), lng: parseFloat(b.dataset.lng) };
+    }
+  }
+  return window._origGetKoordAwal(targetKey);
+};
+
+// Include extra service stops in automatic multi-stop route calculation!
+window._origKumpulkanWaypoints = kumpulkanWaypointsService;
+kumpulkanWaypointsService = function(serviceKey) {
+  const basePts = window._origKumpulkanWaypoints(serviceKey);
+  if (!basePts || basePts.length < 2) return basePts;
+  const extraContainer = document.getElementById(serviceKey + 'ExtraServices');
+  if (!extraContainer) return basePts;
+  const extraPts = [];
+  extraContainer.querySelectorAll('.extra-block').forEach((blk, idx) => {
+    const lat = parseFloat(blk.dataset.lat);
+    const lng = parseFloat(blk.dataset.lng);
+    if (!isNaN(lat) && !isNaN(lng)) {
+      const typ = blk.getAttribute('data-type') || 'extra';
+      extraPts.push({ lat, lng, src: blk.dataset.src || 'GPS', label: `Tambahan ${idx + 1} (${typ})`, shortLabel: `Tmb ${idx + 1}` });
+    }
+  });
+  if (extraPts.length === 0) return basePts;
+
+  // Insert extra stops before the final destination (Customer) and sort from furthest to closest to Customer
+  const destPt = basePts[basePts.length - 1];
+  const allStops = [...basePts.slice(0, -1), ...extraPts];
+  if (serviceKey === 'jastip' || serviceKey === 'ambil') {
+    allStops.sort((a, b) => hitungHaversineKm(b.lat, b.lng, destPt.lat, destPt.lng) - hitungHaversineKm(a.lat, a.lng, destPt.lat, destPt.lng));
+  }
+  return [...allStops, destPt];
+};
+
+// Override kumpulkanJasaTambahanText to read auto-calculated products, fees & Google Maps links
+kumpulkanJasaTambahanText = function(targetPage) {
+  let text = "", extraBiayaTotal = 0, extraFeeDriver = 0, extraFeeCount = 0, extraBarangTotal = 0;
+  const container = document.getElementById(targetPage + 'ExtraServices');
+  if (!container) return { text, extraBiayaTotal, extraFeeDriver, extraFeeCount, extraBarangTotal };
+
+  container.querySelectorAll('.extra-block').forEach((block) => {
+    const type = block.getAttribute('data-type');
+    const link = (block.dataset.link || block.querySelector('.exLinkInput')?.value || '').trim();
+    const pat = (block.querySelector('.exPatokan')?.value || '').trim();
+    const locLine = (link || pat) ? `\n  Lokasi: ${pat ? pat + ' ' : ''}${link ? '(' + link + ')' : ''}` : '';
+
+    if (type === 'ambil') {
+      const nama = block.querySelector('.exAmbilNama')?.value.trim() || 'Ambil Barang';
+      const fee = parseAngkaRp(block.querySelector('.exAmbilFee')?.value || '2000');
+      text += `\n[+ AMBIL PESANAN TAMBAHAN]\n- Barang: ${nama} (Fee: Rp ${fee.toLocaleString('id-ID')})${locLine}`;
+      extraBiayaTotal += fee; extraFeeDriver += fee; if (fee > 0) extraFeeCount++;
+    } else if (type === 'ojek') {
+      const rute = block.querySelector('.exOjekRute')?.value.trim() || 'Rute Tambahan';
+      const km = parseAngkaKm(block.querySelector('.exOjekKm')?.value || '1');
+      const ongkir = parseAngkaRp(block.querySelector('.exOjekOngkir')?.value || '10000');
+      text += `\n[+ OJEK PANGGILAN TAMBAHAN]\n- Rute: ${rute} (${km} km) : Rp ${ongkir.toLocaleString('id-ID')}${locLine}`;
+      extraBiayaTotal += ongkir; extraFeeDriver += ongkir; if (ongkir > 0) extraFeeCount++;
+    } else if (type === 'custom') {
+      const desc = block.querySelector('.exCustomDesc')?.value.trim() || 'Tugas Khusus';
+      const fee = parseAngkaRp(block.querySelector('.exCustomFee')?.value || '0');
+      text += `\n[+ PESANAN CUSTOM TAMBAHAN]\n- Tugas: ${desc} : Rp ${fee.toLocaleString('id-ID')}${locLine}`;
+      extraBiayaTotal += fee; extraFeeDriver += fee; if (fee > 0) extraFeeCount++;
+    } else if (type === 'jastip') {
+      const namaToko = block.querySelector('.exJastipNama')?.value.trim() || 'Toko Tambahan';
+      const brg = parseInt(block.dataset.totalBarang || '0', 10) || 0;
+      const fee = parseInt(block.dataset.totalFee || '0', 10) || 0;
+      let prodLines = '';
+      block.querySelectorAll('.exProdRow').forEach(r => {
+        const pn = r.querySelector('.exdNama')?.value.trim();
+        const pq = parseAngkaRp(r.querySelector('.exdJml')?.value || '0');
+        const ph = parseAngkaRp(r.querySelector('.exdHarga')?.value || '0');
+        const pf = parseInt(r.querySelector('.exFeeBadge')?.dataset.fee || '0', 10) || 0;
+        if (pn || (pq > 0 && ph > 0)) {
+          prodLines += `\n  • ${pn || 'Produk'} (${pq}x @Rp ${ph.toLocaleString('id-ID')}) [Fee: Rp ${pf.toLocaleString('id-ID')}]`;
+        }
+      });
+      text += `\n[+ JASTIP TAMBAHAN — ${namaToko}]${locLine}${prodLines}\n  Subtotal Barang: Rp ${brg.toLocaleString('id-ID')} | Fee Otomatis: Rp ${fee.toLocaleString('id-ID')}`;
+      extraBiayaTotal += (brg + fee); extraBarangTotal += brg; extraFeeDriver += fee; if (fee > 0) extraFeeCount++;
+    }
+  });
+  return { text, extraBiayaTotal, extraFeeDriver, extraFeeCount, extraBarangTotal };
+};
+
+
+/* ==================== V8 POLISH: BLOCK WA SAAT PENDING, EXTRA STOPS DI KONFIRMASI MAPS, & STATUS BUKU KAS ==================== */
+window._origCopyBillTextToClipboard = copyBillTextToClipboard;
+copyBillTextToClipboard = function() {
+  if (localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
+    cekDanKunciPendingBillSaatBoot();
+    alert('⚠️ Bill belum tersimpan ke server Firebase! Klik "Kirim Ulang ke Server Firebase" terlebih dahulu sebelum mengirim ke WhatsApp.');
+    return;
+  }
+  window._origCopyBillTextToClipboard();
+};
+
+window._origKirimBillKeChat = kirimBillKeRuangChatCustomer;
+kirimBillKeRuangChatCustomer = function() {
+  if (localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
+    cekDanKunciPendingBillSaatBoot();
+    alert('⚠️ Bill belum tersimpan ke server Firebase! Pastikan masuk ke server dulu sebelum mengirim ke customer.');
+    return;
+  }
+  window._origKirimBillKeChat();
+};
+
+window._origBukaModalConfirmMaps = bukaModalConfirmMapsSebelumBill;
+bukaModalConfirmMapsSebelumBill = function(serviceKey, onConfirmFn) {
+  window._origBukaModalConfirmMaps(serviceKey, onConfirmFn);
+  const listEl = document.getElementById('confirmMapsPointsList');
+  const exBox = document.getElementById(serviceKey + 'ExtraServices');
+  if (listEl && exBox) {
+    exBox.querySelectorAll('.extra-block').forEach((blk, idx) => {
+      const lnk = (blk.dataset.link || blk.querySelector('.exLinkInput')?.value || '').trim();
+      const typ = (blk.getAttribute('data-type') || 'Tambahan').toUpperCase();
+      const row = document.createElement('div');
+      row.className = 'p-2';
+      row.style.cssText = 'background:#faf5ff; border:1px solid #c4b5fd; border-radius:9px; font-size:11px;';
+      row.innerHTML = `<div class="flex justify-between items-center gap-2"><b style="color:#5b21b6;">+ Tambahan ${idx + 1} (${escapeHtml(typ)})</b>${lnk ? `<a href="${escapeHtml(lnk)}" target="_blank" style="background:#7c3aed; color:#fff; padding:4px 8px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none; white-space:nowrap;">📍 Cek di Maps</a>` : `<span style="color:#64748b; font-size:10px;">Tanpa Link Maps</span>`}</div>`;
+      listEl.appendChild(row);
+    });
+  }
+};
+
+window._origRenderBukuKas = renderBukuKas;
+renderBukuKas = function() {
+  window._origRenderBukuKas();
+  const listEl = document.getElementById('listOrderanKeuangan');
+  if (!listEl || !driverBillsV2Map || Object.keys(driverBillsV2Map).length === 0) return;
+  const billsArr = Object.keys(driverBillsV2Map)
+    .map(k => ({ id: k, ...driverBillsV2Map[k] }))
+    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  const unpaidCnt = billsArr.filter(b => b.status === 'unpaid').length;
+  const paidCnt = billsArr.filter(b => b.status === 'paid').length;
+  const voidCnt = billsArr.filter(b => b.status === 'void').length;
+
+  let summaryBanner = document.getElementById('v2BukuKasSyncBanner');
+  if (!summaryBanner) {
+    summaryBanner = document.createElement('div');
+    summaryBanner.id = 'v2BukuKasSyncBanner';
+    summaryBanner.style.cssText = 'background:rgba(16,185,129,0.16); border:1.5px solid #34d399; border-radius:9px; padding:8px 10px; margin-bottom:8px; font-size:10.5px; color:#d1fae5; line-height:1.45;';
+    listEl.parentNode.insertBefore(summaryBanner, listEl);
+  }
+  summaryBanner.innerHTML = `☁️ <b>Sinkron Real-Time Firebase:</b> 🟠 Belum Setor: <b>${unpaidCnt} Bill</b> • 🟢 Sudah Lunas: <b>${paidCnt} Bill</b>${voidCnt > 0 ? ` • ❌ Dibatalkan (Void): <b>${voidCnt}</b>` : ''}`;
+};
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
 else bootDriverApp();
