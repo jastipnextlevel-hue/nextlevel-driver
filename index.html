@@ -1162,6 +1162,105 @@ body.chat-room-locked {
 .call-btn-circle:active { transform: scale(0.94); }
 
 .toast-copy { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fde047; border: 1.5px solid #facc15; padding: 9px 18px; border-radius: 22px; font-size: 11.5px; font-weight: 800; z-index: 99999; display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.4); white-space: nowrap; }
+
+/* ==================== REVISI V13 DRIVER STYLES ==================== */
+.kyc-lock-alert-banner {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  border: 2.5px solid #fde047;
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 12px;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(153, 27, 27, 0.45);
+}
+.home-daily-progress-card {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  border-radius: 12px;
+  padding: 9px 11px;
+  margin-top: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.limit-bar-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.limit-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.btn-home-nav-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 8px;
+  border-radius: 13px;
+  border: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-home-nav-pill:active { transform: scale(0.97); }
+.home-nav-cnt-pill {
+  background: rgba(0, 0, 0, 0.28);
+  color: #fde047;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 900;
+}
+.bill-live-preview-box {
+  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+  border: 1.5px solid #34d399;
+  border-radius: 11px;
+  padding: 9px 11px;
+  margin-top: 10px;
+  color: #ecfdf5;
+  font-size: 11px;
+  line-height: 1.48;
+  text-align: left;
+}
+.area-filter-bar-drv {
+  padding: 8px 10px;
+  background: #f0f9ff;
+  border-bottom: 1.5px solid #bae6fd;
+}
+.area-filter-chips-drv {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-top: 6px;
+  scrollbar-width: none;
+}
+.area-filter-chips-drv::-webkit-scrollbar { display: none; }
+.area-chip-other {
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  color: #0369a1;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.area-chip-other.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>
@@ -1288,7 +1387,7 @@ body.chat-room-locked {
       <img class="nl-logo-img" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" style="width:38px; height:38px;">
       <div style="flex:1; min-width:0;">
         <div class="font-black text-yellow-300" style="font-size:12px;">PENDAFTARAN &amp; VERIFIKASI AKUN</div>
-        <div class="text-white" style="font-size:9px;">Siapkan KTP &amp; Kamera (Seleksi AI)</div>
+        <div class="text-white" style="font-size:9px;">Siapkan KTP &amp; Kamera (Cek Manual Admin)</div>
       </div>
       <button type="button" onclick="bukaModalNelaDriver()" style="background:#25d366; color:#ffffff; border:1.5px solid #ffffff; border-radius:999px; padding:6px 10px; font-size:10.5px; font-weight:900; cursor:pointer; white-space:nowrap; flex-shrink:0;">💬 Tanya Nela</button>
     </div>
@@ -1483,9 +1582,7 @@ body.chat-room-locked {
         <button onclick="openPageDriver('chat-inbox')" style="background:#059669; color:white; font-size:9.5px; font-weight:900; padding:6px 6px; border-radius:8px; display:flex; align-items:center; gap:3px; border:1px solid #facc15; cursor:pointer;" title="Menu Chat">
           💬 <span id="headerChatBadge" class="badge-antrean-merah" style="margin-left:0;">0</span>
         </button>
-        <button onclick="kunciAplikasi()" style="background:#1e293b; color:#fde047; font-size:9px; font-weight:900; padding:6px 6px; border-radius:8px; border:1px solid #facc15; cursor:pointer;" title="Kunci Aplikasi">
-          🔒
-        </button>
+
       </div>
     </header>
 
@@ -1506,6 +1603,7 @@ body.chat-room-locked {
         </div>
 
         <button class="menuItem" onclick="openPageDriver('home')">🏠 HALAMAN UTAMA</button>
+        <button class="menuItem" style="background:rgba(37,99,235,0.28); border-color:#60a5fa; color:#bfdbfe;" onclick="bukaModalEditProfilDriver()">✏️ EDIT PROFIL &amp; REKENING</button>
         <button class="menuItem" style="background:rgba(5,150,105,0.28); border-color:#34d399; color:#a7f3d0;" onclick="openPageDriver('chat-inbox')">
           💬 MENU CHAT <span id="drawerChatBadge" class="badge-antrean-merah">0</span>
         </button>
@@ -1567,6 +1665,20 @@ body.chat-room-locked {
     </div>
 
     <main class="p-3" id="driverMainContent">
+      <div id="globalKycLockedBanner" class="kyc-lock-alert-banner hidden">
+        <div class="flex items-start gap-2">
+          <span style="font-size:24px; line-height:1;">🔒⚠️</span>
+          <div style="flex:1;">
+            <div class="font-black text-yellow-300" style="font-size:12px; margin-bottom:3px;" id="kycLockedBannerTitle">AKUN TERKUNCI — WAJIB PERBAIKI VERIFIKASI KYC</div>
+            <p style="font-size:11px; color:#ffffff; line-height:1.45; font-weight:600;" id="kycLockedBannerNote">
+              Admin meminta perbaikan berkas verifikasi Anda (Video kedip 2x, Selfie pegang KTP di bawah dagu, &amp; Foto KTP). Status Online dan pengambilan pesanan dikunci sementara sampai Anda memperbaiki berkas dan disetujui Admin.
+            </p>
+            <button type="button" id="btnKycLockedFixNow" class="btn-y w-full mt-2" style="background:#fde047; color:#7f1d1d; font-size:11.5px; padding:9px 10px;" onclick="openPageDriver('verifikasi-susulan')">
+              🪪 PERBAIKI BERKAS VERIFIKASI SEKARANG ➔
+            </button>
+          </div>
+        </div>
+      </div>
       <div id="globalVerifySusulanBanner" class="susulan-verify-banner hidden">
         <div class="flex items-start gap-2">
           <span style="font-size:22px; line-height:1.1;">🙏🪪</span>
@@ -1646,7 +1758,8 @@ body.chat-room-locked {
                   📷 Foto
                 </button>
               </div>
-              <div style="font-size:9.5px; color:#fef08a; margin-top:4px;">Ketuk foto untuk perbesar • Wajib foto profil resmi (dicek AI otomatis)</div>
+              <div style="font-size:9.5px; color:#fef08a; margin-top:4px;">Ketuk foto untuk perbesar • Ikuti contoh foto profil resmi</div>
+              <button type="button" onclick="bukaModalEditProfilDriver()" style="margin-top:6px; background:rgba(255,255,255,0.14); color:#fde047; border:1px solid #facc15; border-radius:999px; padding:4px 12px; font-size:10.5px; font-weight:800; cursor:pointer;">✏️ Edit Profil (Motor / Rekening / PP)</button>
             </div>
             <div class="font-black text-yellow-300" style="font-size:21px;">Halo <span id="haloName">Driver</span> 👋</div>
             <div style="font-size:11px; margin-top:3px; font-weight:bold; color:#e5e7eb;">NRP Anda: <span id="haloNrp" style="color:#4ade80;">-</span></div>
@@ -1679,13 +1792,34 @@ body.chat-room-locked {
               <div style="font-size:10.5px; color:#334155; margin-top:2px;">Ketuk di sini untuk lihat profil customer, rincian pesanan &amp; pilih Terima / Tolak ➔</div>
             </div>
 
-            <!-- TOMBOL TERPISAH MENU CHAT & MENU PESANAN -->
+            <!-- STRIP RINGKASAN HARIAN & PROGRESS LIMIT SETORAN RP 50.000 -->
+            <div class="home-daily-progress-card" onclick="openPageDriver('keuangan-detail')">
+              <div class="flex justify-between items-center" style="font-size:10.5px;">
+                <span style="color:#a7f3d0; font-weight:800;">💰 Pendapatan Hari Ini:</span>
+                <b style="color:#4ade80; font-size:12.5px;" id="homeDailyIncomeVal">Rp 0</b>
+              </div>
+              <div class="flex justify-between items-center mt-1" style="font-size:10.5px;">
+                <span style="color:#fef08a; font-weight:800;">📥 Setoran Wajib (T):</span>
+                <b style="color:#fde047; font-size:11.5px;" id="homeLimitProgressTxt">Rp 0 / Rp 50.000</b>
+              </div>
+              <div class="limit-bar-track">
+                <div id="homeLimitBarFill" class="limit-bar-fill" style="width:0%; background:#22c55e;"></div>
+              </div>
+              <div style="font-size:9px; color:#cbd5e1; margin-top:4px; display:flex; justify-content:space-between;">
+                <span id="homeLimitHintTxt">Aman — masih jauh dari batas setor Rp 50.000</span>
+                <span style="color:#fde047; font-weight:800;">Buku Kas ➔</span>
+              </div>
+            </div>
+
+            <!-- TOMBOL TERPISAH MENU CHAT & MENU PESANAN (1 BARIS RAPI SEJAJAR) -->
             <div class="grid grid-cols-2 gap-2 mt-3">
-              <button type="button" class="cta-button" style="padding:11px 8px; font-size:11.5px; background:linear-gradient(90deg, #059669 0%, #10b981 100%);" onclick="openPageDriver('chat-inbox')">
-                💬 MENU CHAT (<span id="homeChatUnreadCount">0</span>)
+              <button type="button" class="btn-home-nav-pill" style="background:linear-gradient(90deg, #059669 0%, #10b981 100%); box-shadow:0 4px 12px rgba(5,150,105,0.35);" onclick="openPageDriver('chat-inbox')">
+                <span>💬 Chat</span>
+                <span class="home-nav-cnt-pill" id="homeChatUnreadCount">0</span>
               </button>
-              <button type="button" class="cta-button" style="padding:11px 8px; font-size:11.5px; background:linear-gradient(90deg, #d97706 0%, #f59e0b 100%); box-shadow:0 6px 16px rgba(245,158,11,0.35);" onclick="openPageDriver('pesanan-menu')">
-                📦 MENU PESANAN (<span id="homeOrderWaitCount">0</span>)
+              <button type="button" class="btn-home-nav-pill" style="background:linear-gradient(90deg, #d97706 0%, #f59e0b 100%); box-shadow:0 4px 12px rgba(245,158,11,0.35);" onclick="openPageDriver('pesanan-menu')">
+                <span>📦 Pesanan</span>
+                <span class="home-nav-cnt-pill" id="homeOrderWaitCount">0</span>
               </button>
             </div>
 
@@ -2296,9 +2430,9 @@ body.chat-room-locked {
               <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_jastip" class="km-mode-badge auto">AUTO</span></label>
               <input id="jJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('jastip')">
             </div>
-            <div class="field"><label>TUNGGU MENIT</label><input id="jTunggu" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
-            <div class="field"><label>PARKIR RP</label><input id="jParkir" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
-            <div class="field"><label>KESEPAKATAN RP</label><input id="jSepakat" type="text" inputmode="numeric" value="0" oninput="saveJastipState()"></div>
+            <div class="field"><label>UANG TUNGGU (MENIT)</label><input id="jTunggu" type="text" inputmode="numeric" value="0" oninput="saveJastipState(); updateBillLivePreview('jastip')"></div>
+            <div class="field"><label>BIAYA PARKIR (RP)</label><input id="jParkir" type="text" inputmode="numeric" value="0" oninput="saveJastipState(); updateBillLivePreview('jastip')"></div>
+            <div class="field"><label>FEE KESEPAKATAN (RP)</label><input id="jSepakat" type="text" inputmode="numeric" value="0" oninput="saveJastipState(); updateBillLivePreview('jastip')"></div>
           </div>
 
           <div class="p-2 mt-2 mb-1" style="background:rgba(0,0,0,0.3); border-radius:8px;">
@@ -2309,6 +2443,7 @@ body.chat-room-locked {
             </div>
           </div>
 
+          <div id="livePreview_jastip" class="bill-live-preview-box">🧾 <b>Estimasi Total Bayar:</b> Isi barang &amp; jarak untuk melihat rincian sementara.</div>
           <button class="btn-y w-full mt-3 py-3" onclick="buatBillJastip()">🚀 BUAT BILL JASTIP (STRUK FINAL)</button>
         </div>
       </div>
@@ -2367,9 +2502,14 @@ body.chat-room-locked {
             <div>🧭 <b>Rute Ojek Otomatis / Manual:</b> Isi link Titik Jemput &amp; Titik Tujuan agar jarak terhitung otomatis.</div>
           </div>
 
-          <div class="field mb-3 mt-2">
-            <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ojek" class="km-mode-badge auto">AUTO</span></label>
-            <input id="oJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ojek')">
+          <div class="grid grid-cols-2 gap-2 mt-2 mb-3">
+            <div class="field">
+              <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ojek" class="km-mode-badge auto">AUTO</span></label>
+              <input id="oJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ojek'); updateBillLivePreview('ojek')">
+            </div>
+            <div class="field"><label>UANG TUNGGU (MENIT)</label><input id="oTunggu" type="text" inputmode="numeric" value="0" oninput="saveOjekState(); updateBillLivePreview('ojek')"></div>
+            <div class="field"><label>BIAYA PARKIR (RP)</label><input id="oParkir" type="text" inputmode="numeric" value="0" oninput="saveOjekState(); updateBillLivePreview('ojek')"></div>
+            <div class="field"><label>FEE KESEPAKATAN (RP)</label><input id="oSepakat" type="text" inputmode="numeric" value="0" oninput="saveOjekState(); updateBillLivePreview('ojek')"></div>
           </div>
           <div class="card" style="background:rgba(124,58,237,0.22); border:2px solid #c4b5fd; margin-top:8px; margin-bottom:10px; padding:10px;">
             <div class="font-black text-yellow-300 mb-2" style="font-size:11px; letter-spacing:0.4px;">💼 TAMBAH JASA (1 BILL)</div>
@@ -2381,6 +2521,7 @@ body.chat-room-locked {
             </div>
           </div>
           <div id="ojekExtraServices" class="flex-col flex gap-2 mb-3"></div>
+          <div id="livePreview_ojek" class="bill-live-preview-box mb-2">🧾 <b>Estimasi Total Bayar Ojek:</b> Rp 11.000</div>
           <button class="btn-y w-full py-3" onclick="buatBillOjek()">🚀 BUAT BILL OJEK PANGGILAN</button>
         </div>
       </div>
@@ -2439,10 +2580,13 @@ body.chat-room-locked {
           <div class="grid grid-cols-2 gap-2 mt-2">
             <div class="field">
               <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_ambil" class="km-mode-badge auto">AUTO</span></label>
-              <input id="aJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ambil')">
+              <input id="aJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('ambil'); updateBillLivePreview('ambil')">
             </div>
-            <div class="field"><label>PARKIR RP</label><input id="aParkir" type="text" inputmode="numeric" value="0" oninput="saveAmbilState()"></div>
+            <div class="field"><label>UANG TUNGGU (MENIT)</label><input id="aTunggu" type="text" inputmode="numeric" value="0" oninput="saveAmbilState(); updateBillLivePreview('ambil')"></div>
+            <div class="field"><label>BIAYA PARKIR (RP)</label><input id="aParkir" type="text" inputmode="numeric" value="0" oninput="saveAmbilState(); updateBillLivePreview('ambil')"></div>
+            <div class="field"><label>FEE KESEPAKATAN (RP)</label><input id="aSepakat" type="text" inputmode="numeric" value="0" oninput="saveAmbilState(); updateBillLivePreview('ambil')"></div>
           </div>
+          <div id="livePreview_ambil" class="bill-live-preview-box">🧾 <b>Estimasi Total Bayar Ambil:</b> Rp 13.000</div>
           <button class="btn-y w-full mt-3 py-3" onclick="buatBillAmbil()">🚀 BUAT BILL AMBIL</button>
         </div>
       </div>
@@ -2519,10 +2663,11 @@ body.chat-room-locked {
               <label>JARAK KM (OTOMATIS / MANUAL) <span id="kmBadge_custom" class="km-mode-badge auto">AUTO</span></label>
               <input id="cJarak" type="text" inputmode="decimal" value="1" oninput="onManualKmInput('custom')">
             </div>
-            <div class="field"><label>FEE KESEPAKATAN RP</label><input id="cSepakat" type="text" inputmode="numeric" value="15000" oninput="saveCustomState()"></div>
-            <div class="field"><label>PARKIR RP</label><input id="cParkir" type="text" inputmode="numeric" value="0" oninput="saveCustomState()"></div>
-            <div class="field"><label>TUNGGU MENIT</label><input id="cTunggu" type="text" inputmode="numeric" value="0" oninput="saveCustomState()"></div>
+            <div class="field"><label>FEE KESEPAKATAN (RP)</label><input id="cSepakat" type="text" inputmode="numeric" value="15000" oninput="saveCustomState(); updateBillLivePreview('custom')"></div>
+            <div class="field"><label>BIAYA PARKIR (RP)</label><input id="cParkir" type="text" inputmode="numeric" value="0" oninput="saveCustomState(); updateBillLivePreview('custom')"></div>
+            <div class="field"><label>UANG TUNGGU (MENIT)</label><input id="cTunggu" type="text" inputmode="numeric" value="0" oninput="saveCustomState(); updateBillLivePreview('custom')"></div>
           </div>
+          <div id="livePreview_custom" class="bill-live-preview-box">🧾 <b>Estimasi Total Bayar Custom:</b> Rp 26.000</div>
           <button class="btn-y w-full mt-3 py-3" onclick="buatBillCustom()">🚀 BUAT BILL CUSTOM</button>
         </div>
       </div>
@@ -2913,7 +3058,7 @@ body.chat-room-locked {
     <div class="flex justify-between items-center mb-2">
       <div>
         <h3 class="font-black" style="font-size:13.5px; color:#1e3a8a;">📸 SOP FOTO PROFIL RESMI DRIVER</h3>
-        <div style="font-size:10px; color:#475569; font-weight:700;">Otomatis diperiksa AI sebelum tersimpan</div>
+        <div style="font-size:10px; color:#475569; font-weight:700;">Ikuti contoh &amp; arahan resmi di bawah ini</div>
       </div>
       <button type="button" onclick="tutupModalSopFotoProfilDriver()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
     </div>
@@ -2925,7 +3070,7 @@ body.chat-room-locked {
     </div>
 
     <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:11px; padding:9px 10px; font-size:11px; color:#1e293b; line-height:1.45; margin-bottom:10px;">
-      <b style="color:#0f172a;">Wajib memenuhi standar resmi agar lolos verifikasi AI:</b>
+      <b style="color:#0f172a;">Wajib memenuhi standar resmi foto profil driver:</b>
       <div style="margin-top:4px;">1. Foto <b>asli diri Anda sendiri sekarang</b> (1 orang, bukan kartun/motor/benda).</div>
       <div>2. Framing jelas dari <b>kepala, wajah utuh, leher sampai dada</b> menghadap depan seperti contoh di atas.</div>
       <div>3. Pencahayaan terang, tidak buram, berpakaian rapi/sopan, <b>tanpa helm, masker, atau kacamata hitam</b>.</div>
@@ -2953,6 +3098,69 @@ body.chat-room-locked {
 
 
 <!-- ==================== MODAL BANTUAN ASISTEN NELA (DRIVER) ==================== -->
+
+<!-- ==================== MODAL EDIT PROFIL DRIVER (MOTOR, REKENING, PP — KUNCI NAMA/NRP/PASS) ==================== -->
+<div id="modalEditProfilDriver" class="custom-modal" style="z-index:710;">
+  <div class="modal-inner" style="border:2.5px solid #2563eb; padding:15px;">
+    <div class="flex justify-between items-center mb-2">
+      <div>
+        <h3 class="font-black" style="font-size:13.5px; color:#1e3a8a;">✏️ EDIT PROFIL &amp; REKENING DRIVER</h3>
+        <div style="font-size:10px; color:#64748b; font-weight:700;">Nama, NRP &amp; Password terkunci demi keamanan akun</div>
+      </div>
+      <button type="button" onclick="tutupModalEditProfilDriver()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
+      <img id="editProfPhotoPreview" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="PP" style="width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid #2563eb; flex-shrink:0;">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:11px; font-weight:800; color:#1e3a8a;">Foto Profil Resmi</div>
+        <div style="font-size:9.8px; color:#475569; margin-top:1px;">Bisa diganti kapan saja mengikuti arahan contoh resmi.</div>
+        <button type="button" onclick="tutupModalEditProfilDriver(); bukaModalSopFotoProfilDriver();" style="margin-top:5px; background:#2563eb; color:#ffffff; border:none; border-radius:8px; padding:5px 10px; font-size:10.5px; font-weight:800; cursor:pointer;">📷 Ganti Foto Profil</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 mb-2">
+      <div class="field" style="background:#f1f5f9; border-color:#cbd5e1;">
+        <label style="color:#64748b;">🔒 NRP (TERKUNCI)</label>
+        <input id="editProfNrpRead" readonly style="color:#475569;">
+      </div>
+      <div class="field" style="background:#f1f5f9; border-color:#cbd5e1;">
+        <label style="color:#64748b;">🔒 PASSWORD (TERKUNCI)</label>
+        <input value="••••••••" readonly style="color:#475569;">
+      </div>
+    </div>
+    <div class="field mb-3" style="background:#f1f5f9; border-color:#cbd5e1;">
+      <label style="color:#64748b;">🔒 NAMA DRIVER (TERKUNCI)</label>
+      <input id="editProfNamaRead" readonly style="color:#475569;">
+    </div>
+
+    <div class="field mb-2" style="background:#ffffff; border-color:#2563eb;">
+      <label style="color:#1e3a8a;">🛵 JENIS MOTOR *</label>
+      <input id="editProfMotorInput" placeholder="Contoh: Vario 160 / Beat / NMAX" style="color:#0f172a;">
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-2">
+      <div class="field" style="background:#ffffff; border-color:#2563eb;">
+        <label style="color:#1e3a8a;">🏦 NAMA BANK *</label>
+        <input id="editProfBankInput" placeholder="BCA / BRI / Mandiri / DANA" style="color:#0f172a;">
+      </div>
+      <div class="field" style="background:#ffffff; border-color:#2563eb;">
+        <label style="color:#1e3a8a;">💳 NO. REKENING *</label>
+        <input id="editProfRekInput" type="text" inputmode="numeric" placeholder="Angka rekening..." style="color:#0f172a;">
+      </div>
+    </div>
+    <div class="field mb-3" style="background:#ffffff; border-color:#2563eb;">
+      <label style="color:#1e3a8a;">👤 ATAS NAMA REKENING *</label>
+      <input id="editProfAnInput" placeholder="Nama pemilik rekening..." style="color:#0f172a;">
+    </div>
+
+    <div style="font-size:10px; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 9px; margin-bottom:10px; line-height:1.4;">
+      ℹ️ Jika Anda mengubah data rekening bank, Admin otomatis menerima notifikasi pembaruan agar tidak terjadi salah transfer.
+    </div>
+
+    <button type="button" class="cta-button" style="background:linear-gradient(90deg, #16a34a 0%, #059669 100%); padding:11px;" onclick="simpanEditProfilDriver()">💾 SIMPAN PERUBAHAN PROFIL</button>
+  </div>
+</div>
+
 <div id="modalBantuanNelaDrv" class="custom-modal" style="z-index:995; padding:0; background:rgba(0,0,0,0.82);" onclick="if(event.target.id==='modalBantuanNelaDrv') tutupModalNelaDriver()">
   <div style="width:100%; max-width:480px; height:94vh; height:94dvh; background:#ffffff; border-radius:18px 18px 0 0; margin-top:auto; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 -8px 32px rgba(0,0,0,0.5);">
     <div style="background:#0f172a; color:#ffffff; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
@@ -3572,6 +3780,7 @@ function initHistoryBackHandlerDriver() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal terbuka paling atas terlebih dahulu */
     const modalCloseHandlers = [
+      { id: 'modalEditProfilDriver', fn: () => tutupModalEditProfilDriver() },
       { id: 'modalBantuanNelaDrv', fn: () => tutupModalNelaDriver() },
       { id: 'modalProfilePhotoZoomDrv', fn: () => tutupZoomFotoProfilDrv() },
       { id: 'modalSopFotoProfilDriver', fn: () => tutupModalSopFotoProfilDriver() },
@@ -5766,7 +5975,7 @@ async function finishRegister() {
       password: pass, nrp: newNrp, policyAgreedAt: nowTs,
       hasVideoVerified: true, videoBlinkCount: 2, videoVerifiedAt: nowTs,
       hasSelfieKtp: true, hasKtpVerified: true, ktpVerifiedAt: nowTs,
-      hasKycMedia: true, kycStatus: 'pending_review', kycNote: '', aiKycVerified: true, aiKycPassedAt: nowTs, aiKycSummary: 'Lolos seleksi AI Gemini (Video Kedip 2x, Selfie KTP, & Foto KTP)',
+      hasKycMedia: true, kycStatus: 'pending_review', kycNote: '',
       ktpData: ktpObj, standbyLocations: initStandby,
       currentArea: initStandby[0].kecamatan, currentAreaSlug: normalizeAreaSlug(initStandby[0].kecamatan),
       isOnline: false, availabilityStatus: 'free', createdAt: nowTs
@@ -5819,7 +6028,7 @@ async function simpanVerifikasiSusulanKeFirebase() {
     await db.ref("drivers/" + nrp).update({
       hasVideoVerified: true, videoBlinkCount: 2, videoVerifiedAt: nowTs,
       hasSelfieKtp: true, hasKtpVerified: true, ktpVerifiedAt: nowTs,
-      hasKycMedia: true, kycStatus: 'pending_review', kycNote: '', aiKycVerified: true, aiKycPassedAt: nowTs, aiKycSummary: 'Lolos seleksi AI Gemini (Video Kedip 2x, Selfie KTP, & Foto KTP)',
+      hasKycMedia: true, kycStatus: 'pending_review', kycNote: '',
       ktpData: ktpObj, updatedAt: nowTs
     });
 
@@ -9538,31 +9747,37 @@ async function buatBillOjek() {
   const st = routeStates.ojek;
   if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('ojek').length >= 2) await hitungRuteOtomatis('ojek');
   const infoJarak = ambilInfoJarakDanShortcut('ojek'), { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
-  const locationLinks = kumpulkanDaftarLinkLokasi('ojek'), ongkir = getOngkir(jarak), extra = kumpulkanJasaTambahanText('ojek'), totalFeeComponents = extra.extraFeeCount;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ojek'), ongkir = getOngkir(jarak);
+  const tungguMenit = parseAngkaRp(document.getElementById('oTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const parkir = parseAngkaRp(document.getElementById('oParkir')?.value), sepakat = parseAngkaRp(document.getElementById('oSepakat')?.value);
+  const extra = kumpulkanJasaTambahanText('ojek');
+  const totalFeeComponents = (uangTunggu > 0 ? 1 : 0) + (sepakat > 0 ? 1 : 0) + extra.extraFeeCount;
   const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
   const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
 
   driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
   driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
 
-  const grandTotal = ongkir + extra.extraBiayaTotal + 1000, incThisOrder = ongkir + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  const grandTotal = ongkir + uangTunggu + parkir + sepakat + extra.extraBiayaTotal + 1000;
+  const incThisOrder = ongkir + uangTunggu + sepakat + extra.extraFeeDriver;
+  const netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
   accumulatedDriverIncome += incThisOrder;
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'O', driverData.k, driverData.a, driverData.f, driverData.t);
   const kmTag = buatTagOngkirBill(infoJarak);
   const rincianItemText = `LAYANAN OJEK PANGGILAN${isPP ? ' (PULANG-PERGI / PP)' : ''}\n- Jarak Tempuh : ${jarak} km${kmTag}\n- Tarif Ojek   : Rp ${ongkir.toLocaleString('id-ID')}`;
-  const biayaText = `\n----------------------------------------\nTarif Ojek (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
+  const biayaText = `\n----------------------------------------\nTarif Ojek (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}${uangTunggu > 0 ? `\nUang Tunggu (${tungguMenit} Menit)  : Rp ${uangTunggu.toLocaleString('id-ID')}` : ''}${parkir > 0 ? `\nBiaya Parkir             : Rp ${parkir.toLocaleString('id-ID')}` : ''}${sepakat > 0 ? `\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}` : ''}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
   const finalBillText = buildReceiptPlainText(isPP ? "OJEK PANGGILAN (PP)" : "OJEK PANGGILAN", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP, keterangan, isManualKm, locationLinks });
-  const sumberStr = [`Tarif Ojek Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+  const sumberStr = [`Tarif Ojek Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
 
   activeBillServiceSource = 'ojek';
   lastGeneratedBillMeta = { service: "OJEK PANGGILAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
   catatKeBukuKas(isPP ? "🏍️ OJEK (PP)" : "🏍️ OJEK PANGGILAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek Panggilan${isPP ? ' (PP 2x)' : ''} (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, 0, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek Panggilan${isPP ? ' (PP 2x)' : ''} (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, tungguMenit, uangTunggu, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK OJEK — LOT ${driverData.lot}`, false);
-  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : (totalFeeComponents > 0 ? `${totalFeeComponents} komponen fee` : 'Tanpa potongan F'), modalBarang: extra.extraBarangTotal, parkirRp: 0, grossDriver: incThisOrder });
+  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : (totalFeeComponents > 0 ? `${totalFeeComponents} komponen fee` : 'Tanpa potongan F'), modalBarang: extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
 }
 
 async function buatBillAmbil() {
@@ -9578,27 +9793,32 @@ async function buatBillAmbil() {
   });
 
   const infoJarak = ambilInfoJarakDanShortcut('ambil'), { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
-  const locationLinks = kumpulkanDaftarLinkLokasi('ambil'), ongkir = getOngkir(jarak), parkir = parseAngkaRp(document.getElementById('aParkir')?.value);
-  const extra = kumpulkanJasaTambahanText('ambil'), totalFeeComponents = jumlahTitik + extra.extraFeeCount;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ambil'), ongkir = getOngkir(jarak);
+  const tungguMenit = parseAngkaRp(document.getElementById('aTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const parkir = parseAngkaRp(document.getElementById('aParkir')?.value), sepakat = parseAngkaRp(document.getElementById('aSepakat')?.value);
+  const extra = kumpulkanJasaTambahanText('ambil');
+  const totalFeeComponents = jumlahTitik + (uangTunggu > 0 ? 1 : 0) + (sepakat > 0 ? 1 : 0) + extra.extraFeeCount;
   const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
   const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
 
   driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
   driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
 
-  const grandTotal = feeAmbil + ongkir + parkir + extra.extraBiayaTotal + 1000, incThisOrder = ongkir + feeAmbil + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  const grandTotal = feeAmbil + ongkir + uangTunggu + parkir + sepakat + extra.extraBiayaTotal + 1000;
+  const incThisOrder = ongkir + feeAmbil + uangTunggu + sepakat + extra.extraFeeDriver;
+  const netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
   accumulatedDriverIncome += incThisOrder;
   const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'A', driverData.k, driverData.a, driverData.f, driverData.t);
-  const biayaText = `\n----------------------------------------\nFee Ambil (${jumlahTitik} Titik)        : Rp ${feeAmbil.toLocaleString('id-ID')}\nOngkos Kirim (${jarak} km)${buatTagOngkirBill(infoJarak)} : Rp ${ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
+  const biayaText = `\n----------------------------------------\nFee Ambil (${jumlahTitik} Titik)        : Rp ${feeAmbil.toLocaleString('id-ID')}\nOngkos Kirim (${jarak} km)${buatTagOngkirBill(infoJarak)} : Rp ${ongkir.toLocaleString('id-ID')}${uangTunggu > 0 ? `\nUang Tunggu (${tungguMenit} Menit)  : Rp ${uangTunggu.toLocaleString('id-ID')}` : ''}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}${sepakat > 0 ? `\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}` : ''}${extra.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}` : ''}\nBiaya Admin              : Rp 1.000`;
 
   const finalBillText = buildReceiptPlainText(isPP ? "AMBIL PESANAN (PP)" : "AMBIL PESANAN (LUNAS)", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP, keterangan, isManualKm, locationLinks });
-  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, `Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`, extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, `Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`, uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
 
   activeBillServiceSource = 'ambil';
   lastGeneratedBillMeta = { service: "AMBIL PESANAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
   catatKeBukuKas(isPP ? "📦 AMBIL PESANAN (PP)" : "📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, 0, 0, 0, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, tungguMenit, uangTunggu, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK AMBIL PESANAN — LOT ${driverData.lot}`, false);
   tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
@@ -11127,7 +11347,10 @@ async function prosesFotoProfilDenganAI(e) {
 perbaruiGpsPinDriver = function() {};
 
 
-/* ==================== REVISI V12 DRIVER: AI SELEKSI KYC (VIDEO KEDIP 2X, SELFIE KTP, FOTO KTP) + TOMBOL TANYA NELA ==================== */
+/* ==================== REVISI V13 DRIVER: KYC MANUAL + KUNCI AKUN, PP TANPA AI, EDIT PROFIL, ANTI-BENTROK, FILTER WILAYAH, LIVE PREVIEW BILL & PROGRESS 50RB ==================== */
+let myDriverAccountLiveRef = null;
+let otherOrdersSelectedAreaFilter = 'ALL';
+
 function bukaModalNelaDriver() {
   document.getElementById('drawer')?.classList.remove('open');
   const modal = document.getElementById('modalBantuanNelaDrv');
@@ -11140,310 +11363,566 @@ function bukaModalNelaDriver() {
   modal.classList.add('open');
   dorongStateHistoryDriver('modal-nela-help');
 }
-
 function tutupModalNelaDriver() {
   document.getElementById('modalBantuanNelaDrv')?.classList.remove('open');
 }
 
-async function cekKycDenganAiGemini(type, dataUrl, mimeType) {
-  const resp = await fetch('/api/verify-kyc', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ type, dataBase64: dataUrl, mimeType })
+// =========================================================================
+// 1. MATIKAN AI FOTO PROFIL (TETAP PERTAHANKAN POP-UP SOP & CONTOH RESMI)
+// =========================================================================
+prosesFotoProfilDenganAI = async function(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  if (!file) return;
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) { alert('⚠️ Login NRP terlebih dahulu.'); return; }
+
+  const statusBox = document.getElementById('sopPhotoCheckStatusBox');
+  const rejectBox = document.getElementById('sopPhotoRejectBox');
+  const btnWrap = document.getElementById('sopPhotoActionBtns');
+
+  if (rejectBox) rejectBox.classList.add('hidden');
+  if (statusBox) {
+    statusBox.innerText = '⏳ Menyimpan foto profil resmi Anda...';
+    statusBox.classList.remove('hidden');
+  }
+  if (btnWrap) btnWrap.classList.add('hidden');
+
+  try {
+    const savedSquareDataUrl = await kompresFotoProfilDrv(file, 260, 0.82);
+    driverData.photo = savedSquareDataUrl;
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+    const imgEl = document.getElementById('driverProfilePhotoImg');
+    if (imgEl) imgEl.src = savedSquareDataUrl;
+    const editPrev = document.getElementById('editProfPhotoPreview');
+    if (editPrev) editPrev.src = savedSquareDataUrl;
+
+    await Promise.all([
+      db.ref(`drivers/${nrp}/photo`).set(savedSquareDataUrl),
+      db.ref(`${STANDBY_NODE}/${nrp}/photo`).set(savedSquareDataUrl)
+    ]);
+    tutupModalSopFotoProfilDriver();
+    showToastMessage('✅ Foto profil berhasil diperbarui!');
+  } catch (err) {
+    if (rejectBox) {
+      rejectBox.innerHTML = '<b>❌ Gagal menyimpan foto profil.</b> Periksa koneksi internet Anda lalu coba lagi.';
+      rejectBox.classList.remove('hidden');
+    }
+  } finally {
+    if (statusBox) statusBox.classList.add('hidden');
+    if (btnWrap) btnWrap.classList.remove('hidden');
+  }
+};
+
+// =========================================================================
+// 2. MATIKAN AI KYC + KUNCI AKUN DRIVER SAAT ADMIN MINTA PERBAIKAN VERIFIKASI
+// =========================================================================
+function isDriverKycLocked() {
+  if (!driverData) return false;
+  return !!(driverData.kycLocked || driverData.kycStatus === 'reupload_requested' || driverData.kycStatus === 'reupload_submitted');
+}
+
+function perbaruiBannerKunciKycDriver() {
+  const banner = document.getElementById('globalKycLockedBanner');
+  const titleEl = document.getElementById('kycLockedBannerTitle');
+  const noteEl = document.getElementById('kycLockedBannerNote');
+  const btnFix = document.getElementById('btnKycLockedFixNow');
+  if (!banner) return;
+
+  const isReq = (driverData && driverData.kycStatus === 'reupload_requested');
+  const isSub = (driverData && driverData.kycStatus === 'reupload_submitted');
+  const locked = isDriverKycLocked();
+
+  banner.classList.toggle('hidden', !locked);
+  if (locked) {
+    if (isSub) {
+      if (titleEl) titleEl.innerText = '⏳ BERKAS PERBAIKAN TERKIRIM — MENUNGGU PERSETUJUAN ADMIN';
+      if (noteEl) noteEl.innerText = 'Terima kasih sudah mengunggah ulang video kedip 2x, selfie KTP & foto KTP. Akun akan otomatis terbuka kembali begitu Admin memeriksa dan menyetujuinya.';
+      if (btnFix) btnFix.innerText = '🔁 UBAH / KIRIM ULANG LAGI JIKA PERLU';
+    } else {
+      if (titleEl) titleEl.innerText = '🔒 AKUN TERKUNCI — WAJIB PERBAIKI VERIFIKASI KYC';
+      const noteTxt = (driverData && driverData.kycNote) ? `Catatan Admin: "${driverData.kycNote}". ` : '';
+      if (noteEl) noteEl.innerText = `${noteTxt}Akses Online dan ambil pesanan dikunci sementara sampai Anda memperbaiki berkas (video kedip 2x, selfie KTP di bawah dagu, & foto KTP) dan disetujui Admin.`;
+      if (btnFix) btnFix.innerText = '🪪 PERBAIKI BERKAS VERIFIKASI SEKARANG ➔';
+    }
+    // Paksa offline otomatis jika sedang online
+    if (driverIsOnline) {
+      driverIsOnline = false;
+      localStorage.setItem('nl_driver_online', 'false');
+      perbaruiUISaklarDanMultiStandby();
+      sinkronkanStandbyKeFirebase();
+    }
+  }
+}
+
+// Wrap toggleStatusOnlineDriver -> blokir Online jika KYC terkunci
+const _v13OrigToggleOnline = toggleStatusOnlineDriver;
+toggleStatusOnlineDriver = function(checked) {
+  if (checked && isDriverKycLocked()) {
+    const chk = document.getElementById('toggleDriverOnline');
+    if (chk) chk.checked = false;
+    const isSub = (driverData && driverData.kycStatus === 'reupload_submitted');
+    alert(isSub
+      ? '⏳ AKUN MASIH MENUNGGU PERSETUJUAN ADMIN!\n\nBerkas perbaikan KYC Anda sudah masuk ke Admin. Tunggu Admin menyetujuinya agar akses Online terbuka kembali.'
+      : `🔒 ONLINE TERKUNCI!\n\nAdmin meminta perbaikan berkas verifikasi Anda${driverData.kycNote ? ':\n"' + driverData.kycNote + '"' : ''}.\n\nSilakan lengkapi ulang video kedip 2x, selfie KTP, & foto KTP di menu Verifikasi Susulan terlebih dahulu.`);
+    openPageDriver('verifikasi-susulan');
+    return;
+  }
+  return _v13OrigToggleOnline(checked);
+};
+
+// Wrap mintaKonfirmasiAmbilOrder -> blokir terima/ambil order jika KYC terkunci
+const _v13OrigMintaAmbil = mintaKonfirmasiAmbilOrder;
+mintaKonfirmasiAmbilOrder = function(orderId) {
+  if (isDriverKycLocked()) {
+    const isSub = (driverData && driverData.kycStatus === 'reupload_submitted');
+    alert(isSub
+      ? '⏳ AMBIL PESANAN TERKUNCI SEMENTARA!\n\nBerkas perbaikan verifikasi Anda sedang menunggu persetujuan Admin.'
+      : `🔒 AMBIL PESANAN TERKUNCI!\n\nAdmin meminta perbaikan verifikasi KYC Anda${driverData.kycNote ? ' (' + driverData.kycNote + ')' : ''}. Perbaiki dulu di menu Verifikasi Susulan.`);
+    openPageDriver('verifikasi-susulan');
+    return;
+  }
+  return _v13OrigMintaAmbil(orderId);
+};
+
+// Update simpanVerifikasiSusulanKeFirebase: jika akun terkunci, ubah ke 'reupload_submitted' & tetap kycLocked sampai Admin setujui
+const _v13OrigSimpanSusulan = simpanVerifikasiSusulanKeFirebase;
+simpanVerifikasiSusulanKeFirebase = async function() {
+  const wasLocked = isDriverKycLocked();
+  await _v13OrigSimpanSusulan();
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (wasLocked && nrp && driverData && driverData.hasKycMedia) {
+    driverData.kycStatus = 'reupload_submitted';
+    driverData.kycLocked = true;
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+    await db.ref('drivers/' + nrp).update({ kycStatus: 'reupload_submitted', kycLocked: true }).catch(() => {});
+    perbaruiBannerKunciKycDriver();
+  }
+};
+
+// Wrap perbaruiStatusVerifikasiSusulanUI & terapkanDataDriverKeUI
+const _v13OrigPerbaruiSusulanUI = perbaruiStatusVerifikasiSusulanUI;
+perbaruiStatusVerifikasiSusulanUI = function() {
+  _v13OrigPerbaruiSusulanUI();
+  perbaruiBannerKunciKycDriver();
+};
+
+const _v13OrigTerapkanDataDrv = terapkanDataDriverKeUI;
+terapkanDataDriverKeUI = function(data) {
+  _v13OrigTerapkanDataDrv(data);
+  if (data) {
+    driverData.kycLocked = !!(data.kycLocked || data.kycStatus === 'reupload_requested' || data.kycStatus === 'reupload_submitted');
+    if (data.photo) {
+      driverData.photo = data.photo;
+      const imgEl = document.getElementById('driverProfilePhotoImg');
+      if (imgEl) imgEl.src = data.photo;
+    }
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+  }
+  perbaruiBannerKunciKycDriver();
+};
+
+// Live listener ke drivers/{nrp} agar keputusan Admin (Kunci / Setujui KYC / Reset Setoran) langsung masuk real-time!
+const _v13OrigPasangListenerDrv = pasangListenerKhususAkunDriver;
+pasangListenerKhususAkunDriver = function(nrp) {
+  _v13OrigPasangListenerDrv(nrp);
+  if (myDriverAccountLiveRef) { myDriverAccountLiveRef.off(); myDriverAccountLiveRef = null; }
+  if (!nrp) return;
+  myDriverAccountLiveRef = db.ref('drivers/' + nrp);
+  myDriverAccountLiveRef.on('value', (snap) => {
+    const val = snap.val();
+    if (!val) return;
+    const prevStatus = driverData.kycStatus || '';
+    const prevLocked = !!driverData.kycLocked;
+    driverData.kycStatus = val.kycStatus || '';
+    driverData.kycNote = val.kycNote || '';
+    driverData.kycLocked = !!(val.kycLocked || val.kycStatus === 'reupload_requested' || val.kycStatus === 'reupload_submitted');
+    if (val.photo) {
+      driverData.photo = val.photo;
+      const imgEl = document.getElementById('driverProfilePhotoImg');
+      if (imgEl) imgEl.src = val.photo;
+    }
+    if (prevLocked && !driverData.kycLocked && driverData.kycStatus === 'approved') {
+      showToastMessage('✅ Verifikasi KYC Anda disetujui Admin! Akun sudah aktif kembali.');
+    } else if (!prevLocked && driverData.kycLocked && driverData.kycStatus === 'reupload_requested' && prevStatus !== 'reupload_requested') {
+      showToastMessage('🔒 Admin meminta perbaikan berkas KYC — cek pemberitahuan di atas!');
+    }
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+    perbaruiStatusVerifikasiSusulanUI();
   });
-  const res = await resp.json();
-  return res;
+};
+
+// =========================================================================
+// 3. EDIT PROFIL DRIVER (MOTOR, REKENING, PP — KUNCI NAMA, NRP, PASSWORD)
+// =========================================================================
+function bukaModalEditProfilDriver() {
+  document.getElementById('drawer')?.classList.remove('open');
+  const nrp = localStorage.getItem('nl_driver_nrp') || '-';
+  document.getElementById('editProfNrpRead').value = nrp;
+  document.getElementById('editProfNamaRead').value = (driverData && driverData.driver) || '-';
+  document.getElementById('editProfMotorInput').value = (driverData && driverData.motor) || '';
+  document.getElementById('editProfBankInput').value = (driverData && driverData.bank) || '';
+  document.getElementById('editProfRekInput').value = (driverData && driverData.rek) || '';
+  document.getElementById('editProfAnInput').value = (driverData && driverData.an) || '';
+  const prevImg = document.getElementById('editProfPhotoPreview');
+  const curImg = document.getElementById('driverProfilePhotoImg');
+  if (prevImg) prevImg.src = (driverData && driverData.photo) || (curImg && curImg.src) || LOGO_NEXT_LEVEL;
+  document.getElementById('modalEditProfilDriver')?.classList.add('open');
+  dorongStateHistoryDriver('modal-edit-profil');
 }
 
-async function verifikasiVideoKycDenganAI(dataUrl, mimeType, mode = 'register') {
-  const isReg = (mode === 'register');
-  const stEl = document.getElementById(isReg ? 'regVideoAiStatus' : 'susulanVideoAiStatus');
-  const rejEl = document.getElementById(isReg ? 'regVideoAiReject' : 'susulanVideoAiReject');
-  const okBox = document.getElementById(isReg ? 'videoSuccessBox' : 'susulanVideoSuccess');
-  const okTtl = document.getElementById(isReg ? 'regVideoSuccessTitle' : 'susulanVideoSuccessTitle');
-  const pv = document.getElementById(isReg ? 'regVideoPreviewPlayer' : 'susulanVideoPreviewPlayer');
-
-  if (isReg) { isVideoVerified = false; regKycMedia.videoWajah = ''; }
-  else { isSusulanVideoVerified = false; susulanKycMedia.videoWajah = ''; }
-  if (okBox) okBox.classList.add('hidden');
-  if (rejEl) rejEl.classList.add('hidden');
-  if (stEl) {
-    stEl.innerText = '⏳ AI Gemini sedang memeriksa video wajah & gerakan kedip 2x...';
-    stEl.classList.remove('hidden');
-  }
-
-  try {
-    const res = await cekKycDenganAiGemini('video', dataUrl, mimeType);
-    if (stEl) stEl.classList.add('hidden');
-    if (!res || !res.ok) {
-      if (rejEl) {
-        rejEl.innerHTML = `<b>⚠️ Verifikasi AI gagal / belum aktif:</b><br>${escapeHtml((res && res.error) || 'Periksa sinyal internet lalu rekam ulang.')}`;
-        rejEl.classList.remove('hidden');
-      }
-      return;
-    }
-    if (!res.approved) {
-      if (rejEl) {
-        rejEl.innerHTML = `
-          <div style="font-weight:900; margin-bottom:3px;">❌ VIDEO DITOLAK AI — BELUM SESUAI SOP KYC</div>
-          <div><b>Alasan:</b> ${escapeHtml(res.reason || 'Wajah kurang jelas atau kedipan 2x belum terdeteksi.')}</div>
-          ${res.tips ? `<div style="margin-top:3px;"><b>Saran:</b> ${escapeHtml(res.tips)}</div>` : ''}
-          <div style="margin-top:4px; font-weight:700;">Silakan rekam ulang 4 detik di tempat terang sambil berkedip 2x dengan jelas (tanpa masker/kacamata hitam).</div>`;
-        rejEl.classList.remove('hidden');
-      }
-      showToastMessage('❌ Video ditolak AI — silakan rekam ulang');
-      return;
-    }
-
-    if (isReg) {
-      regKycMedia.videoWajah = dataUrl;
-      regKycMedia.videoMime = mimeType;
-      isVideoVerified = true;
-    } else {
-      susulanKycMedia.videoWajah = dataUrl;
-      susulanKycMedia.videoMime = mimeType;
-      isSusulanVideoVerified = true;
-    }
-    if (pv) pv.src = dataUrl;
-    if (okTtl) okTtl.innerText = `🤖 ✅ VIDEO KEDIP 2X LOLOS SELEKSI AI! (${res.reason || 'Wajah & kedipan jelas'})`;
-    if (okBox) okBox.classList.remove('hidden');
-    showToastMessage('✅ Video wajah kedip 2x lolos seleksi AI!');
-  } catch (err) {
-    if (stEl) stEl.classList.add('hidden');
-    if (rejEl) {
-      rejEl.innerHTML = '<b>❌ Koneksi ke server AI terputus.</b> Pastikan sinyal stabil lalu coba rekam ulang 4 detik.';
-      rejEl.classList.remove('hidden');
-    }
-  }
+function tutupModalEditProfilDriver() {
+  document.getElementById('modalEditProfilDriver')?.classList.remove('open');
 }
 
-// Override mulaiRekamVideoKyc & prosesFileVideoKycFallback to run AI verification automatically!
-mulaiRekamVideoKyc = async function(mode = 'register') {
-  const isReg = (mode === 'register');
-  const wrapEl = document.getElementById(isReg ? 'regLiveCamWrap' : 'susulanLiveCamWrap');
-  const vidEl = document.getElementById(isReg ? 'regLiveCamVideo' : 'susulanLiveCamVideo');
-  const lblEl = document.getElementById(isReg ? 'regRecStatusLbl' : 'susulanRecStatusLbl');
-  const btnEl = document.getElementById(isReg ? 'btnStartLiveRecReg' : 'btnStartLiveRecSusulan');
+async function simpanEditProfilDriver() {
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) { alert('⚠️ Sesi login tidak ditemukan.'); return; }
+  const newMotor = (document.getElementById('editProfMotorInput')?.value || '').trim();
+  const newBank = (document.getElementById('editProfBankInput')?.value || '').trim();
+  const newRek = (document.getElementById('editProfRekInput')?.value || '').trim();
+  const newAn = (document.getElementById('editProfAnInput')?.value || '').trim();
 
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-    alert("⚠️ Browser Anda tidak mendukung perekam langsung. Silakan gunakan tombol abu-abu 'Ambil dari Kamera HP' di bawahnya.");
+  if (!newMotor || !newBank || !newRek || !newAn) {
+    alert('⚠️ Jenis Motor, Nama Bank, Nomor Rekening, dan Atas Nama Rekening wajib diisi lengkap!');
     return;
   }
 
-  hentikanKameraKycAktif();
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 } },
-      audio: false
-    });
-    activeKycStream = stream;
-    if (wrapEl) wrapEl.classList.remove('hidden');
-    if (vidEl) { vidEl.srcObject = stream; vidEl.play().catch(() => {}); }
-    if (btnEl) btnEl.disabled = true;
+  const bankChanged = (
+    String(driverData.bank || '').trim().toLowerCase() !== newBank.toLowerCase() ||
+    String(driverData.rek || '').trim() !== newRek ||
+    String(driverData.an || '').trim().toLowerCase() !== newAn.toLowerCase()
+  );
 
-    let mimeOpts = {};
-    if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8')) mimeOpts = { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 320000 };
-    else if (MediaRecorder.isTypeSupported('video/webm')) mimeOpts = { mimeType: 'video/webm', videoBitsPerSecond: 320000 };
-    else if (MediaRecorder.isTypeSupported('video/mp4')) mimeOpts = { mimeType: 'video/mp4', videoBitsPerSecond: 320000 };
-    else mimeOpts = { videoBitsPerSecond: 320000 };
-
-    const chunks = [];
-    const rec = new MediaRecorder(stream, mimeOpts);
-    activeKycRecorder = rec;
-    rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-    rec.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      activeKycStream = null;
-      activeKycRecorder = null;
-      if (wrapEl) wrapEl.classList.add('hidden');
-      if (btnEl) btnEl.disabled = false;
-      if (chunks.length === 0) return;
-
-      const finalMime = (rec.mimeType || 'video/webm').split(';')[0].trim();
-      const blob = new Blob(chunks, { type: finalMime });
-      if (blob.size > MAX_KYC_VIDEO_BYTES) {
-        alert("⚠️ Ukuran video terlalu besar (>3,5 MB). Coba rekam ulang di cahaya cukup.");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        verifikasiVideoKycDenganAI(ev.target.result, finalMime, mode);
-      };
-      reader.readAsDataURL(blob);
-    };
-
-    rec.start();
-    let sisa = 4;
-    if (lblEl) lblEl.innerText = `🔴 Merekam... Kedipkan mata 2x (${sisa} dtk)`;
-    const cdInt = setInterval(() => {
-      sisa--;
-      if (sisa > 0) {
-        if (lblEl) lblEl.innerText = `🔴 Merekam... Kedipkan mata 2x (${sisa} dtk)`;
-      } else {
-        clearInterval(cdInt);
-        if (lblEl) lblEl.innerText = '⏳ Mengirim ke AI untuk verifikasi...';
-        if (rec.state !== 'inactive') rec.stop();
-      }
-    }, 1000);
-  } catch (err) {
-    hentikanKameraKycAktif();
-    if (wrapEl) wrapEl.classList.add('hidden');
-    if (btnEl) btnEl.disabled = false;
-    alert("❌ Izin kamera depan ditolak atau tidak tersedia. Pastikan akses kamera diizinkan (buka lewat HTTPS Vercel), atau pakai tombol 'Ambil dari Kamera HP'.");
-  }
-};
-
-prosesFileVideoKycFallback = function(input, mode = 'register') {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (file.size > MAX_KYC_VIDEO_BYTES) {
-    alert("⚠️ Ukuran video melebihi 3,5 MB. Gunakan tombol biru 'REKAM LANGSUNG 4 DETIK' di atas (ukuran cuma ±300 KB) atau rekam video lebih singkat (3–4 detik).");
-    input.value = '';
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    verifikasiVideoKycDenganAI(ev.target.result, (file.type || 'video/mp4').split(';')[0], mode);
-  };
-  reader.readAsDataURL(file);
-};
-
-// Override handleSelfieKtpInput -> AI Gemini verification with tolerance for KTP text clarity
-handleSelfieKtpInput = async function(input, mode = 'register') {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const isReg = (mode === 'register');
-  const stEl = document.getElementById(isReg ? 'regSelfieAiStatus' : 'susulanSelfieAiStatus');
-  const rejEl = document.getElementById(isReg ? 'regSelfieAiReject' : 'susulanSelfieAiReject');
-  const okBox = document.getElementById(isReg ? 'selfieKtpSuccessBox' : 'susulanSelfieSuccess');
-  const okTtl = document.getElementById(isReg ? 'regSelfieSuccessTitle' : 'susulanSelfieSuccessTitle');
-  const prevImg = document.getElementById(isReg ? 'regSelfieKtpPreview' : 'susulanSelfiePreview');
-
-  if (isReg) { isSelfieKtpVerified = false; regKycMedia.selfieKtp = ''; }
-  else { isSusulanSelfieKtpVerified = false; susulanKycMedia.selfieKtp = ''; }
-  if (okBox) okBox.classList.add('hidden');
-  if (rejEl) rejEl.classList.add('hidden');
-  if (stEl) {
-    stEl.innerText = '⏳ AI Gemini sedang memeriksa foto selfie pegang KTP di bawah dagu...';
-    stEl.classList.remove('hidden');
-  }
+  const nowTs = Date.now();
+  driverData.motor = newMotor;
+  driverData.bank = newBank;
+  driverData.rek = newRek;
+  driverData.an = newAn;
+  if (document.getElementById('fMotor')) document.getElementById('fMotor').value = newMotor;
+  if (document.getElementById('fBank')) document.getElementById('fBank').value = newBank;
+  if (document.getElementById('fRek')) document.getElementById('fRek').value = newRek;
+  if (document.getElementById('fAn')) document.getElementById('fAn').value = newAn;
+  localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
 
   try {
-    const compressed = await kompresGambarChat(file, 900, 0.76);
-    const res = await cekKycDenganAiGemini('selfie_ktp', compressed, 'image/jpeg');
-    if (stEl) stEl.classList.add('hidden');
+    const updPayload = { motor: newMotor, bank: newBank, rek: newRek, an: newAn, updatedAt: nowTs };
+    if (bankChanged) updPayload.bankUpdatedAt = nowTs;
+    await db.ref('drivers/' + nrp).update(updPayload);
+    await db.ref(`${STANDBY_NODE}/${nrp}`).update({ motor: newMotor, updatedAt: nowTs }).catch(() => {});
+    sinkronkanDirektoriDriverUntukAI(nrp, driverData.driver, newMotor, driverData.ktpData, driverData.isLeadDriver);
 
-    if (!res || !res.ok) {
-      if (rejEl) {
-        rejEl.innerHTML = `<b>⚠️ Verifikasi AI gagal / belum aktif:</b><br>${escapeHtml((res && res.error) || 'Periksa sinyal internet lalu coba lagi.')}`;
-        rejEl.classList.remove('hidden');
-      }
-      return;
+    if (bankChanged && typeof kirimFcmPushDariDriver === 'function') {
+      kirimFcmPushDariDriver(
+        'admin',
+        'main',
+        '🏦 Driver Memperbarui Data Rekening',
+        `${driverData.driver || 'Driver'} (NRP: ${nrp}) mengubah rekening ke ${newBank} ${newRek} a/n ${newAn}.`,
+        'https://nextlevel-admin-gamma.vercel.app/'
+      );
     }
-
-    if (!res.approved) {
-      if (rejEl) {
-        rejEl.innerHTML = `
-          <div style="font-weight:900; margin-bottom:3px;">❌ FOTO SELFIE KTP DITOLAK AI</div>
-          <div><b>Alasan:</b> ${escapeHtml(res.reason || 'Wajah atau kartu KTP di bawah dagu belum terlihat jelas.')}</div>
-          ${res.tips ? `<div style="margin-top:3px;"><b>Saran:</b> ${escapeHtml(res.tips)}</div>` : ''}
-          <div style="margin-top:4px; font-weight:700;">Ambil ulang dengan wajah terang tanpa masker/kacamata hitam sambil memegang KTP di bawah dagu.</div>`;
-        rejEl.classList.remove('hidden');
-      }
-      showToastMessage('❌ Selfie KTP ditolak AI — silakan foto ulang');
-      return;
-    }
-
-    if (isReg) {
-      regKycMedia.selfieKtp = compressed;
-      isSelfieKtpVerified = true;
-    } else {
-      susulanKycMedia.selfieKtp = compressed;
-      isSusulanSelfieKtpVerified = true;
-    }
-    if (prevImg) prevImg.src = compressed;
-    if (okTtl) okTtl.innerText = `🤖 ✅ SELFIE KTP LOLOS SELEKSI AI! (${res.reason || 'Valid'})`;
-    if (okBox) okBox.classList.remove('hidden');
-    showToastMessage('✅ Foto selfie pegang KTP lolos seleksi AI!');
+    tutupModalEditProfilDriver();
+    showToastMessage('✅ Profil & data rekening berhasil diperbarui!');
   } catch (e) {
-    if (stEl) stEl.classList.add('hidden');
-    if (rejEl) {
-      rejEl.innerHTML = '<b>❌ Gagal menghubungi server AI.</b> Periksa sinyal internet Anda lalu ambil foto ulang.';
-      rejEl.classList.remove('hidden');
-    }
+    alert('❌ Gagal menyimpan perubahan profil karena kendala koneksi.');
   }
-  input.value = '';
+}
+
+// =========================================================================
+// 4. STRIP RINGKASAN HARIAN & PROGRESS LIMIT SETORAN RP 50.000 DI BERANDA
+// =========================================================================
+const _v13OrigUpdateFinDash = updateFinancialDashboard;
+updateFinancialDashboard = function() {
+  _v13OrigUpdateFinDash();
+  const todayInc = hitungPendapatanHariIniDriver();
+  const tEff = getEffectiveSetoranT();
+  const pct = Math.min(100, Math.round((tEff / SETORAN_LOCK_LIMIT) * 100));
+
+  const incEl = document.getElementById('homeDailyIncomeVal');
+  const txtEl = document.getElementById('homeLimitProgressTxt');
+  const fillEl = document.getElementById('homeLimitBarFill');
+  const hintEl = document.getElementById('homeLimitHintTxt');
+
+  if (incEl) incEl.innerText = 'Rp ' + todayInc.toLocaleString('id-ID');
+  if (txtEl) txtEl.innerText = `Rp ${tEff.toLocaleString('id-ID')} / Rp 50.000`;
+  if (fillEl) {
+    fillEl.style.width = pct + '%';
+    fillEl.style.background = pct >= 90 ? '#ef4444' : (pct >= 60 ? '#f59e0b' : '#22c55e');
+  }
+  if (hintEl) {
+    const sisa = Math.max(0, SETORAN_LOCK_LIMIT - tEff);
+    hintEl.innerText = sisa === 0
+      ? '🔴 Limit Rp 50.000 tercapai — Wajib setor ke Admin!'
+      : (pct >= 70 ? `⚠️ Sisa ruang Rp ${sisa.toLocaleString('id-ID')} sebelum kunci bill` : `Aman — sisa ruang Rp ${sisa.toLocaleString('id-ID')}`);
+  }
 };
 
-// Override jalankanOcrKtp -> AI Gemini verifies KTP authenticity/clarity AND extracts fields cleanly!
-jalankanOcrKtp = async function(file, mode = 'register') {
-  const isReg = (mode === 'register');
-  const statusEl = document.getElementById(isReg ? 'ktpOcrStatus' : 'susulanKtpOcrStatus');
-  const rejEl = document.getElementById(isReg ? 'regKtpAiReject' : 'susulanKtpAiReject');
-  const successEl = document.getElementById(isReg ? 'ktpSuccessBox' : 'susulanKtpSuccess');
-  const prevImg = document.getElementById(isReg ? 'regKtpImgPreview' : 'susulanKtpImgPreview');
-  const prefix = isReg ? 'ocr' : 'susulanOcr';
-
-  if (isReg) { isKtpVerified = false; regKycMedia.fotoKtp = ''; }
-  else { isSusulanKtpVerified = false; susulanKycMedia.fotoKtp = ''; }
-  if (successEl) successEl.classList.add('hidden');
-  if (rejEl) rejEl.classList.add('hidden');
-  if (statusEl) {
-    statusEl.classList.remove('hidden');
-    statusEl.innerText = '⏳ AI Gemini sedang memeriksa kejelasan KTP & membaca data otomatis...';
-  }
-
+// =========================================================================
+// 5. SAVE/RESTORE DRAFT OJEK & AMBIL + LIVE PREVIEW ESTIMASI TOTAL BAYAR 4 JASA
+// =========================================================================
+const _v13OrigSaveOjek = saveOjekState;
+saveOjekState = function() {
+  _v13OrigSaveOjek();
   try {
-    const imgDataUrl = await siapkanGambarKtpUntukOcr(file);
-    const res = await cekKycDenganAiGemini('ktp', imgDataUrl, 'image/jpeg');
-    if (statusEl) statusEl.classList.add('hidden');
+    const d = JSON.parse(localStorage.getItem('nl_ojek_draft') || '{}');
+    d.tunggu = document.getElementById('oTunggu')?.value || '0';
+    d.parkir = document.getElementById('oParkir')?.value || '0';
+    d.sepakat = document.getElementById('oSepakat')?.value || '0';
+    localStorage.setItem('nl_ojek_draft', JSON.stringify(d));
+  } catch (e) {}
+};
 
-    if (!res || !res.ok) {
-      if (rejEl) {
-        rejEl.innerHTML = `<b>⚠️ Verifikasi AI KTP gagal / belum aktif:</b><br>${escapeHtml((res && res.error) || 'Periksa sinyal internet lalu coba lagi.')}`;
-        rejEl.classList.remove('hidden');
-      }
-      return;
+const _v13OrigRestoreOjek = restoreOjekState;
+restoreOjekState = function() {
+  const ok = _v13OrigRestoreOjek();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_ojek_draft') || '{}');
+    if (document.getElementById('oTunggu')) document.getElementById('oTunggu').value = d.tunggu || '0';
+    if (document.getElementById('oParkir')) document.getElementById('oParkir').value = d.parkir || '0';
+    if (document.getElementById('oSepakat')) document.getElementById('oSepakat').value = d.sepakat || '0';
+  } catch (e) {}
+  updateBillLivePreview('ojek');
+  return ok;
+};
+
+const _v13OrigSaveAmbil = saveAmbilState;
+saveAmbilState = function() {
+  _v13OrigSaveAmbil();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_ambil_draft') || '{}');
+    d.tunggu = document.getElementById('aTunggu')?.value || '0';
+    d.sepakat = document.getElementById('aSepakat')?.value || '0';
+    localStorage.setItem('nl_ambil_draft', JSON.stringify(d));
+  } catch (e) {}
+};
+
+const _v13OrigRestoreAmbil = restoreAmbilState;
+restoreAmbilState = function() {
+  const ok = _v13OrigRestoreAmbil();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_ambil_draft') || '{}');
+    if (document.getElementById('aTunggu')) document.getElementById('aTunggu').value = d.tunggu || '0';
+    if (document.getElementById('aSepakat')) document.getElementById('aSepakat').value = d.sepakat || '0';
+  } catch (e) {}
+  updateBillLivePreview('ambil');
+  return ok;
+};
+
+function updateBillLivePreview(serviceKey) {
+  const box = document.getElementById('livePreview_' + serviceKey);
+  if (!box) return;
+  try {
+    const jarak = parseAngkaKm(getInputJarakElByService(serviceKey)?.value || '1') || 1;
+    const ongkir = getOngkir(jarak);
+    const extra = typeof kumpulkanJasaTambahanText === 'function' ? kumpulkanJasaTambahanText(serviceKey) : { extraBiayaTotal: 0, extraFeeDriver: 0 };
+
+    let barang = 0, feeProd = 0, feeAmbil = 0, tungguMenit = 0, uangTunggu = 0, parkir = 0, sepakat = 0;
+    if (serviceKey === 'jastip') {
+      document.querySelectorAll('#jastipLokasi .lokasiBox').forEach(b => {
+        b.querySelectorAll('.prodCardBox').forEach(r => {
+          const q = parseAngkaRp(r.querySelector('.dJml')?.value);
+          const h = parseAngkaRp(r.querySelector('.dHarga')?.value);
+          const fv = parseInt(r.querySelector('.feeVal')?.getAttribute('data-fee') || '0', 10) || 0;
+          if (q > 0 && h > 0) { barang += (h * q); feeProd += fv; }
+        });
+      });
+      tungguMenit = parseAngkaRp(document.getElementById('jTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('jParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('jSepakat')?.value);
+    } else if (serviceKey === 'ojek') {
+      tungguMenit = parseAngkaRp(document.getElementById('oTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('oParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('oSepakat')?.value);
+    } else if (serviceKey === 'ambil') {
+      const titik = document.querySelectorAll('#ambilLokasi .lokasiBox').length || 1;
+      feeAmbil = titik * 2000;
+      tungguMenit = parseAngkaRp(document.getElementById('aTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('aParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('aSepakat')?.value);
+    } else if (serviceKey === 'custom') {
+      tungguMenit = parseAngkaRp(document.getElementById('cTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('cParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('cSepakat')?.value);
     }
 
-    if (!res.approved) {
-      if (rejEl) {
-        rejEl.innerHTML = `
-          <div style="font-weight:900; margin-bottom:3px;">❌ FOTO KTP DITOLAK AI</div>
-          <div><b>Alasan:</b> ${escapeHtml(res.reason || 'Foto KTP kurang jelas, silau, atau bukan kartu KTP.')}</div>
-          ${res.tips ? `<div style="margin-top:3px;"><b>Saran:</b> ${escapeHtml(res.tips)}</div>` : ''}
-          <div style="margin-top:4px; font-weight:700;">Silakan foto ulang KTP asli di tempat terang, fokus tajam, dan seluruh kartu terlihat utuh.</div>`;
-        rejEl.classList.remove('hidden');
-      }
-      showToastMessage('❌ Foto KTP ditolak AI — silakan foto ulang');
-      return;
-    }
+    const totalCustomer = barang + feeProd + feeAmbil + ongkir + uangTunggu + parkir + sepakat + (extra.extraBiayaTotal || 0) + 1000;
+    const grossDriver = feeProd + feeAmbil + ongkir + uangTunggu + sepakat + (extra.extraFeeDriver || 0);
+    const parts = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')}`];
+    if (barang > 0) parts.push(`Barang Rp ${barang.toLocaleString('id-ID')}`);
+    if (feeProd > 0) parts.push(`Fee Rp ${feeProd.toLocaleString('id-ID')}`);
+    if (feeAmbil > 0) parts.push(`Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`);
+    if (uangTunggu > 0) parts.push(`Tunggu (${tungguMenit}m) Rp ${uangTunggu.toLocaleString('id-ID')}`);
+    else if (tungguMenit > 0 && tungguMenit < 30) parts.push(`Tunggu (${tungguMenit}m) Gratis`);
+    if (parkir > 0) parts.push(`Parkir Rp ${parkir.toLocaleString('id-ID')}`);
+    if (sepakat > 0) parts.push(`Sepakat Rp ${sepakat.toLocaleString('id-ID')}`);
+    if ((extra.extraBiayaTotal || 0) > 0) parts.push(`Ekstra Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}`);
+    parts.push('Admin Rp 1.000');
 
-    // LOLOS AI! Simpan gambar & isi otomatis kolom dari ekstraksi Gemini
-    if (isReg) { regKycMedia.fotoKtp = imgDataUrl; isKtpVerified = true; }
-    else { susulanKycMedia.fotoKtp = imgDataUrl; isSusulanKtpVerified = true; }
+    box.innerHTML = `
+      <div class="flex justify-between items-center">
+        <span style="font-size:10.5px; color:#a7f3d0; font-weight:800;">🧾 PREVIEW TOTAL BAYAR CUSTOMER:</span>
+        <b style="font-size:14px; color:#fde047;">Rp ${totalCustomer.toLocaleString('id-ID')}</b>
+      </div>
+      <div style="font-size:9.8px; color:#d1fae5; margin-top:2px;">${parts.join(' + ')}</div>
+      <div style="font-size:10px; color:#86efac; margin-top:3px; font-weight:800;">💼 Est. Pendapatan Kotor Driver: Rp ${grossDriver.toLocaleString('id-ID')}</div>
+    `;
+  } catch (e) {}
+}
 
-    if (prevImg) { prevImg.src = imgDataUrl; prevImg.classList.remove('hidden'); }
-    const ex = res.ktpExtracted || {};
-    document.getElementById(prefix + 'Nik').value = ex.nik || '';
-    document.getElementById(prefix + 'Nama').value = ex.nama || '';
-    document.getElementById(prefix + 'Ttl').value = ex.ttl || '';
-    document.getElementById(prefix + 'Alamat').value = ex.alamat || '';
-    document.getElementById(prefix + 'RtRw').value = ex.rtRw || '';
-    document.getElementById(prefix + 'KelDesa').value = ex.kelDesa || '';
-    document.getElementById(prefix + 'Kecamatan').value = ex.kecamatan || '';
-    document.getElementById(prefix + 'KabKota').value = ex.kabKota || '';
-    document.getElementById(prefix + 'RawText').value = JSON.stringify(ex);
-
-    if (successEl) successEl.classList.remove('hidden');
-    showToastMessage('🤖 ✅ Foto KTP lolos seleksi AI & data otomatis terisi!');
-  } catch (err) {
-    if (statusEl) statusEl.classList.add('hidden');
-    if (rejEl) {
-      rejEl.innerHTML = '<b>❌ Gagal menghubungi server AI untuk memeriksa KTP.</b> Periksa sinyal internet lalu foto ulang.';
-      rejEl.classList.remove('hidden');
-    }
+// Auto-update preview whenever route / recalc / page opens
+const _v13OrigRenderRouteBox = renderBoxRingkasanRute;
+renderBoxRingkasanRute = function(serviceKey) {
+  _v13OrigRenderRouteBox(serviceKey);
+  updateBillLivePreview(serviceKey);
+};
+const _v13OrigRecalcLok = recalcLokasi;
+recalcLokasi = function(id) {
+  _v13OrigRecalcLok(id);
+  updateBillLivePreview('jastip');
+};
+const _v13OrigOpenPage = openPageDriver;
+openPageDriver = function(pageId, save = true) {
+  _v13OrigOpenPage(pageId, save);
+  if (['jastip', 'ojek', 'ambil', 'custom'].includes(pageId)) {
+    setTimeout(() => updateBillLivePreview(pageId), 120);
   }
+};
+
+// =========================================================================
+// 6. ANTI-BENTROK NOTIFIKASI & FILTER PILIH WILAYAH ORDERAN DRIVER LAIN
+// =========================================================================
+mulaiAlarmOrderan = function() {
+  if (isAlarmRunning) return;
+  const myNrp = localStorage.getItem('nl_driver_nrp') || '';
+  const hasQueueMine = hitungJumlahAntreanAktifSaya() > 0;
+  // ANTI-BENTROK: hanya order yang benar-benar ditujukan ke NRP ini (atau open legacy tanpa targetDriverNrp)
+  const hasDirectMine = chatOrderDatabase.some(c =>
+    c && c.status === 'antrean' && !driverHiddenOrders[c.id] &&
+    (!c.targetDriverNrp || String(c.targetDriverNrp) === String(myNrp))
+  );
+  if (!hasQueueMine && !hasDirectMine) return;
+  isAlarmRunning = true;
+  if (alarmMaxTimeoutTimer) clearTimeout(alarmMaxTimeoutTimer);
+  alarmMaxTimeoutTimer = setTimeout(() => { hentikanAlarmOrderan(); }, 5 * 60 * 1000);
+  putarSiklusAlarm();
+};
+
+function pilihFilterWilayahDriverLain(areaVal) {
+  otherOrdersSelectedAreaFilter = areaVal || 'ALL';
+  renderMenuPesananVertikal();
+}
+
+const _v13OrigRenderMenuPesanan = renderMenuPesananVertikal;
+renderMenuPesananVertikal = function() {
+  _v13OrigRenderMenuPesanan();
+
+  // Perketat Kategori 3: Tambahkan Filter Pilih Wilayah (Batujajar, Padalarang, Cimahi, Bandung, dll.) + Ringkasan Aktivitas Wilayah (Privasi Chat Tetap Terkunci!)
+  const bodyLain = document.getElementById('body_ordDriverLain');
+  if (!bodyLain) return;
+  const qSearch = (document.getElementById('drvOrderSearchInput')?.value || '').trim().toLowerCase();
+  const matchQ = (o) => !qSearch || `${o.service || ''} ${o.driverName || ''} ${o.pickupArea || ''}`.toLowerCase().includes(qSearch);
+
+  const todayISO = getTodayString();
+  const isTodayTs = (ts) => {
+    if (!ts) return false;
+    const d = new Date(ts);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return iso === todayISO;
+  };
+
+  // Kumpulkan semua order driver lain yang sedang aktif ATAU menunggu konfirmasi (dipilih ke driver lain) + hitung selesai hari ini per wilayah
+  const allOtherActive = chatOrderDatabase.filter(o =>
+    o && !isOrderHandledByMe(o) && (
+      o.status === 'aktif' ||
+      (o.status === 'antrean' && o.targetDriverNrp && String(o.targetDriverNrp) !== String(localStorage.getItem('nl_driver_nrp') || ''))
+    ) && matchQ(o)
+  );
+  const allOtherDoneToday = chatOrderDatabase.filter(o =>
+    o && !isOrderHandledByMe(o) && o.status === 'selesai' && isTodayTs(o.completedAt || o.lastTimestamp || o.createdAt)
+  );
+
+  // Daftar wilayah standar + wilayah lain yang terdeteksi
+  const baseAreas = ['Batujajar', 'Padalarang', 'Cihampelas', 'Margaasih', 'Cimahi', 'Bandung', 'Lembang', 'Cipatat', 'Cililin'];
+  const areaCountMap = {};
+  baseAreas.forEach(a => { areaCountMap[a.toLowerCase()] = { label: a, active: 0, doneToday: 0 }; });
+
+  const registerArea = (rawArea, field) => {
+    const disp = formatAreaDisplay(rawArea || 'Lainnya');
+    const key = disp.toLowerCase();
+    if (!areaCountMap[key]) areaCountMap[key] = { label: disp, active: 0, doneToday: 0 };
+    areaCountMap[key][field]++;
+  };
+  allOtherActive.forEach(o => registerArea(o.pickupArea, 'active'));
+  allOtherDoneToday.forEach(o => registerArea(o.pickupArea, 'doneToday'));
+
+  const areaKeys = Object.keys(areaCountMap);
+  const selectedKey = String(otherOrdersSelectedAreaFilter || 'ALL').toLowerCase();
+
+  const filteredActive = selectedKey === 'all'
+    ? allOtherActive
+    : allOtherActive.filter(o => formatAreaDisplay(o.pickupArea || 'Lainnya').toLowerCase() === selectedKey);
+
+  const filteredDoneCount = selectedKey === 'all'
+    ? allOtherDoneToday.length
+    : allOtherDoneToday.filter(o => formatAreaDisplay(o.pickupArea || 'Lainnya').toLowerCase() === selectedKey).length;
+
+  const cntEl = document.getElementById('cntOrdDriverLain');
+  if (cntEl) cntEl.innerText = filteredActive.length;
+
+  const optsHtml = `<option value="ALL">🌐 Semua Wilayah (${allOtherActive.length} berjalan • ${allOtherDoneToday.length} selesai hari ini)</option>` +
+    areaKeys.map(k => {
+      const a = areaCountMap[k];
+      const tot = a.active + a.doneToday;
+      return `<option value="${escapeHtml(a.label)}" ${selectedKey === k ? 'selected' : ''}>📍 ${escapeHtml(a.label)} (${a.active} berjalan${a.doneToday > 0 ? ', ' + a.doneToday + ' selesai hari ini' : ''})</option>`;
+    }).join('');
+
+  const chipsHtml = `<button type="button" class="area-chip-other ${selectedKey === 'all' ? 'active' : ''}" onclick="pilihFilterWilayahDriverLain('ALL')">Semua (${allOtherActive.length})</button>` +
+    areaKeys.map(k => {
+      const a = areaCountMap[k];
+      return `<button type="button" class="area-chip-other ${selectedKey === k ? 'active' : ''}" onclick="pilihFilterWilayahDriverLain('${escapeHtml(a.label).replace(/'/g, "\\'")}')">${escapeHtml(a.label)}${a.active > 0 ? ' (' + a.active + ')' : ''}</button>`;
+    }).join('');
+
+  const filterBarHtml = `
+    <div class="area-filter-bar-drv">
+      <div style="font-size:10.5px; font-weight:900; color:#0369a1; margin-bottom:5px;">
+        🗺️ Pantau Keramaian Order Driver Lain per Wilayah (Chat &amp; Privasi Customer Terkunci):
+      </div>
+      <select onchange="pilihFilterWilayahDriverLain(this.value)" style="width:100%; background:#ffffff; border:1.5px solid #38bdf8; border-radius:9px; padding:7px 9px; font-size:11.5px; font-weight:800; color:#0f172a; outline:none;">
+        ${optsHtml}
+      </select>
+      <div class="area-filter-chips-drv">${chipsHtml}</div>
+      <div style="font-size:10px; color:#0c4a6e; font-weight:700; margin-top:5px;">
+        📊 Statistik ${selectedKey === 'all' ? 'Semua Wilayah' : escapeHtml(otherOrdersSelectedAreaFilter)}: <b>${filteredActive.length} order aktif/masuk</b> • <b>${filteredDoneCount} order selesai hari ini</b>
+      </div>
+    </div>
+  `;
+
+  const cardsHtml = filteredActive.length === 0
+    ? `<div class="vcat-empty">Belum ada pesanan driver lain yang sedang berjalan di ${selectedKey === 'all' ? 'semua wilayah' : 'wilayah ' + escapeHtml(otherOrdersSelectedAreaFilter)} saat ini.</div>`
+    : filteredActive.map(o => {
+        const isPendingTarget = (o.status === 'antrean');
+        const drvLbl = isPendingTarget ? (o.targetDriverName || 'Driver Lain') : (o.driverName || 'Driver Lain');
+        const pillLbl = isPendingTarget ? `Masuk ke ${escapeHtml(drvLbl)} (${escapeHtml(o.time || '-')})` : `Sejak ${escapeHtml(o.acceptedTime || o.time || '-')}`;
+        return `
+          <div class="chat-inbox-item" style="cursor:pointer; background:#f8fafc;" onclick="bukaModalRingkasanDriverLain('${o.id}')">
+            <div class="chat-avatar-round" style="background:${isPendingTarget ? '#d97706' : '#0369a1'}; border-color:#38bdf8;">🔒</div>
+            <div style="flex:1; min-width:0;">
+              <div class="flex justify-between items-center gap-1">
+                <b style="font-size:13px; color:#0f172a;">🛵 ${escapeHtml(drvLbl)}</b>
+                <span class="status-pill-other">${pillLbl}</span>
+              </div>
+              <div style="font-size:11px; color:#0369a1; font-weight:800; margin-top:2px;">${escapeHtml(o.service || 'Pesanan')} • 📍 ${escapeHtml(formatAreaDisplay(o.pickupArea || 'Wilayah NEXT LEVEL'))}</div>
+              <div style="font-size:10.5px; color:#64748b; margin-top:2px;">🔒 Privasi Customer Terjaga — Ketuk lihat kartu ringkasan status</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  bodyLain.innerHTML = filterBarHtml + cardsHtml;
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
