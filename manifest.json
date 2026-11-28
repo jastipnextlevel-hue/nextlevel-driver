@@ -1,0 +1,25 @@
+{
+  "name": "Next Level Driver",
+  "short_name": "NL Driver",
+  "description": "Aplikasi Resmi Mitra Driver NEXT LEVEL",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1015",
+  "theme_color": "#b71c1c",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/Dyr12NNx/1794292182201.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/Dyr12NNx/1794292182201.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
