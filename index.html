@@ -13,7 +13,7 @@
 
 <link id="nl-favicon" rel="icon" type="image/jpeg" href="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg">
 <link id="nl-apple-icon" rel="apple-touch-icon" href="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg">
-<link id="nl-manifest" rel="manifest" href="">
+<link id="nl-manifest" rel="manifest" href="/manifest.json">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -217,10 +217,41 @@ body.chat-room-locked {
 .login-card { background: var(--white); width: 100%; max-width: 380px; border-radius: 22px; padding: 24px 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.45); border: 3px solid var(--yellow); text-align: center; }
 
 #screen-driver { background: #b91c1c; color: var(--white); padding-bottom: 40px; }
+
+.nl-signal-bar-drv {
+  position: sticky;
+  top: 0;
+  z-index: 115;
+  width: 100%;
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 10px 4px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.nl-signal-bar-drv.sig-good { background: #ecfdf5; color: #065f46; border-bottom: 1.5px solid #34d399; }
+.nl-signal-bar-drv.sig-mid  { background: #fef3c7; color: #92400e; border-bottom: 1.5px solid #f59e0b; }
+.nl-signal-bar-drv.sig-bad  { background: #fee2e2; color: #991b1b; border-bottom: 1.5px solid #ef4444; }
+.btn-refresh-blue-drv {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-refresh-blue-drv:active { background: #1d4ed8; transform: scale(0.96); }
+
 .top-header {
-  position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+  position: sticky; top: 24px; left: 0; right: 0; z-index: 100;
   background: var(--header-red); border-bottom: 3px solid var(--yellow);
-  display: flex; align-items: center; padding: var(--safe-top) 10px 10px 10px; gap: 6px;
+  display: flex; align-items: center; padding: 8px 10px 8px 10px; gap: 6px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 .conn-status-bar {
@@ -1418,6 +1449,10 @@ body.chat-room-locked {
   </section>
 
   <section id="screen-driver" class="screen">
+    <div id="nlSignalBarDrv" class="nl-signal-bar-drv sig-good">
+      <span id="nlSignalTextDrv">🟢 Sinyal Bagus</span>
+      <span id="nlSignalHintDrv" style="font-size:9.5px; font-weight:700;">Terhubung real-time</span>
+    </div>
     <header class="top-header">
       <button class="hamburger" onclick="toggleDrawer()" aria-label="Buka Menu">☰</button>
       <div onclick="openPageDriver('home')" style="cursor:pointer; display:flex; align-items:center; gap:6px; min-width:0;">
@@ -1429,7 +1464,7 @@ body.chat-room-locked {
       </div>
       
       <div style="margin-left:auto; display:flex; align-items:center; gap:4px;">
-        <button type="button" class="notif-bell-btn" onclick="location.reload()" title="Refresh Aplikasi">🔄</button>
+        <button type="button" class="btn-refresh-blue-drv" onclick="location.reload()">Refresh</button>
         <button id="btnNotifBell" class="notif-bell-btn" onclick="bukaHalamanKebijakanDariNotif()" title="Notifikasi Kebijakan & Pembaruan">
           🔔
           <span id="headerNotifBadge" class="notif-bell-badge hidden">0</span>
@@ -1596,8 +1631,15 @@ body.chat-room-locked {
 
         <div id="haloBox" class="card hidden text-center">
           <div class="py-2">
-            <div class="flex justify-center mb-2">
-              <img class="nl-logo-img" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" style="width:60px; height:60px;">
+            <div class="flex-col items-center flex mb-2">
+              <div style="position:relative; display:inline-block;">
+                <img id="driverProfilePhotoImg" class="nl-logo-img" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="Foto Profil Driver" style="width:74px; height:74px; border:3px solid #facc15;">
+                <label style="position:absolute; right:-4px; bottom:-2px; background:#2563eb; color:#ffffff; border:2px solid #ffffff; border-radius:999px; padding:3px 7px; font-size:9.5px; font-weight:900; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.4);">
+                  📷 Foto
+                  <input type="file" id="driverProfilePhotoInput" accept="image/*" class="hidden" onchange="handleUploadFotoProfilDriver(event)">
+                </label>
+              </div>
+              <div style="font-size:9.5px; color:#fef08a; margin-top:4px;">Foto profil ini tampil di peta &amp; beranda chat Customer</div>
             </div>
             <div class="font-black text-yellow-300" style="font-size:21px;">Halo <span id="haloName">Driver</span> 👋</div>
             <div style="font-size:11px; margin-top:3px; font-weight:bold; color:#e5e7eb;">NRP Anda: <span id="haloNrp" style="color:#4ade80;">-</span></div>
@@ -1656,7 +1698,27 @@ body.chat-room-locked {
               <div id="homeStandbyLocationsList" class="mt-2"></div>
             </div>
 
-            <div class="ntfy-info-strip text-left mt-2">
+            <div id="driverGpsRequiredBanner" class="hidden text-left mt-2 p-2" style="background:#fef2f2; border:2px solid #ef4444; border-radius:12px; color:#991b1b; font-size:10.5px; line-height:1.45;">
+              <div class="font-black mb-1">📍 WAJIB AKTIFKAN LOKASI (GPS) HP ANDA!</div>
+              <div id="driverGpsStatusMsg">Lokasi GPS diperlukan agar posisi Anda saat ini / terakhir terbaca akurat di peta Customer.</div>
+              <button type="button" class="btn-sm w-full mt-2" style="background:#dc2626; color:#ffffff; border:none; padding:7px;" onclick="perbaruiGpsPinDriver(true)">📍 Aktifkan &amp; Perbarui Lokasi GPS Sekarang</button>
+            </div>
+
+            <div id="driverFcmCard" class="ntfy-info-strip text-left mt-2" style="border-color:#22c55e; background:rgba(6,78,59,0.88);">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-black text-yellow-300" style="font-size:10.5px;">🔔 NOTIFIKASI REAL-TIME APLIKASI (FCM):</span>
+                <span id="driverFcmBadge" style="font-size:9px; background:#f59e0b; color:#111827; padding:2px 7px; border-radius:999px; font-weight:900;">BELUM AKTIF</span>
+              </div>
+              <div id="driverFcmDesc" style="font-size:10px; color:#d1fae5; line-height:1.4; margin-bottom:6px;">
+                Notifikasi orderan masuk &amp; chat customer langsung bunyi seperti WhatsApp tanpa perlu aplikasi tambahan (NTFY).
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="btnEnableFcmDrv" class="btn-sm flex-1" style="background:#22c55e; color:#ffffff; border:none; padding:7px;" onclick="aktifkanFcmDriver(true)">🔔 Aktifkan Notifikasi</button>
+                <button type="button" class="btn-sm" style="background:#2563eb; color:#ffffff; border:none; padding:7px 10px;" onclick="tesKirimFcmDriver()">Tes Notif</button>
+              </div>
+            </div>
+
+            <div class="ntfy-info-strip text-left mt-2 hidden">
               <div class="font-black text-yellow-300 mb-1" style="font-size:10.5px;">🔔 TOPIK NOTIFIKASI NTFY ANDA:</div>
               <div class="flex justify-between items-center mb-1">
                 <span>Grup Utama: <b id="lblNtfyGroupTopic">nextlevel-app-2026</b></span>
@@ -1799,7 +1861,7 @@ body.chat-room-locked {
           <div class="p-2 mb-3" style="background:rgba(250,204,21,0.16); border:1.5px solid #facc15; border-radius:10px; font-size:10.5px; color:#fef08a; line-height:1.45;">
             💡 <b>Catatan Pembaruan Sistem:</b> Apabila Admin/Owner mengumumkan adanya pembaruan sistem aplikasi, silakan lakukan <b>Refresh Halaman 2 Kali</b> agar fitur terbaru aktif sepenuhnya. Ketuk gambar kebijakan di bawah untuk memperbesar.
             <button type="button" class="btn-sm w-full mt-2" style="background:#facc15; color:#7a0f0f;" onclick="location.reload()">
-              🔄 REFRESH APLIKASI SEKARANG
+              Refresh Aplikasi Sekarang
             </button>
           </div>
 
@@ -2003,6 +2065,7 @@ body.chat-room-locked {
           </div>
           <div class="flex items-center gap-1" style="flex-shrink:0;">
             <button type="button" id="btnCallCustHeader" class="btn-call-header hidden" onclick="mulaiPanggilanSuaraDriver()" title="Telepon Suara Customer">📞</button>
+            <button type="button" class="btn-refresh-blue-drv" style="padding:4px 7px; font-size:9.5px;" onclick="location.reload()">Refresh</button>
             <button type="button" id="btnClearRoomMsgs" class="btn-call-header" onclick="bersihkanPesanDiRoomUntukSaya()" title="Bersihkan chat di layar saya saja">🗑️</button>
           </div>
         </div>
@@ -3145,6 +3208,7 @@ body.chat-room-locked {
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBom74t2rJgZAyBzTeNfAzCn-sjUOo5RiA",
@@ -5156,8 +5220,9 @@ function pasangIkonDanManifestNextLevel() {
         { src: LOGO_NEXT_LEVEL, sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }
       ]
     };
-    const manEl = document.getElementById('nl-manifest');
-    if (manEl) manEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => {});
+    }
   } catch (e) {}
 }
 
@@ -5663,6 +5728,9 @@ async function finishRegister() {
     localStorage.setItem('nl_driver_nrp', newNrp); localStorage.setItem('nl_driver_password', pass); localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
     localStorage.setItem('nl_driver_area', driverAreaName); localStorage.setItem('nl_driver_standby_locs', JSON.stringify(driverStandbyLocations));
     pasangListenerKhususAkunDriver(newNrp);
+    if (typeof kirimFcmPushDariDriver === 'function') {
+      kirimFcmPushDariDriver('admin', 'main', '🆕 Driver Baru Mendaftar (Cek KYC)', `${ktpObj.nama || 'Calon Driver'} (NRP: ${newNrp}) telah mendaftar & mengunggah video kedip 2x, selfie KTP & foto KTP.`, 'https://nextlevel-admin-gamma.vercel.app/');
+    }
     document.getElementById('displayNewNrp').innerText = newNrp; document.getElementById('modalNrpSuccess').classList.add('open');
   } catch (error) { alert("❌ Gagal mengunggah berkas (koneksi lambat atau ukuran video terlalu besar). Coba rekam ulang 4 detik dan kirim lagi."); }
   finally { tampilkanLoadingNextLevel(false); btn.innerText = "SELESAI & DAPATKAN NRP ➔"; btn.disabled = false; }
@@ -5708,6 +5776,9 @@ async function simpanVerifikasiSusulanKeFirebase() {
     localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
     sinkronkanDirektoriDriverUntukAI(nrp, driverData.driver || ktpObj.nama, driverData.motor, ktpObj, driverData.isLeadDriver);
     perbaruiStatusVerifikasiSusulanUI();
+    if (typeof kirimFcmPushDariDriver === 'function') {
+      kirimFcmPushDariDriver('admin', 'main', '🪪 Verifikasi Susulan Masuk', `${driverData.driver || ktpObj.nama || 'Driver'} (NRP: ${nrp}) baru saja mengirim berkas verifikasi KYC susulan untuk dicek.`, 'https://nextlevel-admin-gamma.vercel.app/');
+    }
     alert("✅ Terima kasih banyak! Video wajah, selfie KTP, dan foto KTP Anda telah berhasil tersimpan & langsung tampil di Aplikasi Admin.");
     openPageDriver('home');
   } catch (e) { alert("❌ Gagal menyimpan ke server. Periksa koneksi internet Anda dan coba lagi."); }
@@ -6096,6 +6167,17 @@ function simpanDataDriverKeFirebase() {
     currentArea: primaryArea, currentAreaSlug: normalizeAreaSlug(primaryArea), standbyLocations: driverStandbyLocations || [], isOnline: !!driverIsOnline, updatedAt: Date.now()
   };
   db.ref("drivers/" + nrp).update(payload);
+  if (tVal >= 50000) {
+    const lastAlertLot = parseInt(localStorage.getItem('nl_limit_alert_lot_' + nrp) || '0', 10);
+    if (lastAlertLot !== (parseInt(driverData.lot) || 0)) {
+      localStorage.setItem('nl_limit_alert_lot_' + nrp, String(parseInt(driverData.lot) || 0));
+      if (typeof kirimFcmPushDariDriver === 'function') {
+        kirimFcmPushDariDriver('admin', 'main', '🔴 Driver Capai Limit Setoran ≥50rb', `${driverData.driver || 'Driver'} (NRP: ${nrp}) mencapai setoran wajib Rp ${tVal.toLocaleString('id-ID')} (LOT ${driverData.lot}).`, 'https://nextlevel-admin-gamma.vercel.app/');
+      }
+    }
+  } else {
+    localStorage.removeItem('nl_limit_alert_lot_' + nrp);
+  }
   sinkronkanDirektoriDriverUntukAI(nrp, driverData.driver, driverData.motor, driverData.ktpData, myLeadSt.isLead);
   sinkronkanStandbyKeFirebase();
 }
@@ -7070,6 +7152,12 @@ async function konfirmasiKirimPenolakanPesanan() {
       read: true
     });
 
+    if (typeof kirimFcmPushDariDriver === 'function') {
+      kirimFcmPushDariDriver('admin', 'main', '🚫 Penolakan Pesanan Driver', `${namaDriver} (${myNrp}) menolak ${svcType}. Alasan: ${reason}`, 'https://nextlevel-admin-gamma.vercel.app/', oid);
+      if (ord.customerNrp) {
+        kirimFcmPushDariDriver('customer', ord.customerNrp, '⚠️ Pesanan Ditolak Driver', `${namaDriver} tidak dapat mengambil pesanan (${reason}). Ketuk untuk langsung pilih driver lain.`, `https://nextlevel-customer.vercel.app/?orderId=${encodeURIComponent(oid)}`, oid);
+      }
+    }
     tutupModalTolakPesanan();
     if (activeChatOrderId === oid) keluarDariRuangChat();
     showToastMessage("✅ Penolakan & alasan terkirim ke Customer dan Admin");
@@ -10455,6 +10543,330 @@ renderBukuKas = function() {
     listEl.parentNode.insertBefore(summaryBanner, listEl);
   }
   summaryBanner.innerHTML = `☁️ <b>Sinkron Real-Time Firebase:</b> 🟠 Belum Setor: <b>${unpaidCnt} Bill</b> • 🟢 Sudah Lunas: <b>${paidCnt} Bill</b>${voidCnt > 0 ? ` • ❌ Dibatalkan (Void): <b>${voidCnt}</b>` : ''}`;
+};
+
+
+/* ==================== REVISI V8 DRIVER: SINYAL PERMANEN, FOTO PROFIL, GPS WAJIB + ALAMAT, & FCM REAL-TIME ==================== */
+const FCM_VAPID_KEY_DRV = "BCVUwfYASNG6ZbGuIvaPfvFia8pH0zfp6D3fExtsZwDEQ3gcGwfq12Hd7vXck-U-cclTgvVEHjTYcY1seX8fCz0";
+let drvFcmTokenNow = '';
+let drvFcmMessaging = null;
+let drvLastGeocodeAt = 0;
+
+function updateDriverSignalBar() {
+  const bar = document.getElementById('nlSignalBarDrv');
+  const txt = document.getElementById('nlSignalTextDrv');
+  const hint = document.getElementById('nlSignalHintDrv');
+  if (!bar || !txt || !hint) return;
+  const online = navigator.onLine !== false;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const eff = conn ? String(conn.effectiveType || '').toLowerCase() : '';
+  const rtt = conn ? (parseInt(conn.rtt || 0, 10) || 0) : 0;
+
+  bar.classList.remove('sig-good', 'sig-mid', 'sig-bad');
+  if (!online || !isFirebaseConnected || eff === 'slow-2g' || eff === '2g' || rtt >= 1200) {
+    bar.classList.add('sig-bad');
+    txt.innerText = '🔴 Sinyal Jelek / Terputus';
+    hint.innerText = 'Segera klik tombol Refresh!';
+  } else if (eff === '3g' || rtt >= 450) {
+    bar.classList.add('sig-mid');
+    txt.innerText = '🟡 Sinyal Sedang';
+    hint.innerText = 'Jika lambat, klik tombol Refresh';
+  } else {
+    bar.classList.add('sig-good');
+    txt.innerText = '🟢 Sinyal Bagus';
+    hint.innerText = 'Terhubung real-time';
+  }
+}
+
+db.ref('.info/connected').on('value', () => { updateDriverSignalBar(); });
+window.addEventListener('online', updateDriverSignalBar);
+window.addEventListener('offline', updateDriverSignalBar);
+if (navigator.connection && navigator.connection.addEventListener) {
+  navigator.connection.addEventListener('change', updateDriverSignalBar);
+}
+setInterval(updateDriverSignalBar, 8000);
+
+// Upload & Sync Foto Profil Driver (160x160 kotak tajam & ringan)
+function kompresFotoProfilDrv(file, size = 180, quality = 0.74) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const minSide = Math.min(img.width, img.height);
+        canvas.getContext('2d').drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject; img.src = ev.target.result;
+    };
+    reader.onerror = reject; reader.readAsDataURL(file);
+  });
+}
+
+async function handleUploadFotoProfilDriver(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  if (!file) return;
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) { alert('⚠️ Login NRP terlebih dahulu.'); return; }
+  try {
+    showToastMessage('⏳ Menyimpan foto profil driver...');
+    const dataUrl = await kompresFotoProfilDrv(file, 180, 0.75);
+    driverData.photo = dataUrl;
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+    const imgEl = document.getElementById('driverProfilePhotoImg');
+    if (imgEl) imgEl.src = dataUrl;
+    await Promise.all([
+      db.ref(`drivers/${nrp}/photo`).set(dataUrl),
+      db.ref(`${STANDBY_NODE}/${nrp}/photo`).set(dataUrl)
+    ]);
+    showToastMessage('✅ Foto profil driver tersimpan & langsung tampil di Customer!');
+  } catch (err) {
+    alert('❌ Gagal menyimpan foto profil.');
+  }
+  e.target.value = '';
+}
+
+// Hook terapkanDataDriverKeUI to load driver photo
+window._origTerapkanDataDriverKeUI = terapkanDataDriverKeUI;
+terapkanDataDriverKeUI = function(data) {
+  window._origTerapkanDataDriverKeUI(data);
+  if (data && data.photo) {
+    driverData.photo = data.photo;
+    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+  }
+  const imgEl = document.getElementById('driverProfilePhotoImg');
+  if (imgEl) imgEl.src = (driverData && driverData.photo) ? driverData.photo : LOGO_NEXT_LEVEL;
+};
+
+// Reverse Geocode posisi GPS driver agar tampil nama kampung/jalan/desa di Customer
+async function reverseGeocodeDriverGps(lat, lng) {
+  const now = Date.now();
+  if (drvLastGpsPos && drvLastGpsPos.addressLabel && (now - drvLastGeocodeAt) < 120000) {
+    return drvLastGpsPos.addressLabel;
+  }
+  drvLastGeocodeAt = now;
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=id`);
+    if (r.ok) {
+      const d = await r.json();
+      const a = (d && d.address) || {};
+      const parts = [a.road || a.hamlet || a.neighbourhood, a.village || a.suburb, a.city_district || a.municipality, a.county || a.city].filter(Boolean);
+      const label = parts.length > 0 ? parts.slice(0, 3).join(', ') : (d.display_name ? d.display_name.split(',').slice(0, 3).join(', ') : '');
+      if (label && drvLastGpsPos) drvLastGpsPos.addressLabel = label;
+      return label;
+    }
+  } catch (e) {}
+  return (drvLastGpsPos && drvLastGpsPos.addressLabel) || '';
+}
+
+// Override perbaruiGpsPinDriver agar menyimpan koordinat + nama jalan/kampung + cek wajib GPS
+perbaruiGpsPinDriver = function(tampilkanNotif = false) {
+  if (tampilkanNotif) showToastMessage("🎯 Memperbarui titik GPS & alamat lokasi Anda...");
+  const warnBanner = document.getElementById('driverGpsRequiredBanner');
+  ambilGpsDenganCadanganDrv(
+    async (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const prevAddr = (drvLastGpsPos && drvLastGpsPos.addressLabel) || '';
+      drvLastGpsPos = { lat, lng, acc: Math.round(pos.coords.accuracy || 25), addressLabel: prevAddr, updatedAt: Date.now() };
+      if (warnBanner) warnBanner.classList.add('hidden');
+      const addrLabel = await reverseGeocodeDriverGps(lat, lng);
+      if (addrLabel) drvLastGpsPos.addressLabel = addrLabel;
+      sinkronkanStandbyKeFirebase();
+      if (tampilkanNotif) showToastMessage(`✅ GPS & Lokasi diperbarui${addrLabel ? ': ' + addrLabel : ''}`);
+    },
+    () => {
+      if (warnBanner) warnBanner.classList.remove('hidden');
+      if (tampilkanNotif) showToastMessage("⚠️ GPS HP belum aktif / izin lokasi ditolak!");
+    }
+  );
+};
+
+// Extend sinkronkanStandbyKeFirebase to always push driver photo & lastGps.addressLabel (even when Offline!)
+window._origSinkronStandbyV8 = sinkronkanStandbyKeFirebase;
+sinkronkanStandbyKeFirebase = function() {
+  window._origSinkronStandbyV8();
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp || !driverData || !driverData.saved) return;
+  const extraPatch = {};
+  if (driverData.photo) extraPatch.photo = driverData.photo;
+  if (drvLastGpsPos && drvLastGpsPos.lat && drvLastGpsPos.lng) {
+    extraPatch.lastGps = {
+      lat: drvLastGpsPos.lat,
+      lng: drvLastGpsPos.lng,
+      addressLabel: drvLastGpsPos.addressLabel || '',
+      updatedAt: drvLastGpsPos.updatedAt || Date.now()
+    };
+  }
+  if (Object.keys(extraPatch).length > 0) {
+    db.ref(`${STANDBY_NODE}/${nrp}`).update(extraPatch).catch(() => {});
+  }
+};
+
+// ==================== FCM WEB PUSH (DRIVER) ====================
+function hashTokenKeyDrv(tok) {
+  let h = 0;
+  for (let i = 0; i < tok.length; i++) { h = ((h << 5) - h) + tok.charCodeAt(i); h |= 0; }
+  return 'dev_' + Math.abs(h).toString(36);
+}
+
+function perbaruiUIFcmDriver(active, noteText = '') {
+  const badge = document.getElementById('driverFcmBadge');
+  const desc = document.getElementById('driverFcmDesc');
+  const btn = document.getElementById('btnEnableFcmDrv');
+  if (badge) {
+    badge.innerText = active ? '🟢 AKTIF REAL-TIME' : '⚠️ BELUM AKTIF';
+    badge.style.background = active ? '#22c55e' : '#f59e0b';
+    badge.style.color = active ? '#ffffff' : '#111827';
+  }
+  if (desc && noteText) desc.innerText = noteText;
+  if (btn) btn.innerText = active ? '🔄 Perbarui Token Notif' : '🔔 Aktifkan Notifikasi';
+}
+
+async function aktifkanFcmDriver(userTriggered = false) {
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) return;
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging) {
+    if (userTriggered) alert('⚠️ Browser ini belum mendukung Web Push. Buka lewat Google Chrome (HTTPS Vercel) dan instal ke layar utama.');
+    return;
+  }
+  try {
+    let perm = Notification.permission;
+    if (perm === 'default' && userTriggered) {
+      perm = await Notification.requestPermission();
+    }
+    if (perm !== 'granted') {
+      perbaruiUIFcmDriver(false, 'Ketuk tombol hijau "Aktifkan Notifikasi" lalu pilih Izinkan agar orderan baru langsung bunyi seperti WhatsApp.');
+      return;
+    }
+
+    const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    if (!drvFcmMessaging) {
+      drvFcmMessaging = firebase.messaging();
+      drvFcmMessaging.onMessage((payload) => {
+        const n = (payload && payload.notification) || (payload && payload.data) || {};
+        showToastMessage(`🔔 ${n.title || 'NEXT LEVEL'}: ${n.body || 'Ada pembaruan baru'}`);
+        if (typeof mulaiAlarmOrderan === 'function' && String(n.title || '').toUpperCase().includes('ORDER')) {
+          mulaiAlarmOrderan();
+        }
+      });
+    }
+
+    const token = await drvFcmMessaging.getToken({ vapidKey: FCM_VAPID_KEY_DRV, serviceWorkerRegistration: reg });
+    if (token) {
+      drvFcmTokenNow = token;
+      const tKey = hashTokenKeyDrv(token);
+      await db.ref(`fcm_tokens/driver/${nrp}/${tKey}`).set({
+        token,
+        nrp,
+        updatedAt: Date.now(),
+        ua: (navigator.userAgent || '').slice(0, 100)
+      });
+      perbaruiUIFcmDriver(true, '✅ Notifikasi real-time aktif! Orderan baru & chat customer akan langsung masuk ke bar atas HP Anda.');
+      if (userTriggered) showToastMessage('✅ Notifikasi Real-Time (FCM) Driver AKTIF!');
+    }
+  } catch (err) {
+    perbaruiUIFcmDriver(false, 'Gagal mengaktifkan notifikasi otomatis. Pastikan dibuka via link HTTPS Vercel & izinkan notifikasi Chrome.');
+    if (userTriggered) showToastMessage('⚠️ Gagal mendaftarkan FCM: ' + (err.message || 'cek izin browser'));
+  }
+}
+
+async function kirimFcmPushDariDriver(targetType, targetId, title, body, url, orderId = '') {
+  if (!targetType || !targetId) return;
+  if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+  try {
+    await fetch('/api/send-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetType, targetId, title, body, url, orderId })
+    });
+  } catch (e) {}
+}
+
+async function tesKirimFcmDriver() {
+  const nrp = localStorage.getItem('nl_driver_nrp');
+  if (!nrp) return;
+  if (!drvFcmTokenNow) {
+    await aktifkanFcmDriver(true);
+    if (!drvFcmTokenNow) return;
+  }
+  showToastMessage('🔔 Mengirim tes notifikasi push real-time...');
+  try {
+    const resp = await fetch('/api/send-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        directToken: drvFcmTokenNow,
+        title: 'TES NOTIFIKASI NEXT LEVEL DRIVER',
+        body: 'Mantap! Notifikasi real-time FCM sudah aktif di HP Anda persis seperti WhatsApp.',
+        url: '/?page=pesanan-menu'
+      })
+    });
+    const d = await resp.json();
+    if (d && d.ok) showToastMessage('✅ Tes notifikasi FCM terkirim!');
+    else alert('⚠️ ' + (d.error || 'Pastikan FIREBASE_SERVICE_ACCOUNT sudah dipasang di Vercel Environment Variables.'));
+  } catch (e) {
+    alert('❌ Gagal menghubungi server /api/send-push.');
+  }
+}
+
+// Hook pushPesanDariDriverAtauAdmin -> kirim FCM Push real-time ke Customer!
+window._origPushPesanDrvV8 = pushPesanDariDriverAtauAdmin;
+pushPesanDariDriverAtauAdmin = function(payload) {
+  window._origPushPesanDrvV8(payload);
+  if (activeChatOrder && activeChatOrder.customerNrp) {
+    const drvNm = driverData.driver || 'Driver NEXT LEVEL';
+    const previewTxt = (payload && (payload.preview || payload.text)) || 'Ada balasan baru dari driver';
+    kirimFcmPushDariDriver(
+      'customer',
+      activeChatOrder.customerNrp,
+      `NEXT LEVEL • ${drvNm}`,
+      previewTxt,
+      `https://nextlevel-customer.vercel.app/?orderId=${encodeURIComponent(activeChatOrderId || '')}`,
+      activeChatOrderId || ''
+    );
+  }
+};
+
+// Hook prosesAmbilPesananResmi -> kirim FCM Push ke Customer bahwa order sudah diterima!
+window._origProsesAmbilV8 = prosesAmbilPesananResmi;
+prosesAmbilPesananResmi = function(orderId) {
+  window._origProsesAmbilV8(orderId);
+  const ord = chatOrderDatabase.find(o => o.id === orderId) || (myOrderQueuesMap && myOrderQueuesMap[orderId]);
+  if (ord && ord.customerNrp) {
+    const drvNm = driverData.driver || 'Driver NEXT LEVEL';
+    kirimFcmPushDariDriver(
+      'customer',
+      ord.customerNrp,
+      `✅ Pesanan Diterima ${drvNm}!`,
+      `Driver ${drvNm} sudah menerima pesanan Anda. Ketuk untuk langsung masuk ruang chat.`,
+      `https://nextlevel-customer.vercel.app/?orderId=${encodeURIComponent(orderId)}`,
+      orderId
+    );
+  }
+};
+
+// Hook bootDriverApp to initialize signal bar, mandatory GPS check, periodic GPS update & FCM auto-init
+window._origBootDriverV8 = bootDriverApp;
+bootDriverApp = function() {
+  window._origBootDriverV8();
+  updateDriverSignalBar();
+  const imgEl = document.getElementById('driverProfilePhotoImg');
+  if (imgEl && driverData && driverData.photo) imgEl.src = driverData.photo;
+  const nrpNow = localStorage.getItem('nl_driver_nrp');
+  if (nrpNow) {
+    setTimeout(() => {
+      perbaruiGpsPinDriver(false);
+      aktifkanFcmDriver(false);
+    }, 1400);
+  }
+  setInterval(() => {
+    if (localStorage.getItem('nl_driver_nrp') && document.visibilityState === 'visible') {
+      perbaruiGpsPinDriver(false);
+    }
+  }, 180000);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
