@@ -5246,15 +5246,7 @@ function salinTeksKeClipboard(teks, notifMsg = "✅ Berhasil disalin!") {
 }
 
 function kirimNotifNtfy(topic, title, message, clickUrl, priority = "high") {
-  if (!topic) return;
-  const cleanTopic = String(topic).trim().replace(/[^a-zA-Z0-9_-]/g, '');
-  if (!cleanTopic) return;
-  const safeTitle = String(title || "NEXT LEVEL").replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, ' ').trim() || "NEXT LEVEL";
-  const headers = { "Title": safeTitle, "Priority": priority, "Tags": "motorcycle,bell" };
-  if (clickUrl) headers["Click"] = String(clickUrl).replace(/[^\x20-\x7E]/g, '').trim();
-  fetch("https://ntfy.sh/" + encodeURIComponent(cleanTopic), {
-    method: "POST", headers: headers, body: message || "Ada pembaruan orderan NEXT LEVEL"
-  }).catch(() => {});
+  // Dinonaktifkan agar murni menggunakan notifikasi real-time FCM tanpa dobel NTFY
 }
 
 function perbaruiTampilanTopikNtfyHome() {
@@ -10746,9 +10738,25 @@ async function aktifkanFcmDriver(userTriggered = false) {
     if (!drvFcmMessaging) {
       drvFcmMessaging = firebase.messaging();
       drvFcmMessaging.onMessage((payload) => {
-        const n = (payload && payload.notification) || (payload && payload.data) || {};
-        showToastMessage(`🔔 ${n.title || 'NEXT LEVEL'}: ${n.body || 'Ada pembaruan baru'}`);
-        if (typeof mulaiAlarmOrderan === 'function' && String(n.title || '').toUpperCase().includes('ORDER')) {
+        const d = (payload && payload.data) || {};
+        const n = (payload && payload.notification) || {};
+        const title = d.title || n.title || 'NEXT LEVEL Driver';
+        const body = d.body || n.body || 'Ada pembaruan baru';
+        showToastMessage(`🔔 ${title}: ${body}`);
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(r => {
+            r.showNotification(title, {
+              body,
+              icon: LOGO_NEXT_LEVEL,
+              badge: LOGO_NEXT_LEVEL,
+              vibrate: [250, 120, 250, 120, 400],
+              requireInteraction: true,
+              tag: d.tag || ('nl-drv-' + Date.now()),
+              data: { url: d.url || '/' }
+            }).catch(() => {});
+          }).catch(() => {});
+        }
+        if (typeof mulaiAlarmOrderan === 'function' && String(title).toUpperCase().includes('ORDER')) {
           mulaiAlarmOrderan();
         }
       });
@@ -10801,7 +10809,7 @@ async function tesKirimFcmDriver() {
         directToken: drvFcmTokenNow,
         title: 'TES NOTIFIKASI NEXT LEVEL DRIVER',
         body: 'Mantap! Notifikasi real-time FCM sudah aktif di HP Anda persis seperti WhatsApp.',
-        url: '/?page=pesanan-menu'
+        url: window.location.origin + '/?page=pesanan-menu'
       })
     });
     const d = await resp.json();
