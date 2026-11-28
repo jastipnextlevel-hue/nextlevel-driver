@@ -10,23 +10,70 @@ function base64UrlEncode(input) {
   return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
+function normalizePrivateKey(pk) {
+  let key = String(pk || '')
+    .replace(/\u00A0/g, ' ')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\\n/g, '\n')
+    .replace(/\r/g, '')
+    .trim();
+  // Rapikan jika ada enter acak dari aplikasi Catatan di tengah blok base64
+  const m = key.match(/-----BEGIN PRIVATE KEY-----([\s\S]*?)-----END PRIVATE KEY-----/);
+  if (m && m[1]) {
+    const bodyClean = m[1].replace(/\s+/g, '');
+    const lines = bodyClean.match(/.{1,64}/g) || [];
+    key = `-----BEGIN PRIVATE KEY-----\n${lines.join('\n')}\n-----END PRIVATE KEY-----\n`;
+  }
+  return key;
+}
+
 function parseServiceAccount() {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT || '';
-  if (!raw.trim()) return { sa: null, reason: 'FIREBASE_SERVICE_ACCOUNT belum dipasang di Environment Variables Vercel untuk proyek ini.' };
+  if (!raw.trim()) {
+    return { sa: null, reason: 'FIREBASE_SERVICE_ACCOUNT belum dipasang di Environment Variables Vercel untuk proyek ini.' };
+  }
+
+  // Bersihkan spasi non-breaking (\u00A0) & karakter tak terlihat bawaan salinan dari aplikasi Catatan HP
+  let cleaned = raw
+    .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .trim();
+
+  if ((cleaned.startsWith('"') && cleaned.endsWith('"')) || (cleaned.startsWith("'") && cleaned.endsWith("'"))) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+
+  // Cara 1: JSON.parse normal setelah sanitasi spasi \u00A0
   try {
-    let cleaned = raw.trim();
-    if ((cleaned.startsWith('"') && cleaned.endsWith('"')) || (cleaned.startsWith("'") && cleaned.endsWith("'"))) {
-      cleaned = cleaned.slice(1, -1);
-    }
     const parsed = JSON.parse(cleaned);
     if (parsed && parsed.private_key && parsed.client_email) {
-      parsed.private_key = String(parsed.private_key).replace(/\\n/g, '\n');
+      parsed.private_key = normalizePrivateKey(parsed.private_key);
+      parsed.client_email = String(parsed.client_email).replace(/\s+/g, '').trim();
       return { sa: parsed, reason: '' };
     }
-    return { sa: null, reason: 'Isi FIREBASE_SERVICE_ACCOUNT tidak memiliki private_key atau client_email.' };
-  } catch (e) {
-    return { sa: null, reason: 'Format JSON di FIREBASE_SERVICE_ACCOUNT rusak/tidak valid: ' + (e.message || '') };
+  } catch (e1) {
+    // Cara 2 (Cadangan): Ekstrak langsung client_email & private_key jika ada baris terpotong / enter di dalam string
+    try {
+      const emailMatch = cleaned.match(/"client_email"\s*:\s*"([^"]+)"/);
+      const keyMatch = cleaned.match(/"private_key"\s*:\s*"([\s\S]*?-----END PRIVATE KEY-----[^"]*)"/);
+      if (emailMatch && emailMatch[1] && keyMatch && keyMatch[1]) {
+        return {
+          sa: {
+            client_email: emailMatch[1].replace(/\s+/g, '').trim(),
+            private_key: normalizePrivateKey(keyMatch[1])
+          },
+          reason: ''
+        };
+      }
+      return { sa: null, reason: 'Format JSON di FIREBASE_SERVICE_ACCOUNT rusak/tidak valid: ' + (e1.message || '') };
+    } catch (e2) {
+      return { sa: null, reason: 'Format JSON di FIREBASE_SERVICE_ACCOUNT rusak/tidak valid: ' + (e1.message || '') };
+    }
   }
+
+  return { sa: null, reason: 'Isi FIREBASE_SERVICE_ACCOUNT tidak memiliki private_key atau client_email.' };
 }
 
 async function getGoogleAccessToken(sa) {
@@ -76,8 +123,6 @@ function toSafeKey(str) {
 
 async function sendSingleFcm(accessToken, deviceToken, { title, body, url, orderId, tag }) {
   const clickLink = String(url || '/').trim() || '/';
-  // Data-only high-priority WebPush: selalu memicu onBackgroundMessage di Service Worker (Android/iOS/Desktop)
-  // tanpa risiko HTTP 400 dari fcm_options.link relatif dan tanpa notifikasi ganda.
   const payload = {
     message: {
       token: deviceToken,
@@ -124,7 +169,6 @@ export default async function handler(req, res) {
 
   const { sa, reason } = parseServiceAccount();
 
-  // GET /api/send-push -> cek cepat apakah FIREBASE_SERVICE_ACCOUNT sudah terbaca di proyek Vercel ini
   if (req.method === 'GET') {
     return res.status(200).json({
       ok: !!sa,
