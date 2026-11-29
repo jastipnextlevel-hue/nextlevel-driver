@@ -1457,6 +1457,191 @@ body.chat-room-locked {
   transform-origin: left center;
 }
 
+
+/* ==================== REVISI V22-A DRIVER: CEKLIS, KENDALA, HAPUS LINK, BANK MENU & STRUK ==================== */
+.btn-clear-link-drv {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #fca5a5;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.btn-clear-link-drv:active { background: #b91c1c; transform: scale(0.95); }
+
+.km-mode-badge.pending {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.jastip-prog-strip {
+  background: rgba(15, 23, 42, 0.84);
+  border: 1.5px solid #34d399;
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #a7f3d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prodCardBox.is-checked {
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: #34d399 !important;
+  opacity: 0.80;
+}
+.prodCardBox.is-kendala {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border: 1.5px dashed #fbbf24 !important;
+  opacity: 0.86;
+}
+.lokasiBox.is-kendala {
+  background: rgba(127, 29, 29, 0.42) !important;
+  border-color: #fbbf24 !important;
+}
+
+.prod-check-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fde047;
+  border: 1.5px solid #facc15;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.prod-check-btn.checked {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #86efac;
+}
+
+.btn-kendala-clean {
+  width: 100%;
+  margin-top: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fef08a;
+  border: 1.5px dashed #fbbf24;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 10.2px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.35;
+}
+.btn-kendala-clean.active {
+  background: #f59e0b;
+  color: #111827;
+  border-style: solid;
+  border-color: #fef08a;
+  font-weight: 900;
+}
+.btn-kendala-prod-sm {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde047;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-kendala-prod-sm.active {
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 900;
+}
+
+.kendala-status-pill {
+  margin-top: 5px;
+  background: #fffbeb;
+  color: #92400e;
+  border: 1.5px solid #f59e0b;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.skema-toolbar {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.btn-save-bank-menu-chat {
+  margin-top: 5px;
+  width: 100%;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-save-bank-menu-chat:active { background: #dbeafe; }
+
+.bank-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.bank-menu-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bank-menu-card img {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  display: block;
+  background: #0f172a;
+  cursor: pointer;
+}
+.bank-menu-meta {
+  padding: 7px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.kendala-choice-btn {
+  width: 100%;
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+  margin-bottom: 7px;
+}
+.kendala-choice-btn:active { background: #fef3c7; border-color: #f59e0b; }
+
 </style>
 </head>
 <body>
@@ -2531,8 +2716,9 @@ body.chat-room-locked {
           </div>
 
           <div class="skema-toolbar">
-            <button type="button" class="btn-skema-action" onclick="lampirkanSkemaFeeProduk()"><span>📋</span> Fee Produk</button>
-            <button type="button" class="btn-skema-action" onclick="lampirkanSkemaUangTunggu()"><span>⏳</span> Uang Tunggu</button>
+            <button type="button" class="btn-skema-action" style="border-color:#ea580c; color:#9a3412; background:#fff7ed;" onclick="bukaModalBankMenuDrv()"><span>🍽️</span> Bank Menu</button>
+            <button type="button" class="btn-skema-action" onclick="lampirkanSkemaFeeProduk()"><span>📋</span> Fee</button>
+            <button type="button" class="btn-skema-action" onclick="lampirkanSkemaUangTunggu()"><span>⏳</span> Tunggu</button>
             <button type="button" class="btn-skema-action" style="border-color:#2563eb; color:#1e40af;" onclick="lampirkanSkemaLuarArea()"><span>🗺️</span> Luar Area</button>
           </div>
         </div>
@@ -2611,11 +2797,12 @@ body.chat-room-locked {
             <div id="badgePickupLabel_jastip" class="autofill-source-badge hidden">📌 Sumber: Lokasi Customer</div>
             <div class="loc-link-wrap" style="margin-top:6px;">
               <input type="url" class="loc-link-input" id="linkInput_jastip_dest" placeholder="Tempel link Google Maps lokasi customer (WAJIB)..." oninput="onPasteLinkLokasi('jastip_dest', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_jastip_dest')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_jastip_dest')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('jastip_dest')" title="Hapus Link">✕</button>
             </div>
             <div class="loc-status-pill" id="lblDestStatus_jastip">⚠️ Wajib auto-fill atau tempel link Google Maps lokasi customer</div>
           </div>
           
+          <div id="jastipChecklistProgress" class="jastip-prog-strip hidden"><span id="jastipChecklistProgTxt">✅ Progres Belanja: 0 / 0 produk</span><span style="font-size:9.5px; color:#fde047;">Ketuk kotak di tiap produk</span></div>
           <div id="jastipLokasi"></div>
           
           <div class="my-2">
@@ -2675,7 +2862,7 @@ body.chat-room-locked {
             <div id="badgePickupLabel_ojek" class="autofill-source-badge hidden">📌 Sumber: Titik Jemput Customer</div>
             <div class="loc-link-wrap" style="margin-top:6px;">
               <input type="url" class="loc-link-input" id="linkInput_ojek_pickup" placeholder="Tempel link Google Maps titik jemput (WAJIB)..." oninput="onPasteLinkLokasi('ojek_pickup', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_pickup')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_pickup')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('ojek_pickup')" title="Hapus Link">✕</button>
             </div>
             <div class="loc-status-pill" id="lblPickupStatus_ojek">⚠️ Wajib auto-fill atau tempel link Google Maps titik jemput</div>
           </div>
@@ -2689,7 +2876,7 @@ body.chat-room-locked {
             </div>
             <div class="loc-link-wrap">
               <input type="url" class="loc-link-input" id="linkInput_ojek_dest" placeholder="Tempel link Google Maps titik tujuan (WAJIB)..." oninput="onPasteLinkLokasi('ojek_dest', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_dest')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ojek_dest')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('ojek_dest')" title="Hapus Link">✕</button>
             </div>
             <div class="field mt-1">
               <label>PATOKAN MANUAL TUJUAN (OPSIONAL)</label>
@@ -2753,7 +2940,7 @@ body.chat-room-locked {
             <div id="badgePickupLabel_ambil" class="autofill-source-badge hidden">📌 Sumber: Lokasi Customer</div>
             <div class="loc-link-wrap" style="margin-top:6px;">
               <input type="url" class="loc-link-input" id="linkInput_ambil_dest" placeholder="Tempel link Google Maps lokasi customer (WAJIB)..." oninput="onPasteLinkLokasi('ambil_dest', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ambil_dest')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_ambil_dest')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('ambil_dest')" title="Hapus Link">✕</button>
             </div>
             <div class="loc-status-pill" id="lblDestStatus_ambil">⚠️ Wajib auto-fill atau tempel link Google Maps lokasi customer</div>
           </div>
@@ -2818,7 +3005,7 @@ body.chat-room-locked {
             <div id="badgePickupLabel_custom" class="autofill-source-badge hidden">📌 Sumber: Lokasi Customer</div>
             <div class="loc-link-wrap" style="margin-top:6px;">
               <input type="url" class="loc-link-input" id="linkInput_custom_pickup" placeholder="Tempel link Google Maps lokasi customer (WAJIB)..." oninput="onPasteLinkLokasi('custom_pickup', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_pickup')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_pickup')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('custom_pickup')" title="Hapus Link">✕</button>
             </div>
             <div class="loc-status-pill" id="lblPickupStatus_custom">⚠️ Wajib auto-fill atau tempel link Google Maps titik awal</div>
           </div>
@@ -2832,7 +3019,7 @@ body.chat-room-locked {
             </div>
             <div class="loc-link-wrap">
               <input type="url" class="loc-link-input" id="linkInput_custom_dest" placeholder="Tempel link Google Maps titik tujuan (WAJIB)..." oninput="onPasteLinkLokasi('custom_dest', this.value)">
-              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_dest')">🔗 Buka</button>
+              <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_custom_dest')">🔗 Buka</button><button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('custom_dest')" title="Hapus Link">✕</button>
             </div>
             <div class="field mt-1">
               <label>PATOKAN MANUAL TUJUAN (OPSIONAL)</label>
@@ -2842,6 +3029,12 @@ body.chat-room-locked {
           </div>
 
           <div class="field mb-2"><label>DESKRIPSI TUGAS / ORDERAN</label><textarea id="cDeskripsi" rows="2" placeholder="Contoh: Temenin di RS, jemput emas, gedor kost..." oninput="saveCustomState()"></textarea></div>
+          <div id="customKendalaWrap" class="mb-2">
+            <button type="button" id="btnKendala_custom" class="btn-kendala-clean" onclick="bukaModalPilihKendala('custom', 'main')">
+              Klik di sini kalau lokasi tutup / tidak jadi / cancel pelanggan
+            </button>
+            <div id="pillKendala_custom" class="kendala-status-pill hidden"></div>
+          </div>
 
           <div class="pp-toggle-box">
             <div class="font-black text-yellow-300" style="font-size:10px;">🔁 TIPE PERJALANAN &amp; KETERANGAN BILL:</div>
@@ -4195,6 +4388,9 @@ function initHistoryBackHandlerDriver() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal terbuka paling atas terlebih dahulu */
     const modalCloseHandlers = [
+      { id: 'modalSimpanBankMenuDrv', fn: () => tutupModalSimpanBankMenuDrv() },
+      { id: 'modalPilihKendalaDrv', fn: () => tutupModalPilihKendala() },
+      { id: 'modalBankMenuDrv', fn: () => tutupModalBankMenuDrv() },
       { id: 'modalDriverRiskWarning', fn: () => tutupModalRiskWarningDrv() },
       { id: 'modalViewPreventifDrv', fn: () => tutupModalViewPreventifDrv() },
       { id: 'modalRequestPreventifDrv', fn: () => tutupModalMintaPreventifDrv() },
@@ -9826,9 +10022,10 @@ function buildReceiptPlainText(serviceTitle, lotCode, bodyContent, grandTotalStr
     routeBlock += `\n\nTitik Lokasi Google Maps:`;
     extraOpts.locationLinks.forEach((lk, idx) => { routeBlock += `\n${idx + 1}. ${lk.label}:\n${lk.url}`; });
   }
-  const payInfo = (payMethod && payMethod.toUpperCase().includes('TRANSFER'))
+  const rekBlock = (driverData && (driverData.bank || driverData.rek || driverData.an))
     ? `\nTransfer ke Rekening Driver:\n${driverData.bank || '-'} - ${driverData.rek || '-'}\na.n. ${driverData.an || '-'}`
-    : `\nPembayaran : ${payMethod || 'TUNAI (COD)'}`;
+    : '';
+  const payInfo = `\nPembayaran : ${payMethod || 'TUNAI (COD)'}${rekBlock}`;
 
   return `========================================
         NEXT LEVEL OFFICIAL BILL
@@ -9883,15 +10080,13 @@ function pasangUIBillSusulan() {
     const div = document.createElement('div'); div.id = 'activeBillBannerHome'; div.className = 'card hidden';
     div.style.border = '2px solid #25d366'; div.style.background = 'rgba(6, 78, 59, 0.85)';
     div.innerHTML = `<div class="flex justify-between items-center mb-1"><span class="font-black text-yellow-300" style="font-size:11px;">📌 BILL AKTIF (BELUM SAMPAI / BELUM DITUTUP)</span><span id="lblActiveBillLot" style="font-size:10px; background:#facc15; color:#000; padding:2px 6px; border-radius:4px; font-weight:900;">LOT -</span></div>
-    <div id="lblActiveBillSummary" style="font-size:11px; color:#e5e7eb; margin-bottom:8px; line-height:1.4;"></div><div class="flex gap-2"><button type="button" class="btn-y flex-1" style="background:#facc15; color:#7a0f0f; font-size:11px; padding:10px 6px;" onclick="bukaModalBillSusulan()">➕ BUAT BILL SUSULAN</button>
-    <button type="button" class="btn-y flex-1" style="background:#10b981; color:#ffffff; font-size:11px; padding:10px 6px;" onclick="tutupBillAktifSelesai()">✅ TUTUP BILL (SELESAI)</button></div>`;
+    <div id="lblActiveBillSummary" style="font-size:11px; color:#e5e7eb; margin-bottom:8px; line-height:1.4;"></div><div class="flex gap-2"><button type="button" class="btn-y flex-1" style="background:#facc15; color:#7a0f0f; font-size:11px; padding:10px 6px;" onclick="bukaModalBillSusulan()">➕ BUAT BILL SUSULAN (LOT TETAP)</button></div>`;
     homePage.appendChild(div);
   }
   const actionsBar = document.getElementById('billActionsBar');
   if (actionsBar && !document.getElementById('btnSusulanFromReceipt')) {
     const extraBtns = document.createElement('div'); extraBtns.id = 'receiptSusulanWrap'; extraBtns.className = 'w-full flex gap-2';
-    extraBtns.innerHTML = `<button type="button" id="btnSusulanFromReceipt" class="btn-y flex-1 font-black" style="background:#facc15; color:#7a0f0f; font-size:10.5px; padding:9px 6px;" onclick="bukaModalBillSusulan()">➕ BUAT BILL SUSULAN</button>
-    <button type="button" id="btnTutupBillFromReceipt" class="btn-y flex-1 font-black" style="background:#2563eb; color:#ffffff; font-size:10.5px; padding:9px 6px;" onclick="tutupBillAktifSelesai()">✅ TUTUP BILL (SELESAI)</button>`;
+    extraBtns.innerHTML = `<button type="button" id="btnSusulanFromReceipt" class="btn-y flex-1 font-black" style="background:#facc15; color:#7a0f0f; font-size:10.5px; padding:9px 6px;" onclick="bukaModalBillSusulan()">➕ BUAT BILL SUSULAN (LOT TETAP)</button>`;
     actionsBar.insertBefore(extraBtns, actionsBar.firstChild);
   }
   if (!document.getElementById('modalBillSusulan')) {
@@ -14105,9 +14300,1706 @@ tutupModalRiskWarningDrv = function() {
   }
 };
 
+/* ==================== REVISI V22-A DRIVER ENGINE ==================== */
+const BANK_MENU_NODE = 'bank_menu_warung';
+let bankMenuAllList = [];
+let activeBankMenuKecFilter = 'SEMUA';
+let pendingBankMenuImgData = '';
+let activeKendalaTarget = null;
+let customKendalaState = { status: '', label: '', note: '' };
+
+const KENDALA_LABELS_MAP = {
+  toko_tutup: 'Toko / Warung Tutup',
+  habis: 'Tidak Jualan / Produk Habis',
+  cancel_pelanggan: 'Cancel Pelanggan',
+  lokasi_tutup: 'Lokasi Tutup',
+  barang_kosong: 'Barang Tidak Ada / Kosong',
+  tidak_jadi: 'Tidak Jadi / Gagal di Lokasi'
+};
+
+// 1. HAPUS LINK GOOGLE MAPS 1 KLIK (SEMUA KOLOM LINK DRIVER)
+function hapusLinkInputDriver(targetKey) {
+  if (!targetKey) return;
+  const inp = document.getElementById('linkInput_' + targetKey);
+  if (inp) { inp.value = ''; inp.classList.remove('has-link'); }
+  const svcKey = getServiceKeyFromTarget(targetKey);
+
+  if (targetKey === 'jastip_dest') {
+    routeStates.jastip.dest = null; routeStates.jastip.destLink = ''; routeStates.jastip.pickupLabel = '';
+    routeStates.jastip.lastRouteMeta = null; routeStates.jastip.shortcutKm = null;
+    perbaruiLabelTitikService('jastip'); renderBoxRingkasanRute('jastip'); saveJastipState();
+  } else if (targetKey === 'ambil_dest') {
+    routeStates.ambil.dest = null; routeStates.ambil.destLink = ''; routeStates.ambil.pickupLabel = '';
+    routeStates.ambil.lastRouteMeta = null; routeStates.ambil.shortcutKm = null;
+    perbaruiLabelTitikService('ambil'); renderBoxRingkasanRute('ambil'); saveAmbilState();
+  } else if (targetKey === 'ojek_pickup') {
+    routeStates.ojek.pickup = null; routeStates.ojek.pickupLink = ''; routeStates.ojek.pickupLabel = '';
+    routeStates.ojek.lastRouteMeta = null; routeStates.ojek.shortcutKm = null;
+    perbaruiLabelTitikService('ojek'); renderBoxRingkasanRute('ojek'); saveOjekState();
+  } else if (targetKey === 'ojek_dest') {
+    routeStates.ojek.dest = null; routeStates.ojek.destLink = '';
+    routeStates.ojek.lastRouteMeta = null; routeStates.ojek.shortcutKm = null;
+    perbaruiLabelTitikService('ojek'); renderBoxRingkasanRute('ojek'); saveOjekState();
+  } else if (targetKey === 'custom_pickup') {
+    routeStates.custom.pickup = null; routeStates.custom.pickupLink = ''; routeStates.custom.pickupLabel = '';
+    routeStates.custom.lastRouteMeta = null; routeStates.custom.shortcutKm = null;
+    perbaruiLabelTitikService('custom'); renderBoxRingkasanRute('custom'); saveCustomState();
+  } else if (targetKey === 'custom_dest') {
+    routeStates.custom.dest = null; routeStates.custom.destLink = '';
+    routeStates.custom.lastRouteMeta = null; routeStates.custom.shortcutKm = null;
+    perbaruiLabelTitikService('custom'); renderBoxRingkasanRute('custom'); saveCustomState();
+  } else if (targetKey.startsWith('jastip_loc_')) {
+    const lid = targetKey.replace('jastip_loc_', '');
+    const box = document.getElementById('jlok-' + lid);
+    if (box) {
+      delete box.dataset.lat; delete box.dataset.lng; delete box.dataset.src; delete box.dataset.link;
+      const stEl = document.getElementById('jlok-status-' + lid);
+      if (stEl) { stEl.innerText = '⚠️ Wajib isi link Google Maps / kunci lokasi toko'; stEl.classList.remove('locked'); }
+    }
+    routeStates.jastip.lastRouteMeta = null; routeStates.jastip.shortcutKm = null;
+    renderBoxRingkasanRute('jastip'); saveJastipState();
+  } else if (targetKey.startsWith('ambil_loc_')) {
+    const lid = targetKey.replace('ambil_loc_', '');
+    const box = document.getElementById('alok-' + lid);
+    if (box) {
+      delete box.dataset.lat; delete box.dataset.lng; delete box.dataset.src; delete box.dataset.link;
+      const stEl = document.getElementById('alok-status-' + lid);
+      if (stEl) { stEl.innerText = '⚠️ Wajib isi link Google Maps / kunci titik ambil'; stEl.classList.remove('locked'); }
+    }
+    routeStates.ambil.lastRouteMeta = null; routeStates.ambil.shortcutKm = null;
+    renderBoxRingkasanRute('ambil'); saveAmbilState();
+  }
+  if (svcKey) updateBillLivePreview(svcKey);
+  showToastMessage("🗑️ Link lokasi dihapus!");
+}
+
+// 2. RESOLVE SHORT LINK MAPS SECARA PAKSA SEBELUM HITUNG / BUAT BILL + HAPUS JEBAKAN BADGE AUTO PALSU
+async function uraiSatuShortLinkMapsDrv(cleanLink) {
+  if (!cleanLink || !isLinkGoogleMapsValid(cleanLink)) return null;
+  const direct = ekstrakKoordinatDariLink(cleanLink);
+  if (direct) return direct;
+  if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return null;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const resp = await fetch(`/api/resolve-map?url=${encodeURIComponent(cleanLink)}`, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (data && data.ok && !isNaN(data.lat) && !isNaN(data.lng)) {
+      return { lat: Number(data.lat), lng: Number(data.lng) };
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function pastikanSemuaShortLinkTerurai(serviceKey, showFeedback = false) {
+  const st = routeStates[serviceKey];
+  if (!st) return false;
+  let resolvedAny = false;
+  if (showFeedback) showToastMessage("🔄 Membaca ulang koordinat link Google Maps...");
+
+  // Cek Lokasi Customer / Pickup / Dest utama
+  if (serviceKey === 'jastip' || serviceKey === 'ambil') {
+    const dLink = ekstrakLinkPertamaDariTeks(document.getElementById('linkInput_' + serviceKey + '_dest')?.value || st.destLink || '');
+    if (dLink && isLinkGoogleMapsValid(dLink) && (!st.dest || isNaN(st.dest.lat))) {
+      const c = await uraiSatuShortLinkMapsDrv(dLink);
+      if (c) {
+        st.dest = { lat: c.lat, lng: c.lng, src: 'LINK MAPS', label: '', link: dLink };
+        st.destLink = dLink;
+        perbaruiLabelTitikService(serviceKey);
+        resolvedAny = true;
+      }
+    }
+    const sel = serviceKey === 'jastip' ? '#jastipLokasi .lokasiBox' : '#ambilLokasi .lokasiBox';
+    const boxes = Array.from(document.querySelectorAll(sel));
+    for (const box of boxes) {
+      const lid = box.id.replace(serviceKey === 'jastip' ? 'jlok-' : 'alok-', '');
+      const inpId = 'linkInput_' + serviceKey + '_loc_' + lid;
+      const lnk = ekstrakLinkPertamaDariTeks(document.getElementById(inpId)?.value || box.dataset.link || '');
+      if (lnk && isLinkGoogleMapsValid(lnk) && (!box.dataset.lat || !box.dataset.lng)) {
+        const c = await uraiSatuShortLinkMapsDrv(lnk);
+        if (c) {
+          box.dataset.lat = String(c.lat); box.dataset.lng = String(c.lng); box.dataset.src = 'LINK MAPS'; box.dataset.link = lnk;
+          const stEl = document.getElementById((serviceKey === 'jastip' ? 'jlok-status-' : 'alok-status-') + lid);
+          if (stEl) {
+            stEl.innerText = formatPointPillText({ lat: c.lat, lng: c.lng, src: 'LINK MAPS' }, '', lnk);
+            stEl.classList.add('locked');
+          }
+          resolvedAny = true;
+        }
+      }
+    }
+  } else {
+    const pLink = ekstrakLinkPertamaDariTeks(document.getElementById('linkInput_' + serviceKey + '_pickup')?.value || st.pickupLink || '');
+    if (pLink && isLinkGoogleMapsValid(pLink) && (!st.pickup || isNaN(st.pickup.lat))) {
+      const c = await uraiSatuShortLinkMapsDrv(pLink);
+      if (c) {
+        st.pickup = { lat: c.lat, lng: c.lng, src: 'LINK MAPS', label: '', link: pLink };
+        st.pickupLink = pLink;
+        perbaruiLabelTitikService(serviceKey);
+        resolvedAny = true;
+      }
+    }
+    const dLink = ekstrakLinkPertamaDariTeks(document.getElementById('linkInput_' + serviceKey + '_dest')?.value || st.destLink || '');
+    if (dLink && isLinkGoogleMapsValid(dLink) && (!st.dest || isNaN(st.dest.lat))) {
+      const c = await uraiSatuShortLinkMapsDrv(dLink);
+      if (c) {
+        st.dest = { lat: c.lat, lng: c.lng, src: 'LINK MAPS', label: '', link: dLink };
+        st.destLink = dLink;
+        perbaruiLabelTitikService(serviceKey);
+        resolvedAny = true;
+      }
+    }
+  }
+
+  // Resolve extra blocks short links too
+  const exCont = document.getElementById(serviceKey + 'ExtraServices');
+  if (exCont) {
+    const exBlocks = Array.from(exCont.querySelectorAll('.extra-block'));
+    for (const blk of exBlocks) {
+      const lnk = ekstrakLinkPertamaDariTeks(blk.querySelector('.exLinkInput')?.value || blk.dataset.link || '');
+      if (lnk && isLinkGoogleMapsValid(lnk) && (!blk.dataset.lat || !blk.dataset.lng)) {
+        const c = await uraiSatuShortLinkMapsDrv(lnk);
+        if (c) { blk.dataset.lat = String(c.lat); blk.dataset.lng = String(c.lng); blk.dataset.src = 'LINK MAPS'; blk.dataset.link = lnk; resolvedAny = true; }
+      }
+    }
+  }
+
+  const wps = kumpulkanWaypointsService(serviceKey);
+  if (wps.length >= 2 && (resolvedAny || !st.lastRouteMeta)) {
+    const wasManual = !!st.manualKm;
+    const prevKmVal = getInputJarakElByService(serviceKey)?.value || '';
+    const res = await hitungJarakOsrmMultiTitik(wps);
+    st.lastRouteMeta = res;
+    if (!wasManual && res) {
+      const baseKm = (st.shortcutKm && st.shortcutKm < res.totalKm) ? st.shortcutKm : res.totalKm;
+      const kmFinal = st.isPP ? Math.round(baseKm * 2 * 10) / 10 : baseKm;
+      const inp = getInputJarakElByService(serviceKey);
+      if (inp) inp.value = String(kmFinal);
+    } else if (wasManual && prevKmVal) {
+      const inp = getInputJarakElByService(serviceKey);
+      if (inp) inp.value = prevKmVal;
+    }
+    renderBoxRingkasanRute(serviceKey);
+    simpanDraftSesuaiService(serviceKey);
+    updateBillLivePreview(serviceKey);
+    if (showFeedback) showToastMessage("✅ Koordinat & Link Rute Google Maps terbaca!");
+    return true;
+  }
+  renderBoxRingkasanRute(serviceKey);
+  if (showFeedback) showToastMessage("⚠️ Ada link yang belum terbaca koordinatnya — cek link Maps atau isi KM manual");
+  return resolvedAny;
+}
+
+// Upgrade perbaruiBadgeKmMode: ZERO fake green AUTO when route not calculated!
+perbaruiBadgeKmMode = function(serviceKey) {
+  const st = routeStates[serviceKey];
+  const badge = document.getElementById('kmBadge_' + serviceKey);
+  const inp = getInputJarakElByService(serviceKey);
+  if (!st) return;
+  const hasRealAuto = !!(st.lastRouteMeta && st.lastRouteMeta.totalKm);
+  if (badge) {
+    if (st.manualKm) {
+      badge.innerText = 'MANUAL';
+      badge.className = 'km-mode-badge manual';
+    } else if (hasRealAuto) {
+      badge.innerText = 'AUTO';
+      badge.className = 'km-mode-badge auto';
+    } else {
+      badge.innerText = 'BELUM TERHITUNG';
+      badge.className = 'km-mode-badge pending';
+    }
+  }
+  if (inp) {
+    inp.readOnly = false;
+    inp.style.background = st.manualKm ? '#fef2f2' : (hasRealAuto ? '#fff8e1' : '#fef3c7');
+  }
+};
+
+// Upgrade renderBoxRingkasanRute: add "Bandingkan Rute di Google Maps" + "Baca Ulang Link Maps"
+const _v22OrigRenderBoxRute = renderBoxRingkasanRute;
+renderBoxRingkasanRute = function(serviceKey) {
+  _v22OrigRenderBoxRute(serviceKey);
+  const box = document.getElementById(serviceKey + 'RouteSummary');
+  const st = routeStates[serviceKey];
+  if (!box || !st) return;
+  const wps = kumpulkanWaypointsService(serviceKey);
+  const mapsDirUrl = (st.lastRouteMeta && st.lastRouteMeta.mapsUrl) || (wps.length >= 2 ? buatLinkRuteGoogleMaps(wps) : '');
+
+  if (mapsDirUrl) {
+    box.innerHTML += `<a href="${escapeHtml(mapsDirUrl)}" target="_blank" rel="noopener noreferrer" style="display:block; margin-top:7px; background:#0284c7; color:#ffffff; text-decoration:none; text-align:center; padding:6px 9px; border-radius:7px; font-size:10px; font-weight:900;">🧭 Bandingkan Rute di Google Maps (${wps.length} Titik) ➔</a>`;
+  } else {
+    box.innerHTML += `<button type="button" onclick="pastikanSemuaShortLinkTerurai('${serviceKey}', true)" style="width:100%; margin-top:7px; background:#f59e0b; color:#111827; border:none; border-radius:7px; padding:6px 9px; font-size:10px; font-weight:900; cursor:pointer;">🔄 Baca Ulang Koordinat &amp; Link Rute Maps</button>`;
+  }
+  perbaruiBadgeKmMode(serviceKey);
+};
+
+// Guarantee routeMeta.mapsUrl exists even if driver typed KM manually!
+const _v22OrigAmbilInfoJarak = ambilInfoJarakDanShortcut;
+ambilInfoJarakDanShortcut = function(serviceKey) {
+  const info = _v22OrigAmbilInfoJarak(serviceKey);
+  const wps = kumpulkanWaypointsService(serviceKey);
+  if ((!info.routeMeta || !info.routeMeta.mapsUrl) && wps.length >= 2) {
+    const fallbackUrl = buatLinkRuteGoogleMaps(wps);
+    info.routeMeta = {
+      ...(info.routeMeta || {}),
+      mapsUrl: fallbackUrl,
+      waypoints: wps,
+      chainText: wps.map(p => p.shortLabel || p.label || 'Titik').join(' -> ')
+    };
+  }
+  return info;
+};
+
+// 3. CEKLIS PRODUK JASTIP + STATUS KENDALA (TOKO TUTUP / HABIS / CANCEL) TANPA TANDA SERU
+function getKendalaDisplayText(statusKey, note = '') {
+  const base = KENDALA_LABELS_MAP[statusKey] || '';
+  if (!base) return '';
+  return note ? `${base} (${note})` : base;
+}
+
+function updateJastipChecklistProgress(triggerGhostNela = false) {
+  const allRows = Array.from(document.querySelectorAll('#jastipLokasi .prodCardBox'));
+  const activeRows = allRows.filter(r => {
+    const box = r.closest('.lokasiBox');
+    if (box && box.dataset.kendalaStatus) return false;
+    if (r.dataset.kendalaStatus) return false;
+    const nm = (r.querySelector('.dNama')?.value || '').trim();
+    return nm.length > 0 || allRows.length <= 1;
+  });
+  const total = activeRows.length;
+  const done = activeRows.filter(r => r.dataset.checked === '1').length;
+  const rem = Math.max(0, total - done);
+
+  const strip = document.getElementById('jastipChecklistProgress');
+  const txt = document.getElementById('jastipChecklistProgTxt');
+  if (strip && txt) {
+    strip.classList.toggle('hidden', total === 0);
+    txt.innerText = rem === 0 && total > 0
+      ? `✅ Semua ${total} produk sudah diceklis lengkap!`
+      : `🛒 Progres Belanja: ${done} / ${total} produk diceklis (sisa ${rem})`;
+  }
+
+  if (triggerGhostNela && total > 0 && typeof showNelaCoachDrv === 'function') {
+    if (rem > 0) {
+      showNelaCoachDrv({
+        id: 'jastip_chk_' + Date.now(),
+        force: true,
+        autoHideMs: 5500,
+        title: '✨ Nela • Pengingat Belanja',
+        msg: `Mantap Kang! Tinggal <b>${rem} produk lagi</b> ya yang belum diceklis. Coba cek lagi ke atas takut ada yang kelewat 😊`,
+        actions: [{ label: 'Oke Siap', cls: 'ghost' }]
+      });
+    } else {
+      showNelaCoachDrv({
+        id: 'jastip_chk_done_' + Date.now(),
+        force: true,
+        autoHideMs: 5500,
+        title: '✨ Nela • Belanja Lengkap!',
+        msg: `Sip Kang! Semua <b>${total} produk</b> sudah diceklis lengkap ✅ Tinggal pastikan harga &amp; lokasi sudah pas lalu buat bill.`,
+        actions: [{ label: 'Mantap', cls: 'primary' }]
+      });
+    }
+  }
+}
+
+function toggleCeklisProdukJastip(lid, btnEl) {
+  const card = btnEl ? btnEl.closest('.prodCardBox') : null;
+  if (!card) return;
+  const next = card.dataset.checked === '1' ? '0' : '1';
+  card.dataset.checked = next;
+  card.classList.toggle('is-checked', next === '1');
+  btnEl.classList.toggle('checked', next === '1');
+  btnEl.innerText = next === '1' ? '✅ Sudah Dibeli' : '⬜ Belum Dibeli';
+  saveJastipState();
+  updateJastipChecklistProgress(next === '1');
+}
+
+function buildJastipProdRowHtmlV22(lid, p = {}) {
+  const isChk = !!p.checked;
+  const kSt = p.kendalaStatus || '';
+  const kNote = p.kendalaNote || '';
+  const kLabel = getKendalaDisplayText(kSt, kNote);
+  return `
+    <div class="flex justify-between items-center mb-2 gap-1" style="flex-wrap:wrap;">
+      <button type="button" class="prod-check-btn ${isChk ? 'checked' : ''}" onclick="toggleCeklisProdukJastip(${lid}, this)">${isChk ? '✅ Sudah Dibeli' : '⬜ Belum Dibeli'}</button>
+      <div class="flex items-center gap-1">
+        <button type="button" class="btn-kendala-prod-sm ${kSt ? 'active' : ''}" onclick="bukaModalPilihKendala('jastip_prod', this)">${kSt ? '📌 ' + escapeHtml(KENDALA_LABELS_MAP[kSt] || 'Kendala') : 'Habis / Cancel'}</button>
+        <button type="button" class="text-red-300 font-bold" style="font-size:10px; background:none; border:none; padding:2px 4px; cursor:pointer;" onclick="this.closest('.prodCardBox').remove(); recalcLokasi(${lid}); saveJastipState(); updateJastipChecklistProgress(false);">✕ Hapus</button>
+      </div>
+    </div>
+    <div class="prodKendalaPill kendala-status-pill ${kSt ? '' : 'hidden'}" style="margin-top:0; margin-bottom:6px;">
+      <span>📌 <b>${escapeHtml(kLabel)}</b> — Harga &amp; Fee Rp 0</span>
+      <button type="button" onclick="resetKendalaProdukRow(this, ${lid})" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:2px 6px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>
+    </div>
+    <div class="field mb-1">
+      <label>NAMA / DESKRIPSI PRODUK</label>
+      <textarea class="dNama" rows="1" placeholder="Tulis nama barang..." style="resize:none; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; saveJastipState(); updateJastipChecklistProgress(false);">${escapeHtml(p.nama || '')}</textarea>
+    </div>
+    <div class="flex items-end" style="gap:6px;">
+      <div class="field" style="flex:0.6;"><label>JUMLAH</label><input class="dJml" type="text" inputmode="numeric" value="${escapeHtml(p.jml || '1')}" oninput="recalcLokasi(${lid}); saveJastipState();"></div>
+      <div class="field" style="flex:1;"><label>HARGA RP</label><input class="dHarga" type="text" inputmode="numeric" value="${escapeHtml(p.harga || '0')}" oninput="recalcLokasi(${lid}); saveJastipState();"></div>
+      <div class="feeBadge" style="flex:1;">FEE <span class="feeVal ml-1" data-fee="${escapeHtml(p.rawFee || '0')}">${parseInt(p.rawFee || 0, 10) > 0 ? formatFeeKVal(p.rawFee) : '-'}</span></div>
+    </div>`;
+}
+
+// Override renderBlokTokoJastipDom to include ✕ Hapus Link + Clean Kendala Button (NO exclamation mark!)
+renderBlokTokoJastipDom = function(lid, lok = {}) {
+  const slotKey = 'jastip_loc_' + lid;
+  const div = document.createElement('div');
+  div.className = 'lokasiBox';
+  div.id = 'jlok-' + lid;
+  const ptObj = (lok.lat && lok.lng) ? { lat: parseFloat(lok.lat), lng: parseFloat(lok.lng), src: lok.src || 'AUTO-FILL' } : null;
+  const lokLink = lok.link || (ptObj ? buatLinkGoogleMapsTitik(ptObj.lat, ptObj.lng) : '');
+  if (lok.lat && lok.lng) { div.dataset.lat = String(lok.lat); div.dataset.lng = String(lok.lng); div.dataset.src = lok.src || 'AUTO-FILL'; }
+  if (lokLink) div.dataset.link = lokLink;
+  if (lok.kendalaStatus) {
+    div.dataset.kendalaStatus = lok.kendalaStatus;
+    div.dataset.kendalaNote = lok.kendalaNote || '';
+    div.classList.add('is-kendala');
+  }
+  const hasValid = !!ptObj || isLinkGoogleMapsValid(lokLink);
+  const kSt = lok.kendalaStatus || '';
+  const kLabel = getKendalaDisplayText(kSt, lok.kendalaNote || '');
+
+  div.innerHTML = `<div class="flex justify-between items-center mb-2"><b class="text-yellow-400 text-xs">LOKASI TOKO ${lid}</b>${lid > 1 ? `<button class="btn-sm bg-transparent text-red-300 border-red-300" onclick="document.getElementById('jlok-${lid}').remove(); hitungRuteOtomatis('jastip'); saveJastipState(); updateJastipChecklistProgress(false);">HAPUS</button>` : ''}</div>
+  <div class="field mb-1"><label>NAMA WARUNG / TOKO</label><input class="jNama" value="${escapeHtml(lok.toko || ('Warung ' + lid))}" oninput="saveJastipState()"></div>
+  <div class="loc-pin-bar">
+    <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Lokasi Saya Saat Ini</button>
+    <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Cari di Google Maps</button>
+  </div>
+  <div class="loc-link-wrap">
+    <input type="url" class="loc-link-input ${hasValid ? 'has-link' : ''}" id="linkInput_${slotKey}" value="${escapeHtml(lokLink)}" placeholder="Tempel link Google Maps toko ini (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+    <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+    <button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('${slotKey}')" title="Hapus Link">✕</button>
+  </div>
+  <div class="field mt-1"><label>PATOKAN MANUAL TOKO (OPSIONAL)</label><input class="jPatokan" value="${escapeHtml(lok.patokan || '')}" placeholder="Contoh: Sebelah Alfamart / depan pasar..." oninput="saveJastipState()"></div>
+  <div class="loc-status-pill ${hasValid ? 'locked' : ''}" id="jlok-status-${lid}">${formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci lokasi toko', lokLink)}</div>
+  <button type="button" id="btnKendala_jlok_${lid}" class="btn-kendala-clean ${kSt ? 'active' : ''}" onclick="bukaModalPilihKendala('jastip_toko', ${lid})">${kSt ? '📌 Status Toko: ' + escapeHtml(kLabel) + ' (Ubah)' : 'Klik di sini kalau toko tutup / tidak jualan / cancel'}</button>
+  <div id="pillKendala_jlok_${lid}" class="kendala-status-pill ${kSt ? '' : 'hidden'}">
+    <span>📌 <b>${escapeHtml(kLabel)}</b> — Harga &amp; Fee Rp 0 (Ongkir tetap dihitung)</span>
+    <button type="button" onclick="terapkanKendalaLangsung('jastip_toko', ${lid}, '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>
+  </div>
+  <div id="jprod-${lid}" class="mt-2"></div>
+  <button class="btn-sm mt-2" onclick="addJastipProduk(${lid})">+ DESKRIPSI PRODUK</button>`;
+  return div;
+};
+
+addJastipProduk = function(lid) {
+  const pbox = document.getElementById('jprod-' + lid); if (!pbox) return;
+  const div = document.createElement('div');
+  div.className = 'prodCardBox';
+  div.dataset.checked = '0';
+  div.innerHTML = buildJastipProdRowHtmlV22(lid, {});
+  pbox.appendChild(div);
+  recalcLokasi(lid);
+  saveJastipState();
+  updateJastipChecklistProgress(false);
+};
+
+// Override recalcLokasi so Toko Kendala & Product Kendala force Fee = 0 cleanly
+recalcLokasi = function(lid) {
+  const box = document.getElementById('jlok-' + lid); if (!box) return;
+  const tokoKendala = !!(box.dataset.kendalaStatus);
+  const prods = [];
+  box.querySelectorAll('.prodCardBox').forEach(r => {
+    const b = r.querySelector('.feeVal');
+    const rowKendala = tokoKendala || !!(r.dataset.kendalaStatus);
+    if (rowKendala) {
+      if (b) { b.setAttribute('data-fee', '0'); b.innerText = 'Rp 0'; }
+      return;
+    }
+    const h = parseAngkaRp(r.querySelector('.dHarga')?.value), q = parseAngkaRp(r.querySelector('.dJml')?.value);
+    if (h > 0 && q > 0) prods.push({ h, q, row: r });
+    else if (b) { b.setAttribute('data-fee', '0'); b.innerText = '-'; }
+  });
+  const grups = {};
+  prods.forEach(p => { const g = getGrupHarga(p.h); if (!grups[g]) grups[g] = { totalHarga: 0, totalQty: 0, list: [] }; grups[g].totalHarga += p.h * p.q; grups[g].totalQty += p.q; grups[g].list.push(p); });
+  Object.keys(grups).forEach(g => {
+    const gd = grups[g];
+    if (g === 'NEW2') {
+      gd.list.forEach(item => { const b = item.row.querySelector('.feeVal'); if (b) { const rawFee = getFeeTierNew2(item.h, item.q); b.setAttribute('data-fee', rawFee); b.innerText = formatFeeKVal(rawFee); } });
+    } else {
+      const feeGrupTotal = hitungFeeGrup(g, gd.totalHarga, gd.totalQty);
+      const porsiList = distribusiFeeGrupKeList(gd.list, feeGrupTotal);
+      gd.list.forEach((item, idx) => { const b = item.row.querySelector('.feeVal'); if (b) { b.setAttribute('data-fee', porsiList[idx]); b.innerText = formatFeeKVal(porsiList[idx]); } });
+    }
+  });
+  updateBillLivePreview('jastip');
+};
+
+// Upgrade saveJastipState, restoreJastipState & autoFillTokoJastipDariPayload to preserve checked & kendala!
+saveJastipState = function() {
+  const lokasiData = [];
+  document.querySelectorAll('#jastipLokasi .lokasiBox').forEach(box => {
+    const lid = box.id.replace('jlok-', '');
+    const toko = box.querySelector('.jNama')?.value || '';
+    const patokan = box.querySelector('.jPatokan')?.value || '';
+    const linkVal = getLinkLokasiDariBox(box, 'linkInput_jastip_loc_' + lid);
+    const prods = [];
+    box.querySelectorAll('.prodCardBox').forEach(r => {
+      prods.push({
+        nama: r.querySelector('.dNama')?.value || '',
+        jml: r.querySelector('.dJml')?.value || '1',
+        harga: r.querySelector('.dHarga')?.value || '0',
+        rawFee: (r.querySelector('.feeVal') ? r.querySelector('.feeVal').getAttribute('data-fee') : '0'),
+        checked: r.dataset.checked === '1',
+        kendalaStatus: r.dataset.kendalaStatus || '',
+        kendalaNote: r.dataset.kendalaNote || ''
+      });
+    });
+    lokasiData.push({
+      toko, patokan, prods,
+      lat: box.dataset.lat || '', lng: box.dataset.lng || '', src: box.dataset.src || '', link: linkVal,
+      kendalaStatus: box.dataset.kendalaStatus || '', kendalaNote: box.dataset.kendalaNote || ''
+    });
+  });
+  localStorage.setItem('nl_jastip_draft', JSON.stringify({
+    lokasi: lokasiData,
+    dest: routeStates.jastip.dest || null,
+    destLink: routeStates.jastip.destLink || (document.getElementById('linkInput_jastip_dest')?.value.trim() || ''),
+    pickupLabel: routeStates.jastip.pickupLabel || '',
+    manualKm: !!routeStates.jastip.manualKm,
+    shortcutKm: routeStates.jastip.shortcutKm || null,
+    lastRouteMeta: routeStates.jastip.lastRouteMeta || null,
+    jarak: document.getElementById('jJarak') ? document.getElementById('jJarak').value : '1',
+    tunggu: document.getElementById('jTunggu') ? document.getElementById('jTunggu').value : '0',
+    parkir: document.getElementById('jParkir') ? document.getElementById('jParkir').value : '0',
+    sepakat: document.getElementById('jSepakat') ? document.getElementById('jSepakat').value : '0'
+  }));
+};
+
+restoreJastipState = function() {
+  const raw = localStorage.getItem('nl_jastip_draft'); if (!raw) return false;
+  try {
+    const data = JSON.parse(raw); if (!data.lokasi || data.lokasi.length === 0) return false;
+    routeStates.jastip.dest = data.dest || null;
+    routeStates.jastip.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
+    routeStates.jastip.pickupLabel = data.pickupLabel || '';
+    routeStates.jastip.manualKm = !!data.manualKm;
+    routeStates.jastip.shortcutKm = data.shortcutKm || null;
+    routeStates.jastip.lastRouteMeta = data.lastRouteMeta || null;
+    document.getElementById('jastipLokasi').innerHTML = ''; jastipId = 0;
+    data.lokasi.forEach(lok => {
+      jastipId++; const lid = jastipId;
+      const div = renderBlokTokoJastipDom(lid, lok);
+      document.getElementById('jastipLokasi').appendChild(div);
+      const pbox = div.querySelector('#jprod-' + lid);
+      const prods = (lok.prods && lok.prods.length > 0) ? lok.prods : [{}];
+      prods.forEach(p => {
+        const pdiv = document.createElement('div');
+        pdiv.className = 'prodCardBox' + (p.checked ? ' is-checked' : '') + (p.kendalaStatus ? ' is-kendala' : '');
+        pdiv.dataset.checked = p.checked ? '1' : '0';
+        if (p.kendalaStatus) { pdiv.dataset.kendalaStatus = p.kendalaStatus; pdiv.dataset.kendalaNote = p.kendalaNote || ''; }
+        pdiv.innerHTML = buildJastipProdRowHtmlV22(lid, p);
+        pbox.appendChild(pdiv);
+      });
+      recalcLokasi(lid);
+    });
+    if (document.getElementById('jJarak')) document.getElementById('jJarak').value = data.jarak || '1';
+    if (document.getElementById('jTunggu')) document.getElementById('jTunggu').value = data.tunggu || '0';
+    if (document.getElementById('jParkir')) document.getElementById('jParkir').value = data.parkir || '0';
+    if (document.getElementById('jSepakat')) document.getElementById('jSepakat').value = data.sepakat || '0';
+    perbaruiLabelTitikService('jastip');
+    renderBoxRingkasanRute('jastip');
+    updateJastipChecklistProgress(false);
+    updateBillLivePreview('jastip');
+    return true;
+  } catch (e) { return false; }
+};
+
+autoFillTokoJastipDariPayload = function(destLocs) {
+  if (!Array.isArray(destLocs) || destLocs.length === 0) return;
+  document.getElementById('jastipLokasi').innerHTML = '';
+  jastipId = 0;
+  destLocs.forEach((loc) => {
+    jastipId++; const lid = jastipId;
+    const lnk = loc.mapsLink || (loc.lat && loc.lng ? buatLinkGoogleMapsTitik(loc.lat, loc.lng) : '');
+    const coords = (loc.lat && loc.lng) ? { lat: parseFloat(loc.lat), lng: parseFloat(loc.lng) } : ekstrakKoordinatDariLink(lnk);
+    const div = renderBlokTokoJastipDom(lid, {
+      toko: loc.name || `Toko ${lid}`, patokan: loc.patokan || '', link: lnk,
+      lat: coords ? coords.lat : '', lng: coords ? coords.lng : '', src: 'AUTO-FILL'
+    });
+    document.getElementById('jastipLokasi').appendChild(div);
+    const pbox = div.querySelector('#jprod-' + lid);
+    const prods = Array.isArray(loc.products) && loc.products.length > 0 ? loc.products : [{ name: '', qty: 1, price: 0 }];
+    prods.forEach(p => {
+      const pdiv = document.createElement('div');
+      pdiv.className = 'prodCardBox';
+      pdiv.dataset.checked = '0';
+      pdiv.innerHTML = buildJastipProdRowHtmlV22(lid, { nama: p.name || '', jml: String(p.qty || 1), harga: String(p.price || 0) });
+      pbox.appendChild(pdiv);
+    });
+    recalcLokasi(lid);
+  });
+  saveJastipState();
+  updateJastipChecklistProgress(false);
+};
+
+// Upgrade Ambil Lokasi builder with ✕ Hapus Link + Clean Kendala Button (NO exclamation mark!)
+function renderAmbilLokasiDomV22(lid, item = {}) {
+  const slotKey = 'ambil_loc_' + lid;
+  const lokNama = typeof item === 'string' ? item : (item.nama || `Lokasi Pengambilan ${lid}`);
+  const lokPatokan = typeof item === 'object' ? (item.patokan || '') : '';
+  const lat = typeof item === 'object' ? (item.lat || '') : '';
+  const lng = typeof item === 'object' ? (item.lng || '') : '';
+  const src = typeof item === 'object' ? (item.src || 'GPS') : '';
+  const ptObj = (lat && lng) ? { lat: parseFloat(lat), lng: parseFloat(lng), src } : null;
+  const lokLink = (typeof item === 'object' && item.link) ? item.link : (ptObj ? buatLinkGoogleMapsTitik(ptObj.lat, ptObj.lng) : '');
+  const hasValid = !!ptObj || isLinkGoogleMapsValid(lokLink);
+  const kSt = (typeof item === 'object' && item.kendalaStatus) ? item.kendalaStatus : '';
+  const kNote = (typeof item === 'object' && item.kendalaNote) ? item.kendalaNote : '';
+  const kLabel = getKendalaDisplayText(kSt, kNote);
+
+  const div = document.createElement('div');
+  div.className = 'lokasiBox' + (kSt ? ' is-kendala' : '');
+  div.id = 'alok-' + lid;
+  if (lat && lng) { div.dataset.lat = String(lat); div.dataset.lng = String(lng); div.dataset.src = src || 'GPS'; }
+  if (lokLink) div.dataset.link = lokLink;
+  if (kSt) { div.dataset.kendalaStatus = kSt; div.dataset.kendalaNote = kNote; }
+
+  div.innerHTML = `<div class="flex justify-between items-center mb-1"><b class="text-yellow-400 text-xs">LOKASI AMBIL ${lid}</b>${lid > 1 ? `<button class="btn-sm bg-transparent text-red-300 border-red-300" onclick="document.getElementById('alok-${lid}').remove(); hitungRuteOtomatis('ambil'); saveAmbilState(); updateBillLivePreview('ambil');">HAPUS</button>` : ''}</div>
+  <div class="field"><label>KETERANGAN BARANG &amp; LOKASI</label><input class="aNama" value="${escapeHtml(lokNama)}" oninput="saveAmbilState()"></div>
+  <div class="loc-pin-bar">
+    <button type="button" class="btn-loc-gps" onclick="kunciTitikGpsLangsung('${slotKey}')">📍 Lokasi Saya Saat Ini</button>
+    <button type="button" class="btn-loc-map" id="btnMap_${slotKey}" onclick="bukaMapPickerUntuk('${slotKey}')">🗺️ Cari di Google Maps</button>
+  </div>
+  <div class="loc-link-wrap">
+    <input type="url" class="loc-link-input ${hasValid ? 'has-link' : ''}" id="linkInput_${slotKey}" value="${escapeHtml(lokLink)}" placeholder="Tempel link Google Maps titik ambil (WAJIB)..." oninput="onPasteLinkLokasi('${slotKey}', this.value)">
+    <button type="button" class="btn-open-link" onclick="bukaLinkLokasi('linkInput_${slotKey}')">🔗 Buka</button>
+    <button type="button" class="btn-clear-link-drv" onclick="hapusLinkInputDriver('${slotKey}')" title="Hapus Link">✕</button>
+  </div>
+  <div class="field mt-1"><label>PATOKAN MANUAL AMBIL (OPSIONAL)</label><input class="aPatokan" value="${escapeHtml(lokPatokan)}" placeholder="Patokan tempat pengambilan..." oninput="saveAmbilState()"></div>
+  <div class="loc-status-pill ${hasValid ? 'locked' : ''}" id="alok-status-${lid}">${formatPointPillText(ptObj, 'Wajib isi link Google Maps / kunci titik ambil', lokLink)}</div>
+  <button type="button" id="btnKendala_alok_${lid}" class="btn-kendala-clean ${kSt ? 'active' : ''}" onclick="bukaModalPilihKendala('ambil_loc', ${lid})">${kSt ? '📌 Status: ' + escapeHtml(kLabel) + ' (Ubah)' : 'Klik di sini kalau lokasi tutup / barang tidak ada / cancel'}</button>
+  <div id="pillKendala_alok_${lid}" class="kendala-status-pill ${kSt ? '' : 'hidden'}">
+    <span>📌 <b>${escapeHtml(kLabel)}</b> — Fee Ambil Rp 0 (Ongkir tetap dihitung)</span>
+    <button type="button" onclick="terapkanKendalaLangsung('ambil_loc', ${lid}, '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>
+  </div>`;
+  return div;
+}
+
+addAmbilLokasi = function(skipCheck = false) {
+  if (!skipCheck) {
+    const existing = document.querySelectorAll('#ambilLokasi .lokasiBox');
+    for (let i = 0; i < existing.length; i++) {
+      const lid = existing[i].id.replace('alok-', '');
+      const lnk = getLinkLokasiDariBox(existing[i], 'linkInput_ambil_loc_' + lid);
+      if (!isLinkGoogleMapsValid(lnk)) { alert(`⚠️ LINK GOOGLE MAPS LOKASI AMBIL ${i + 1} MASIH KOSONG!\n\nIsi dulu lokasi ambil ${i + 1} sebelum menambahkan lokasi berikutnya.`); return; }
+    }
+  }
+  ambilId++; const lid = ambilId;
+  document.getElementById('ambilLokasi').appendChild(renderAmbilLokasiDomV22(lid, { nama: 'Lokasi Pengambilan ' + lid }));
+  saveAmbilState();
+  updateBillLivePreview('ambil');
+};
+
+saveAmbilState = function() {
+  const loks = [];
+  document.querySelectorAll('#ambilLokasi .lokasiBox').forEach(box => {
+    const lid = box.id.replace('alok-', '');
+    loks.push({
+      nama: box.querySelector('.aNama')?.value || '',
+      patokan: box.querySelector('.aPatokan')?.value || '',
+      lat: box.dataset.lat || '', lng: box.dataset.lng || '', src: box.dataset.src || '',
+      link: getLinkLokasiDariBox(box, 'linkInput_ambil_loc_' + lid),
+      kendalaStatus: box.dataset.kendalaStatus || '', kendalaNote: box.dataset.kendalaNote || ''
+    });
+  });
+  localStorage.setItem('nl_ambil_draft', JSON.stringify({
+    lokasi: loks,
+    dest: routeStates.ambil.dest || null,
+    destLink: routeStates.ambil.destLink || (document.getElementById('linkInput_ambil_dest')?.value.trim() || ''),
+    pickupLabel: routeStates.ambil.pickupLabel || '',
+    isPP: !!routeStates.ambil.isPP,
+    keterangan: document.getElementById('aKeterangan') ? document.getElementById('aKeterangan').value : '',
+    manualKm: !!routeStates.ambil.manualKm,
+    shortcutKm: routeStates.ambil.shortcutKm || null,
+    lastRouteMeta: routeStates.ambil.lastRouteMeta || null,
+    jarak: document.getElementById('aJarak') ? document.getElementById('aJarak').value : '1',
+    tunggu: document.getElementById('aTunggu') ? document.getElementById('aTunggu').value : '0',
+    parkir: document.getElementById('aParkir') ? document.getElementById('aParkir').value : '0',
+    sepakat: document.getElementById('aSepakat') ? document.getElementById('aSepakat').value : '0'
+  }));
+};
+
+restoreAmbilState = function() {
+  const raw = localStorage.getItem('nl_ambil_draft'); if (!raw) return false;
+  try {
+    const data = JSON.parse(raw); if (!data.lokasi || data.lokasi.length === 0) return false;
+    routeStates.ambil.dest = data.dest || null;
+    routeStates.ambil.destLink = data.destLink || (data.dest ? buatLinkGoogleMapsTitik(data.dest.lat, data.dest.lng) : '');
+    routeStates.ambil.pickupLabel = data.pickupLabel || '';
+    routeStates.ambil.isPP = !!data.isPP;
+    routeStates.ambil.manualKm = !!data.manualKm;
+    routeStates.ambil.shortcutKm = data.shortcutKm || null;
+    routeStates.ambil.lastRouteMeta = data.lastRouteMeta || null;
+    document.getElementById('ambilLokasi').innerHTML = ''; ambilId = 0;
+    data.lokasi.forEach(item => {
+      ambilId++;
+      document.getElementById('ambilLokasi').appendChild(renderAmbilLokasiDomV22(ambilId, item));
+    });
+    if (document.getElementById('aJarak')) document.getElementById('aJarak').value = data.jarak || '1';
+    if (document.getElementById('aTunggu')) document.getElementById('aTunggu').value = data.tunggu || '0';
+    if (document.getElementById('aParkir')) document.getElementById('aParkir').value = data.parkir || '0';
+    if (document.getElementById('aSepakat')) document.getElementById('aSepakat').value = data.sepakat || '0';
+    if (document.getElementById('aKeterangan')) document.getElementById('aKeterangan').value = data.keterangan || '';
+    perbaruiLabelTitikService('ambil');
+    renderBoxRingkasanRute('ambil');
+    updateBillLivePreview('ambil');
+    return true;
+  } catch (e) { return false; }
+};
+
+autoFillAmbilDariPayload = function(destLocs) {
+  if (!Array.isArray(destLocs) || destLocs.length === 0) return;
+  document.getElementById('ambilLokasi').innerHTML = ''; ambilId = 0;
+  destLocs.forEach(loc => {
+    ambilId++;
+    const lnk = loc.mapsLink || (loc.lat && loc.lng ? buatLinkGoogleMapsTitik(loc.lat, loc.lng) : '');
+    const coords = (loc.lat && loc.lng) ? { lat: parseFloat(loc.lat), lng: parseFloat(loc.lng) } : ekstrakKoordinatDariLink(lnk);
+    document.getElementById('ambilLokasi').appendChild(renderAmbilLokasiDomV22(ambilId, {
+      nama: loc.name || `Lokasi Ambil ${ambilId}`, patokan: loc.patokan || '',
+      lat: coords ? coords.lat : '', lng: coords ? coords.lng : '', src: 'AUTO-FILL', link: lnk
+    }));
+  });
+  saveAmbilState();
+  updateBillLivePreview('ambil');
+};
+
+// MODAL PILIH STATUS KENDALA (JASTIP TOKO, JASTIP PRODUK, AMBIL LOKASI, CUSTOM)
+function bukaModalPilihKendala(kind, ref) {
+  activeKendalaTarget = { kind, ref };
+  const listEl = document.getElementById('kendalaChoiceList');
+  const noteInp = document.getElementById('kendalaCustomNoteInp');
+  if (noteInp) noteInp.value = '';
+
+  let choices = [];
+  if (kind === 'jastip_toko') {
+    document.getElementById('kendalaModalTitle').innerText = 'Status Lokasi Toko (Jastip)';
+    document.getElementById('kendalaModalSub').innerText = 'Harga & fee toko ini jadi Rp 0, jarak rute tetap masuk ongkir';
+    choices = [
+      ['toko_tutup', '🏪 Toko / Warung Tutup'],
+      ['habis', '📦 Tidak Jualan / Produk Habis'],
+      ['cancel_pelanggan', '🙅 Cancel Pelanggan (Sudah sampai tapi batal beli)'],
+      ['', '↩️ Normal (Toko Buka & Jadi Beli)']
+    ];
+  } else if (kind === 'jastip_prod') {
+    document.getElementById('kendalaModalTitle').innerText = 'Status Produk Ini (Jastip)';
+    document.getElementById('kendalaModalSub').innerText = 'Produk ini jadi Rp 0, produk lain di toko ini tetap dihitung normal';
+    choices = [
+      ['habis', '📦 Produk Habis / Tidak Tersedia'],
+      ['cancel_pelanggan', '🙅 Cancel Pelanggan (Batal beli produk ini)'],
+      ['', '↩️ Normal (Produk Jadi Dibeli)']
+    ];
+  } else if (kind === 'ambil_loc') {
+    document.getElementById('kendalaModalTitle').innerText = 'Status Lokasi Ambil Pesanan';
+    document.getElementById('kendalaModalSub').innerText = 'Fee ambil lokasi ini Rp 0, jarak rute tetap masuk ongkir';
+    choices = [
+      ['lokasi_tutup', '🏪 Lokasi Pengambilan Tutup'],
+      ['barang_kosong', '📦 Barang Tidak Ada / Belum Siap'],
+      ['cancel_pelanggan', '🙅 Cancel Pelanggan'],
+      ['', '↩️ Normal (Berhasil Diambil)']
+    ];
+  } else if (kind === 'custom') {
+    document.getElementById('kendalaModalTitle').innerText = 'Status Orderan Custom / Khusus';
+    document.getElementById('kendalaModalSub').innerText = 'Fee kesepakatan Rp 0, ongkir rute & Admin Rp 1.000 tetap tercetak';
+    choices = [
+      ['lokasi_tutup', '🏪 Lokasi Tutup'],
+      ['tidak_jadi', '📦 Tidak Jadi / Kendala di Lokasi'],
+      ['cancel_pelanggan', '🙅 Cancel Pelanggan'],
+      ['', '↩️ Normal (Pesanan Berjalan)']
+    ];
+  }
+
+  if (listEl) {
+    listEl.innerHTML = choices.map(([code, lbl]) => `
+      <button type="button" class="kendala-choice-btn" onclick="pilihOpsiKendalaModal('${code}')">${lbl}</button>
+    `).join('');
+  }
+  document.getElementById('modalPilihKendalaDrv')?.classList.add('open');
+}
+
+function tutupModalPilihKendala() {
+  document.getElementById('modalPilihKendalaDrv')?.classList.remove('open');
+  activeKendalaTarget = null;
+}
+
+function pilihOpsiKendalaModal(statusCode) {
+  if (!activeKendalaTarget) return;
+  const note = (document.getElementById('kendalaCustomNoteInp')?.value || '').trim();
+  const { kind, ref } = activeKendalaTarget;
+  tutupModalPilihKendala();
+  terapkanKendalaLangsung(kind, ref, statusCode, note);
+}
+
+function resetKendalaProdukRow(btnEl, lid) {
+  const card = btnEl.closest('.prodCardBox');
+  if (!card) return;
+  delete card.dataset.kendalaStatus;
+  delete card.dataset.kendalaNote;
+  card.classList.remove('is-kendala');
+  const pill = card.querySelector('.prodKendalaPill');
+  if (pill) pill.classList.add('hidden');
+  const kBtn = card.querySelector('.btn-kendala-prod-sm');
+  if (kBtn) { kBtn.classList.remove('active'); kBtn.innerText = 'Habis / Cancel'; }
+  recalcLokasi(lid);
+  saveJastipState();
+  updateJastipChecklistProgress(false);
+}
+
+function laporkanStatusTokoTutupKeServer(namaToko, statusCode, note = '') {
+  if (!namaToko || !['toko_tutup', 'habis', 'lokasi_tutup'].includes(statusCode)) return;
+  try {
+    const key = getTodayString();
+    const area = getPrimaryStandbyAreaName();
+    db.ref(`shop_status_today/${key}`).push({
+      shopName: String(namaToko).trim(),
+      area: area,
+      status: statusCode,
+      statusLabel: KENDALA_LABELS_MAP[statusCode] || statusCode,
+      note: note || '',
+      reportedAt: Date.now(),
+      time: getJamSekarang()
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function terapkanKendalaLangsung(kind, ref, statusCode, note) {
+  const lblFull = getKendalaDisplayText(statusCode, note);
+  if (kind === 'jastip_toko') {
+    const box = document.getElementById('jlok-' + ref);
+    if (!box) return;
+    const btn = document.getElementById('btnKendala_jlok_' + ref);
+    const pill = document.getElementById('pillKendala_jlok_' + ref);
+    if (statusCode) {
+      box.dataset.kendalaStatus = statusCode; box.dataset.kendalaNote = note || '';
+      box.classList.add('is-kendala');
+      if (btn) { btn.classList.add('active'); btn.innerText = `📌 Status Toko: ${lblFull} (Ubah)`; }
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.innerHTML = `<span>📌 <b>${escapeHtml(lblFull)}</b> — Harga &amp; Fee Rp 0 (Ongkir tetap dihitung)</span><button type="button" onclick="terapkanKendalaLangsung('jastip_toko', ${ref}, '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>`;
+      }
+      laporkanStatusTokoTutupKeServer(box.querySelector('.jNama')?.value || '', statusCode, note);
+    } else {
+      delete box.dataset.kendalaStatus; delete box.dataset.kendalaNote;
+      box.classList.remove('is-kendala');
+      if (btn) { btn.classList.remove('active'); btn.innerText = 'Klik di sini kalau toko tutup / tidak jualan / cancel'; }
+      if (pill) pill.classList.add('hidden');
+    }
+    recalcLokasi(ref); saveJastipState(); updateJastipChecklistProgress(false);
+  } else if (kind === 'jastip_prod') {
+    const card = ref && ref.closest ? ref.closest('.prodCardBox') : null;
+    if (!card) return;
+    const box = card.closest('.lokasiBox');
+    const lid = box ? parseInt(box.id.replace('jlok-', ''), 10) : 1;
+    const pill = card.querySelector('.prodKendalaPill');
+    const kBtn = card.querySelector('.btn-kendala-prod-sm');
+    if (statusCode) {
+      card.dataset.kendalaStatus = statusCode; card.dataset.kendalaNote = note || '';
+      card.classList.add('is-kendala');
+      if (kBtn) { kBtn.classList.add('active'); kBtn.innerText = '📌 ' + (KENDALA_LABELS_MAP[statusCode] || 'Kendala'); }
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.innerHTML = `<span>📌 <b>${escapeHtml(lblFull)}</b> — Harga &amp; Fee Rp 0</span><button type="button" onclick="resetKendalaProdukRow(this, ${lid})" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:2px 6px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>`;
+      }
+    } else {
+      resetKendalaProdukRow(kBtn || card, lid);
+      return;
+    }
+    recalcLokasi(lid); saveJastipState(); updateJastipChecklistProgress(false);
+  } else if (kind === 'ambil_loc') {
+    const box = document.getElementById('alok-' + ref);
+    if (!box) return;
+    const btn = document.getElementById('btnKendala_alok_' + ref);
+    const pill = document.getElementById('pillKendala_alok_' + ref);
+    if (statusCode) {
+      box.dataset.kendalaStatus = statusCode; box.dataset.kendalaNote = note || '';
+      box.classList.add('is-kendala');
+      if (btn) { btn.classList.add('active'); btn.innerText = `📌 Status: ${lblFull} (Ubah)`; }
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.innerHTML = `<span>📌 <b>${escapeHtml(lblFull)}</b> — Fee Ambil Rp 0 (Ongkir tetap dihitung)</span><button type="button" onclick="terapkanKendalaLangsung('ambil_loc', ${ref}, '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>`;
+      }
+      laporkanStatusTokoTutupKeServer(box.querySelector('.aNama')?.value || '', statusCode, note);
+    } else {
+      delete box.dataset.kendalaStatus; delete box.dataset.kendalaNote;
+      box.classList.remove('is-kendala');
+      if (btn) { btn.classList.remove('active'); btn.innerText = 'Klik di sini kalau lokasi tutup / barang tidak ada / cancel'; }
+      if (pill) pill.classList.add('hidden');
+    }
+    saveAmbilState(); updateBillLivePreview('ambil');
+  } else if (kind === 'custom') {
+    customKendalaState = statusCode ? { status: statusCode, label: lblFull, note: note || '' } : { status: '', label: '', note: '' };
+    const btn = document.getElementById('btnKendala_custom');
+    const pill = document.getElementById('pillKendala_custom');
+    if (statusCode) {
+      if (btn) { btn.classList.add('active'); btn.innerText = `📌 Status: ${lblFull} (Ubah)`; }
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.innerHTML = `<span>📌 <b>${escapeHtml(lblFull)}</b> — Fee Kesepakatan Rp 0 (Ongkir &amp; Admin tetap)</span><button type="button" onclick="terapkanKendalaLangsung('custom', 'main', '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>`;
+      }
+    } else {
+      if (btn) { btn.classList.remove('active'); btn.innerText = 'Klik di sini kalau lokasi tutup / tidak jadi / cancel pelanggan'; }
+      if (pill) pill.classList.add('hidden');
+    }
+    saveCustomState(); updateBillLivePreview('custom');
+  }
+}
+
+// 4. LABEL JASA TAMBAHAN SPESIFIK + TITIK LOKASI JASA TAMBAHAN DI STRUK
+const _v22OrigKumpulkanJasaTambahan = kumpulkanJasaTambahanText;
+kumpulkanJasaTambahanText = function(targetPage) {
+  const res = _v22OrigKumpulkanJasaTambahan(targetPage);
+  const summaryLines = [];
+  const extraLocLinks = [];
+  const container = document.getElementById(targetPage + 'ExtraServices');
+  if (container) {
+    container.querySelectorAll('.extra-block').forEach((block, idx) => {
+      const type = block.getAttribute('data-type');
+      const lnk = ekstrakLinkPertamaDariTeks(block.dataset.link || block.querySelector('.exLinkInput')?.value || '');
+      const pat = (block.querySelector('.exPatokan')?.value || '').trim();
+      if (type === 'ambil') {
+        const nm = block.querySelector('.exAmbilNama')?.value.trim() || `Ambil Tambahan ${idx + 1}`;
+        const fee = parseAngkaRp(block.querySelector('.exAmbilFee')?.value || '2000');
+        if (fee > 0) summaryLines.push(`Fee Ambil Pesanan (Jasa Tambahan) : Rp ${fee.toLocaleString('id-ID')}`);
+        if (lnk) extraLocLinks.push({ label: `Ambil Tambahan (${nm}${pat ? ' - ' + pat : ''})`, url: lnk });
+      } else if (type === 'ojek') {
+        const rute = block.querySelector('.exOjekRute')?.value.trim() || 'Ojek Tambahan';
+        const ong = parseAngkaRp(block.querySelector('.exOjekOngkir')?.value || '10000');
+        if (ong > 0) summaryLines.push(`Ojek Tambahan (Jasa Tambahan)     : Rp ${ong.toLocaleString('id-ID')}`);
+        if (lnk) extraLocLinks.push({ label: `Ojek Tambahan (${rute}${pat ? ' - ' + pat : ''})`, url: lnk });
+      } else if (type === 'custom') {
+        const desc = block.querySelector('.exCustomDesc')?.value.trim() || 'Custom Tambahan';
+        const fee = parseAngkaRp(block.querySelector('.exCustomFee')?.value || '0');
+        if (fee > 0) summaryLines.push(`Fee Custom (Jasa Tambahan)        : Rp ${fee.toLocaleString('id-ID')}`);
+        if (lnk) extraLocLinks.push({ label: `Custom Tambahan (${desc}${pat ? ' - ' + pat : ''})`, url: lnk });
+      } else if (type === 'jastip') {
+        const namaToko = block.querySelector('.exJastipNama')?.value.trim() || `Toko Tambahan ${idx + 1}`;
+        const brg = parseInt(block.dataset.totalBarang || '0', 10) || 0;
+        const fee = parseInt(block.dataset.totalFee || '0', 10) || 0;
+        if (brg + fee > 0) summaryLines.push(`Jastip Tambahan (${namaToko}) : Rp ${(brg + fee).toLocaleString('id-ID')}`);
+        if (lnk) extraLocLinks.push({ label: `Jastip Tambahan (${namaToko}${pat ? ' - ' + pat : ''})`, url: lnk });
+      }
+    });
+  }
+  res.extraSummaryLines = summaryLines.length > 0
+    ? '\n' + summaryLines.join('\n')
+    : (res.extraBiayaTotal > 0 ? `\nJasa Tambahan            : Rp ${res.extraBiayaTotal.toLocaleString('id-ID')}` : '');
+  res.extraLocationLinks = extraLocLinks;
+  return res;
+};
+
+// Include Extra Service locations cleanly before Lokasi Customer in Titik Lokasi Google Maps
+const _v22OrigKumpulkanDaftarLink = kumpulkanDaftarLinkLokasi;
+kumpulkanDaftarLinkLokasi = function(serviceKey) {
+  const base = _v22OrigKumpulkanDaftarLink(serviceKey);
+  const ex = kumpulkanJasaTambahanText(serviceKey);
+  if (!ex.extraLocationLinks || ex.extraLocationLinks.length === 0) return base;
+  if (base.length >= 1 && (serviceKey === 'jastip' || serviceKey === 'ambil')) {
+    return [...base.slice(0, -1), ...ex.extraLocationLinks, base[base.length - 1]];
+  }
+  return [...base, ...ex.extraLocationLinks];
+};
+
+// Upgrade live preview to respect Kendala status (Rp 0)
+updateBillLivePreview = function(serviceKey) {
+  const box = document.getElementById('livePreview_' + serviceKey);
+  if (!box) return;
+  try {
+    const jarak = parseAngkaKm(getInputJarakElByService(serviceKey)?.value || '1') || 1;
+    const ongkir = getOngkir(jarak);
+    const extra = typeof kumpulkanJasaTambahanText === 'function' ? kumpulkanJasaTambahanText(serviceKey) : { extraBiayaTotal: 0, extraFeeDriver: 0 };
+
+    let barang = 0, feeProd = 0, feeAmbil = 0, tungguMenit = 0, uangTunggu = 0, parkir = 0, sepakat = 0;
+    if (serviceKey === 'jastip') {
+      document.querySelectorAll('#jastipLokasi .lokasiBox').forEach(b => {
+        if (b.dataset.kendalaStatus) return;
+        b.querySelectorAll('.prodCardBox').forEach(r => {
+          if (r.dataset.kendalaStatus) return;
+          const q = parseAngkaRp(r.querySelector('.dJml')?.value);
+          const h = parseAngkaRp(r.querySelector('.dHarga')?.value);
+          const fv = parseInt(r.querySelector('.feeVal')?.getAttribute('data-fee') || '0', 10) || 0;
+          if (q > 0 && h > 0) { barang += (h * q); feeProd += fv; }
+        });
+      });
+      tungguMenit = parseAngkaRp(document.getElementById('jTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('jParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('jSepakat')?.value);
+    } else if (serviceKey === 'ojek') {
+      tungguMenit = parseAngkaRp(document.getElementById('oTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('oParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('oSepakat')?.value);
+    } else if (serviceKey === 'ambil') {
+      let aktifTitik = 0;
+      document.querySelectorAll('#ambilLokasi .lokasiBox').forEach(b => { if (!b.dataset.kendalaStatus) aktifTitik++; });
+      feeAmbil = aktifTitik * 2000;
+      tungguMenit = parseAngkaRp(document.getElementById('aTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('aParkir')?.value);
+      sepakat = parseAngkaRp(document.getElementById('aSepakat')?.value);
+    } else if (serviceKey === 'custom') {
+      tungguMenit = parseAngkaRp(document.getElementById('cTunggu')?.value);
+      uangTunggu = getTunggu(tungguMenit);
+      parkir = parseAngkaRp(document.getElementById('cParkir')?.value);
+      sepakat = customKendalaState.status ? 0 : parseAngkaRp(document.getElementById('cSepakat')?.value);
+    }
+
+    const grandTotal = barang + feeProd + feeAmbil + ongkir + uangTunggu + parkir + sepakat + (extra.extraBiayaTotal || 0) + 1000;
+    const estKotorDrv = ongkir + feeProd + feeAmbil + uangTunggu + sepakat + (extra.extraFeeDriver || 0);
+    const parts = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')}`];
+    if (barang > 0) parts.push(`Barang Rp ${barang.toLocaleString('id-ID')}`);
+    if (feeProd > 0) parts.push(`Fee Rp ${feeProd.toLocaleString('id-ID')}`);
+    if (feeAmbil > 0) parts.push(`Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}`);
+    if (uangTunggu > 0) parts.push(`Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}`);
+    if (parkir > 0) parts.push(`Parkir Rp ${parkir.toLocaleString('id-ID')}`);
+    if (sepakat > 0) parts.push(`Kesepakatan Rp ${sepakat.toLocaleString('id-ID')}`);
+    if ((extra.extraBiayaTotal || 0) > 0) parts.push(`Tambahan Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}`);
+    parts.push('Admin Rp 1.000');
+
+    box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span style="color:#a7f3d0; font-weight:800;">🧾 PREVIEW TOTAL BAYAR CUSTOMER:</span>
+        <b style="color:#fde047; font-size:14.5px;">Rp ${grandTotal.toLocaleString('id-ID')}</b>
+      </div>
+      <div style="font-size:10px; color:#d1fae5; margin-top:3px;">${parts.join(' + ')}</div>
+      <div style="font-size:10px; color:#6ee7b7; margin-top:3px; font-weight:800;">💼 Est. Pendapatan Kotor Driver: Rp ${estKotorDrv.toLocaleString('id-ID')}</div>`;
+  } catch (e) {}
+};
+
+// 5. OVERRIDE 4 FUNGSI BUAT BILL AGAR MENDUKUNG KENDALA (TOKO TUTUP / HABIS / CANCEL),
+//    ALLOW BILL MESKI SEMUA TUTUP (ONGKIR + ADMIN 1000), LABEL JASA TAMBAHAN SPESIFIK & LINK RUTE PASTI MUNCUL
+window._origBuatBillJastip = async function() {
+  if (!cekPraSyaratBuatBill('jastip')) return;
+  await pastikanSemuaShortLinkTerurai('jastip', false);
+  const st = routeStates.jastip, lokasiBoxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('jastip').length >= 2) await hitungRuteOtomatis('jastip');
+  let rincianItemText = "", ringkasanTeks = "", subtotalBarang = 0, totalFeeProduk = 0, feeItemCount = 0, hasAnyKendala = false;
+
+  lokasiBoxes.forEach((box, idx) => {
+    const lid = box.id.replace('jlok-', ''); recalcLokasi(lid);
+    const namaToko = (box.querySelector('.jNama')?.value || `Warung ${idx + 1}`).trim();
+    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : ' [LINK MAPS]';
+    const tokoKSt = box.dataset.kendalaStatus || '';
+    const tokoKNote = box.dataset.kendalaNote || '';
+    if (tokoKSt) {
+      hasAnyKendala = true;
+      const kLbl = getKendalaDisplayText(tokoKSt, tokoKNote).toUpperCase();
+      rincianItemText += (idx > 0 ? '\n' : '') + `LOKASI ${idx + 1}: ${namaToko.toUpperCase()}${srcTag}\n- [STATUS: ${kLbl} — Harga & Fee Rp 0, rute tetap terhitung]`;
+      ringkasanTeks += `• ${namaToko}: [${kLbl} — Rp 0]<br>`;
+      return;
+    }
+    rincianItemText += (idx > 0 ? '\n' : '') + `LOKASI ${idx + 1}: ${namaToko.toUpperCase()}${srcTag}`;
+    box.querySelectorAll('.prodCardBox').forEach(r => {
+      const nm = (r.querySelector('.dNama')?.value || '').trim() || 'Produk Jastip';
+      const pKSt = r.dataset.kendalaStatus || '';
+      const pKNote = r.dataset.kendalaNote || '';
+      if (pKSt) {
+        hasAnyKendala = true;
+        const pkLbl = getKendalaDisplayText(pKSt, pKNote).toUpperCase();
+        rincianItemText += `\n- ${nm} [${pkLbl} — Rp 0]`;
+        ringkasanTeks += `• ${namaToko}: ${nm} [${pkLbl} — Rp 0]<br>`;
+        return;
+      }
+      const q = parseAngkaRp(r.querySelector('.dJml')?.value), h = parseAngkaRp(r.querySelector('.dHarga')?.value);
+      const feeVal = parseInt(r.querySelector('.feeVal')?.getAttribute('data-fee') || '0', 10) || 0;
+      if (q > 0 && h > 0) {
+        subtotalBarang += (h * q); totalFeeProduk += feeVal; if (feeVal > 0) feeItemCount++;
+        rincianItemText += `\n- ${nm} (${q}x) : Rp ${(h * q).toLocaleString('id-ID')}\n  (Fee: ${formatFeeKVal(feeVal)})`;
+        ringkasanTeks += `• ${namaToko}: ${nm} (${q}x) - Rp ${(h * q).toLocaleString('id-ID')} [Fee: ${formatFeeKVal(feeVal)}]<br>`;
+      }
+    });
+  });
+
+  const extra = kumpulkanJasaTambahanText('jastip');
+  if (subtotalBarang <= 0 && !hasAnyKendala && (extra.extraBiayaTotal || 0) <= 0) {
+    alert("⚠️ Masukkan minimal 1 barang dengan jumlah & harga > Rp 0 (atau tandai status Toko Tutup / Habis / Cancel jika tidak jadi beli).");
+    return;
+  }
+
+  const infoJarak = ambilInfoJarakDanShortcut('jastip'), { jarak, isManualKm, shortcutInfo, routeMeta } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('jastip'), ongkir = getOngkir(jarak);
+  const tungguMenit = parseAngkaRp(document.getElementById('jTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const parkir = parseAngkaRp(document.getElementById('jParkir')?.value), sepakat = parseAngkaRp(document.getElementById('jSepakat')?.value);
+  const totalFeeComponents = feeItemCount + (uangTunggu > 0 ? 1 : 0) + (sepakat > 0 ? 1 : 0) + extra.extraFeeCount;
+  const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
+  const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
+
+  driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
+  driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
+
+  const grandTotal = subtotalBarang + totalFeeProduk + ongkir + uangTunggu + parkir + sepakat + extra.extraBiayaTotal + 1000;
+  const incThisOrder = ongkir + totalFeeProduk + sepakat + uangTunggu + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  accumulatedDriverIncome += incThisOrder;
+
+  const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'J', driverData.k, driverData.a, driverData.f, driverData.t);
+  const biayaText = `\n----------------------------------------\nSubtotal Belanja Barang  : Rp ${subtotalBarang.toLocaleString('id-ID')}\nTotal Fee Produk         : Rp ${totalFeeProduk.toLocaleString('id-ID')} (${formatFeeKVal(totalFeeProduk)})\nOngkos Kirim (${jarak} km)${buatTagOngkirBill(infoJarak)} : Rp ${ongkir.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${tungguMenit} Menit)  : ${uangTunggu > 0 ? 'Rp ' + uangTunggu.toLocaleString('id-ID') : '-'}\nFee Kesepakatan          : ${sepakat > 0 ? 'Rp ' + sepakat.toLocaleString('id-ID') : '-'}${extra.extraSummaryLines || ''}\nBiaya Admin              : Rp 1.000`;
+
+  const finalBillText = buildReceiptPlainText("JASTIP / BELANJA", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP: false, keterangan: '', isManualKm, locationLinks });
+  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isManualKm ? ' Manual' : ''})`, totalFeeProduk > 0 ? `Fee Produk Rp ${totalFeeProduk.toLocaleString('id-ID')}` : '', uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+
+  activeBillServiceSource = 'jastip';
+  lastGeneratedBillMeta = { service: "JASTIP", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
+  catatKontribusiOrderBulanan(myNrp);
+  catatKeBukuKas("🛍️ JASTIP", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('JASTIP', rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP: false, keterangan: '', locationLinks });
+  syncDriverToFormAndStorage(); updateFinancialDashboard();
+  tampilkanBill(finalBillText, "STRUK JASTIP", { appliedF: fTambahan, modalBelanja: subtotalBarang + (extra.extraBarangTotal || 0), parkir, netIncome, akumulasiT: driverData.t });
+};
+
+window._origBuatBillOjek = async function() {
+  if (!cekPraSyaratBuatBill('ojek')) return;
+  await pastikanSemuaShortLinkTerurai('ojek', false);
+  const st = routeStates.ojek;
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('ojek').length >= 2) await hitungRuteOtomatis('ojek');
+  const infoJarak = ambilInfoJarakDanShortcut('ojek'), { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ojek'), ongkir = getOngkir(jarak);
+  const tungguMenit = parseAngkaRp(document.getElementById('oTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const parkir = parseAngkaRp(document.getElementById('oParkir')?.value), sepakat = parseAngkaRp(document.getElementById('oSepakat')?.value);
+  const extra = kumpulkanJasaTambahanText('ojek');
+  const totalFeeComponents = (uangTunggu > 0 ? 1 : 0) + (sepakat > 0 ? 1 : 0) + extra.extraFeeCount;
+  const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
+  const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
+
+  driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
+  driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
+
+  const grandTotal = ongkir + uangTunggu + parkir + sepakat + extra.extraBiayaTotal + 1000;
+  const incThisOrder = ongkir + uangTunggu + sepakat + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  accumulatedDriverIncome += incThisOrder;
+  const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'O', driverData.k, driverData.a, driverData.f, driverData.t);
+  const kmTag = buatTagOngkirBill(infoJarak);
+  const rincianItemText = `LAYANAN OJEK PANGGILAN${isPP ? ' (PULANG-PERGI / PP)' : ''}\n- Jarak Tempuh : ${jarak} km${kmTag}\n- Tarif Ojek   : Rp ${ongkir.toLocaleString('id-ID')}`;
+  const biayaText = `\n----------------------------------------\nTarif Ojek (${jarak} km)${kmTag} : Rp ${ongkir.toLocaleString('id-ID')}${uangTunggu > 0 ? `\nUang Tunggu (${tungguMenit} Menit)  : Rp ${uangTunggu.toLocaleString('id-ID')}` : ''}${parkir > 0 ? `\nBiaya Parkir             : Rp ${parkir.toLocaleString('id-ID')}` : ''}${sepakat > 0 ? `\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}` : ''}${extra.extraSummaryLines || ''}\nBiaya Admin              : Rp 1.000`;
+
+  const finalBillText = buildReceiptPlainText(isPP ? "OJEK PANGGILAN (PP)" : "OJEK PANGGILAN", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP, keterangan, isManualKm, locationLinks });
+  const sumberStr = [`Tarif Ojek Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+
+  activeBillServiceSource = 'ojek';
+  lastGeneratedBillMeta = { service: "OJEK", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
+  catatKontribusiOrderBulanan(myNrp);
+  catatKeBukuKas("🏍️ OJEK", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek ${jarak} km${isPP ? ' (PP)' : ''} - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  syncDriverToFormAndStorage(); updateFinancialDashboard();
+  tampilkanBill(finalBillText, "STRUK OJEK", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+};
+
+window._origBuatBillAmbil = async function() {
+  if (!cekPraSyaratBuatBill('ambil')) return;
+  await pastikanSemuaShortLinkTerurai('ambil', false);
+  const st = routeStates.ambil, boxes = document.querySelectorAll('#ambilLokasi .lokasiBox');
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('ambil').length >= 2) await hitungRuteOtomatis('ambil');
+  let rincianItemText = "", ringkasanTeks = "", jumlahTitikAktif = 0;
+
+  boxes.forEach((box, idx) => {
+    const ket = (box.querySelector('.aNama')?.value || `Lokasi Pengambilan ${idx + 1}`).trim();
+    const srcTag = box.dataset.src ? ` [${box.dataset.src}]` : ' [LINK MAPS]';
+    const kSt = box.dataset.kendalaStatus || '';
+    const kNote = box.dataset.kendalaNote || '';
+    if (kSt) {
+      const kLbl = getKendalaDisplayText(kSt, kNote).toUpperCase();
+      rincianItemText += (idx > 0 ? '\n' : '') + `- Ambil ${idx + 1}: ${ket}${srcTag} [STATUS: ${kLbl} — Fee Rp 0, rute tetap terhitung]`;
+      ringkasanTeks += `• Ambil ${idx + 1}: ${ket} [${kLbl} — Rp 0]<br>`;
+    } else {
+      jumlahTitikAktif++;
+      rincianItemText += (idx > 0 ? '\n' : '') + `- Ambil ${idx + 1}: ${ket}${srcTag} (Fee Rp 2.000)`;
+      ringkasanTeks += `• Ambil ${idx + 1}: ${ket} (Fee Rp 2.000)<br>`;
+    }
+  });
+  const feeAmbil = jumlahTitikAktif * 2000;
+
+  const infoJarak = ambilInfoJarakDanShortcut('ambil'), { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('ambil'), ongkir = getOngkir(jarak);
+  const tungguMenit = parseAngkaRp(document.getElementById('aTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const parkir = parseAngkaRp(document.getElementById('aParkir')?.value), sepakat = parseAngkaRp(document.getElementById('aSepakat')?.value);
+  const extra = kumpulkanJasaTambahanText('ambil');
+  const totalFeeComponents = jumlahTitikAktif + (uangTunggu > 0 ? 1 : 0) + (sepakat > 0 ? 1 : 0) + extra.extraFeeCount;
+  const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
+  const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
+
+  driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
+  driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
+
+  const grandTotal = feeAmbil + ongkir + uangTunggu + parkir + sepakat + extra.extraBiayaTotal + 1000;
+  const incThisOrder = ongkir + feeAmbil + uangTunggu + sepakat + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  accumulatedDriverIncome += incThisOrder;
+  const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'A', driverData.k, driverData.a, driverData.f, driverData.t);
+  const biayaText = `\n----------------------------------------\nFee Ambil (${jumlahTitikAktif} Titik)        : Rp ${feeAmbil.toLocaleString('id-ID')}\nOngkos Kirim (${jarak} km)${buatTagOngkirBill(infoJarak)} : Rp ${ongkir.toLocaleString('id-ID')}${uangTunggu > 0 ? `\nUang Tunggu (${tungguMenit} Menit)  : Rp ${uangTunggu.toLocaleString('id-ID')}` : ''}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}${sepakat > 0 ? `\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}` : ''}${extra.extraSummaryLines || ''}\nBiaya Admin              : Rp 1.000`;
+
+  const finalBillText = buildReceiptPlainText(isPP ? "AMBIL PESANAN (PP)" : "AMBIL PESANAN (LUNAS)", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP, keterangan, isManualKm, locationLinks });
+  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, feeAmbil > 0 ? `Fee Ambil Rp ${feeAmbil.toLocaleString('id-ID')}` : '', uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+
+  activeBillServiceSource = 'ambil';
+  lastGeneratedBillMeta = { service: "AMBIL PESANAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
+  catatKontribusiOrderBulanan(myNrp);
+  catatKeBukuKas("📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  syncDriverToFormAndStorage(); updateFinancialDashboard();
+  tampilkanBill(finalBillText, "STRUK AMBIL", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+};
+
+window._origBuatBillCustom = async function() {
+  if (!cekPraSyaratBuatBill('custom')) return;
+  await pastikanSemuaShortLinkTerurai('custom', false);
+  const st = routeStates.custom;
+  if (!st.manualKm && !st.lastRouteMeta && kumpulkanWaypointsService('custom').length >= 2) await hitungRuteOtomatis('custom');
+  const deskripsi = (document.getElementById('cDeskripsi')?.value || '').trim() || 'Tugas Khusus NEXT LEVEL';
+  const infoJarak = ambilInfoJarakDanShortcut('custom'), { jarak, isPP, isManualKm, shortcutInfo, routeMeta, keterangan } = infoJarak;
+  const locationLinks = kumpulkanDaftarLinkLokasi('custom'), ongkir = getOngkir(jarak);
+  const hasK = !!customKendalaState.status;
+  const sepakat = hasK ? 0 : parseAngkaRp(document.getElementById('cSepakat')?.value);
+  const parkir = parseAngkaRp(document.getElementById('cParkir')?.value);
+  const tungguMenit = parseAngkaRp(document.getElementById('cTunggu')?.value), uangTunggu = getTunggu(tungguMenit);
+  const extra = kumpulkanJasaTambahanText('custom'), totalFeeComponents = (sepakat > 0 ? 1 : 0) + (uangTunggu > 0 ? 1 : 0) + extra.extraFeeCount;
+  const myNrp = localStorage.getItem('nl_driver_nrp'), leadSt = hitungStatusLeadDriver(myNrp);
+  const fTambahan = (leadSt.isLead && leadSt.exemptF) ? 0 : hitungKonversiF(totalFeeComponents);
+
+  driverData.lot = (parseInt(driverData.lot) || 0) + 1; driverData.k = (parseInt(driverData.k) || 0) + 2000; driverData.a = (parseInt(driverData.a) || 0) + 1000;
+  driverData.f = (leadSt.isLead && leadSt.exemptF) ? 0 : ((parseInt(driverData.f) || 0) + fTambahan); driverData.t = driverData.k + driverData.a + driverData.f;
+
+  const grandTotal = ongkir + sepakat + parkir + uangTunggu + extra.extraBiayaTotal + 1000, incThisOrder = ongkir + sepakat + uangTunggu + extra.extraFeeDriver, netIncome = Math.max(0, incThisOrder - 2000 - fTambahan);
+  accumulatedDriverIncome += incThisOrder;
+  const lotCode = formatKodeLotDriver(getTodayDDMMYY(), driverData.lot, 'C', driverData.k, driverData.a, driverData.f, driverData.t);
+  const kendalaLine = hasK ? `\n- [STATUS: ${customKendalaState.label.toUpperCase()} — Fee Kesepakatan Rp 0, rute tetap terhitung]` : '';
+  const rincianItemText = `TUGAS KHUSUS / CUSTOM${isPP ? ' (PULANG-PERGI / PP)' : ''}:\n- ${deskripsi}${kendalaLine}`;
+  const biayaText = `\n----------------------------------------\nOngkos Kirim (${jarak} km)${buatTagOngkirBill(infoJarak)} : Rp ${ongkir.toLocaleString('id-ID')}\nFee Kesepakatan          : Rp ${sepakat.toLocaleString('id-ID')}\nBiaya Parkir             : ${parkir > 0 ? 'Rp ' + parkir.toLocaleString('id-ID') : '-'}\nUang Tunggu (${tungguMenit} Menit)  : ${uangTunggu > 0 ? 'Rp ' + uangTunggu.toLocaleString('id-ID') : '-'}${extra.extraSummaryLines || ''}\nBiaya Admin              : Rp 1.000`;
+
+  const finalBillText = buildReceiptPlainText(isPP ? "ORDERAN CUSTOM (PP)" : "ORDERAN CUSTOM / KHUSUS", lotCode, rincianItemText + (extra.text || '') + biayaText, grandTotal.toLocaleString('id-ID'), currentPaymentMethod, routeMeta, shortcutInfo, { isPP, keterangan, isManualKm, locationLinks });
+  const sumberStr = [`Ongkir Rp ${ongkir.toLocaleString('id-ID')} (${jarak} km${isPP ? ' PP' : ''}${isManualKm ? ' Manual' : ''})`, sepakat > 0 ? `Sepakat Rp ${sepakat.toLocaleString('id-ID')}` : '', uangTunggu > 0 ? `Tunggu Rp ${uangTunggu.toLocaleString('id-ID')}` : '', extra.extraFeeDriver > 0 ? `Ekstra Rp ${extra.extraFeeDriver.toLocaleString('id-ID')}` : ''].filter(Boolean).join(' + ');
+
+  activeBillServiceSource = 'custom';
+  lastGeneratedBillMeta = { service: "CUSTOM KHUSUS", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
+  catatKontribusiOrderBulanan(myNrp);
+  catatKeBukuKas("⭐ CUSTOM KHUSUS", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
+  hitungKomponenDanSimpanBillAwal('CUSTOM KHUSUS', rincianItemText, `• Custom: ${deskripsi}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  syncDriverToFormAndStorage(); updateFinancialDashboard();
+  tampilkanBill(finalBillText, "STRUK CUSTOM", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+};
+
+// 6. AUTO-KOSONG FORM TOTAL SETELAH BILL SAH TERSIMPAN KE FIREBASE (TANPA PERLU TOMBOL TUTUP BILL!)
+const _v22OrigResetFormSvc = resetFormService;
+resetFormService = function(serviceKey) {
+  _v22OrigResetFormSvc(serviceKey);
+  if (serviceKey === 'ambil') {
+    ['aTunggu', 'aSepakat'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+  } else if (serviceKey === 'ojek') {
+    ['oTunggu', 'oParkir', 'oSepakat'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+  } else if (serviceKey === 'custom') {
+    ['cTunggu', 'cParkir'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+    const cSep = document.getElementById('cSepakat'); if (cSep) cSep.value = '15000';
+    const cDesc = document.getElementById('cDeskripsi'); if (cDesc) cDesc.value = '';
+    const cPat = document.getElementById('cPatokanDest'); if (cPat) cPat.value = '';
+    terapkanKendalaLangsung('custom', 'main', '', '');
+  } else if (serviceKey === 'jastip') {
+    updateJastipChecklistProgress(false);
+  }
+  perbaruiLabelTitikService(serviceKey);
+  renderBoxRingkasanRute(serviceKey);
+  updateBillLivePreview(serviceKey);
+};
+
+// Hook simpanBillV2KeFirebaseDenganKunci so once Firebase save succeeds, form resets automatically!
+const _v22OrigSimpanBillV2 = simpanBillV2KeFirebaseDenganKunci;
+simpanBillV2KeFirebaseDenganKunci = async function(billRecord) {
+  const ok = await _v22OrigSimpanBillV2(billRecord);
+  if (ok && activeBillServiceSource) {
+    const svcToClear = activeBillServiceSource;
+    setTimeout(() => {
+      resetFormService(svcToClear);
+      showToastMessage("✨ Form otomatis dikosongkan & siap untuk pesanan berikutnya!");
+    }, 350);
+  }
+  return ok;
+};
+
+// Clear activeOpenBill when order is marked selesai in chat room
+const _v22OrigSelesaiChat = selesaikanOrderDariChat;
+selesaikanOrderDariChat = function() {
+  _v22OrigSelesaiChat();
+  if (activeChatOrder && activeChatOrder.status === 'selesai') {
+    activeOpenBill = null;
+    simpanActiveOpenBill();
+  }
+};
+
+// 7. POP-UP KONFIRMASI LENGKAP SEBELUM BUAT BILL (SEMUA 4 JASA: MAPS + PRODUK + JUMLAH + HARGA + FEE + PERINGATAN LUPA HARGA!)
+bukaModalConfirmMapsSebelumBill = async function(serviceKey, onConfirmFn) {
+  const listEl = document.getElementById('confirmMapsPointsList');
+  const sumEl = document.getElementById('confirmMapsSummaryBox');
+  const warnEl = document.getElementById('confirmMapsFarWarn');
+  if (!listEl || !sumEl) { onConfirmFn(); return; }
+
+  showToastMessage("⏳ Memeriksa titik Maps & rincian bill...");
+  await pastikanSemuaShortLinkTerurai(serviceKey, false);
+
+  const st = routeStates[serviceKey] || {};
+  const infoJarak = ambilInfoJarakDanShortcut(serviceKey);
+  const jarak = infoJarak.jarak || 1;
+  const ongkir = getOngkir(jarak);
+  const extra = kumpulkanJasaTambahanText(serviceKey);
+
+  let htmlBlocks = '';
+  const warnings = [];
+
+  if (serviceKey === 'jastip') {
+    const boxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
+    let subBrg = 0, subFee = 0, zeroPriceNames = [], uncheckedCnt = 0;
+
+    boxes.forEach((box, idx) => {
+      const lid = box.id.replace('jlok-', ''); recalcLokasi(lid);
+      const nm = (box.querySelector('.jNama')?.value || `Toko ${idx + 1}`).trim();
+      const lnk = getLinkLokasiDariBox(box, 'linkInput_jastip_loc_' + lid);
+      const kSt = box.dataset.kendalaStatus || '';
+      const kLbl = getKendalaDisplayText(kSt, box.dataset.kendalaNote || '');
+
+      let prodsHtml = '';
+      if (kSt) {
+        prodsHtml = `<div style="margin-top:4px; color:#92400e; background:#fef3c7; border-radius:6px; padding:4px 7px; font-weight:800;">📌 ${escapeHtml(kLbl)} — Harga &amp; Fee Rp 0</div>`;
+      } else {
+        box.querySelectorAll('.prodCardBox').forEach(r => {
+          const pNm = (r.querySelector('.dNama')?.value || '').trim();
+          const q = parseAngkaRp(r.querySelector('.dJml')?.value);
+          const h = parseAngkaRp(r.querySelector('.dHarga')?.value);
+          const fv = parseInt(r.querySelector('.feeVal')?.getAttribute('data-fee') || '0', 10) || 0;
+          const pkSt = r.dataset.kendalaStatus || '';
+          const isChk = r.dataset.checked === '1';
+
+          if (pkSt) {
+            prodsHtml += `<div style="font-size:10.5px; color:#92400e; margin-top:3px;">• ${escapeHtml(pNm || 'Produk')} — <b>${escapeHtml(getKendalaDisplayText(pkSt, r.dataset.kendalaNote || ''))} (Rp 0)</b></div>`;
+          } else {
+            if (pNm && h <= 0) {
+              zeroPriceNames.push(`${nm}: "${pNm}"`);
+              prodsHtml += `<div style="font-size:10.5px; color:#b91c1c; background:#fef2f2; border:1px solid #fca5a5; border-radius:6px; padding:3px 6px; margin-top:3px; font-weight:800;">❌ ${escapeHtml(pNm)} (${q}x) — HARGA MASIH Rp 0! (Belum diisi)</div>`;
+            } else if (q > 0 && h > 0) {
+              subBrg += (q * h); subFee += fv;
+              if (!isChk) uncheckedCnt++;
+              prodsHtml += `<div style="font-size:10.5px; color:#1e293b; margin-top:3px;">${isChk ? '✅' : '⬜'} <b>${escapeHtml(pNm || 'Produk')}</b> (${q}x @ Rp ${h.toLocaleString('id-ID')}) = <b>Rp ${(q * h).toLocaleString('id-ID')}</b> <span style="color:#059669;">(Fee: ${formatFeeKVal(fv)})</span></div>`;
+            }
+          }
+        });
+      }
+
+      htmlBlocks += `<div class="p-2" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; font-size:11px;">
+        <div class="flex justify-between items-center gap-2">
+          <b style="color:#0f172a;">🏪 Lokasi ${idx + 1}: ${escapeHtml(nm)}</b>
+          ${lnk ? `<a href="${escapeHtml(lnk)}" target="_blank" style="background:#0284c7; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none; white-space:nowrap;">Buka Maps</a>` : `<span style="color:#dc2626; font-weight:800;">Link Kosong!</span>`}
+        </div>
+        ${prodsHtml}
+      </div>`;
+    });
+
+    const destLink = document.getElementById('linkInput_jastip_dest')?.value.trim() || st.destLink || '';
+    htmlBlocks += `<div class="p-2" style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; font-size:11px;">
+      <div class="flex justify-between items-center gap-2">
+        <b style="color:#065f46;">🏠 Lokasi Customer (Tujuan Antar)</b>
+        ${destLink ? `<a href="${escapeHtml(destLink)}" target="_blank" style="background:#16a34a; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none; white-space:nowrap;">Buka Maps</a>` : `<span style="color:#dc2626; font-weight:800;">Link Kosong!</span>`}
+      </div>
+    </div>`;
+
+    const tM = parseAngkaRp(document.getElementById('jTunggu')?.value), uT = getTunggu(tM);
+    const prk = parseAngkaRp(document.getElementById('jParkir')?.value), spk = parseAngkaRp(document.getElementById('jSepakat')?.value);
+    const gt = subBrg + subFee + ongkir + uT + prk + spk + (extra.extraBiayaTotal || 0) + 1000;
+
+    sumEl.innerHTML = `
+      <div><b>Jarak:</b> ${jarak} km (${infoJarak.isManualKm ? 'Manual' : 'Auto'}) • <b>Ongkir:</b> Rp ${ongkir.toLocaleString('id-ID')}</div>
+      <div><b>Barang:</b> Rp ${subBrg.toLocaleString('id-ID')} • <b>Fee Produk:</b> Rp ${subFee.toLocaleString('id-ID')} • <b>Admin:</b> Rp 1.000</div>
+      ${uT > 0 || prk > 0 || spk > 0 ? `<div>${uT > 0 ? `Tunggu: Rp ${uT.toLocaleString('id-ID')} • ` : ''}${prk > 0 ? `Parkir: Rp ${prk.toLocaleString('id-ID')} • ` : ''}${spk > 0 ? `Sepakat: Rp ${spk.toLocaleString('id-ID')}` : ''}</div>` : ''}
+      ${extra.extraBiayaTotal > 0 ? `<div><b>Tambahan:</b> Rp ${extra.extraBiayaTotal.toLocaleString('id-ID')}</div>` : ''}
+      <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #86efac; font-size:13px; font-weight:900; color:#064e3b;">TOTAL BAYAR: Rp ${gt.toLocaleString('id-ID')}</div>
+      <div style="font-size:10px; color:#334155; margin-top:2px;">🏦 Rek: ${escapeHtml(driverData.bank || '-')} ${escapeHtml(driverData.rek || '-')} a/n ${escapeHtml(driverData.an || '-')}</div>`;
+
+    if (zeroPriceNames.length > 0) warnings.push(`❌ ADA PRODUK BELUM DIISI HARGANYA (Rp 0): ${zeroPriceNames.join(', ')}. Klik "Perbaiki Dulu" untuk mengisi harganya agar tidak terlewat di struk!`);
+    if (uncheckedCnt > 0) warnings.push(`⬜ Masih ada ${uncheckedCnt} produk belum diceklis. Pastikan semua barang sudah masuk kantong.`);
+  } else if (serviceKey === 'ambil') {
+    let aktifTitik = 0;
+    document.querySelectorAll('#ambilLokasi .lokasiBox').forEach((box, idx) => {
+      const lid = box.id.replace('alok-', '');
+      const nm = (box.querySelector('.aNama')?.value || `Lokasi Ambil ${idx + 1}`).trim();
+      const lnk = getLinkLokasiDariBox(box, 'linkInput_ambil_loc_' + lid);
+      const kSt = box.dataset.kendalaStatus || '';
+      if (!kSt) aktifTitik++;
+      htmlBlocks += `<div class="p-2" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; font-size:11px;">
+        <div class="flex justify-between items-center gap-2">
+          <b style="color:#0f172a;">📦 Ambil ${idx + 1}: ${escapeHtml(nm)}</b>
+          ${lnk ? `<a href="${escapeHtml(lnk)}" target="_blank" style="background:#0284c7; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none;">Buka Maps</a>` : `<span style="color:#dc2626;">Kosong!</span>`}
+        </div>
+        <div style="font-size:10.5px; color:${kSt ? '#92400e' : '#059669'}; margin-top:3px; font-weight:700;">${kSt ? '📌 ' + escapeHtml(getKendalaDisplayText(kSt, box.dataset.kendalaNote || '')) + ' (Fee Rp 0)' : '✅ Fee Ambil: Rp 2.000'}</div>
+      </div>`;
+    });
+    const destLink = document.getElementById('linkInput_ambil_dest')?.value.trim() || st.destLink || '';
+    htmlBlocks += `<div class="p-2" style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; font-size:11px;"><div class="flex justify-between items-center gap-2"><b>🏠 Lokasi Customer</b>${destLink ? `<a href="${escapeHtml(destLink)}" target="_blank" style="background:#16a34a; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none;">Buka Maps</a>` : `<span style="color:#dc2626;">Kosong!</span>`}</div></div>`;
+    const feeAmbil = aktifTitik * 2000, tM = parseAngkaRp(document.getElementById('aTunggu')?.value), uT = getTunggu(tM), prk = parseAngkaRp(document.getElementById('aParkir')?.value), spk = parseAngkaRp(document.getElementById('aSepakat')?.value);
+    const gt = feeAmbil + ongkir + uT + prk + spk + (extra.extraBiayaTotal || 0) + 1000;
+    sumEl.innerHTML = `<div><b>Jarak:</b> ${jarak} km ${infoJarak.isPP ? '(PP 2x)' : ''} • <b>Ongkir:</b> Rp ${ongkir.toLocaleString('id-ID')}</div>
+      <div><b>Fee Ambil (${aktifTitik} titik):</b> Rp ${feeAmbil.toLocaleString('id-ID')} • <b>Admin:</b> Rp 1.000</div>
+      <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #86efac; font-size:13px; font-weight:900; color:#064e3b;">TOTAL BAYAR: Rp ${gt.toLocaleString('id-ID')}</div>`;
+  } else {
+    const pLink = document.getElementById('linkInput_' + serviceKey + '_pickup')?.value.trim() || st.pickupLink || '';
+    const dLink = document.getElementById('linkInput_' + serviceKey + '_dest')?.value.trim() || st.destLink || '';
+    htmlBlocks += `<div class="p-2" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; font-size:11px;"><div class="flex justify-between items-center gap-2"><b>📍 Titik Jemput / Awal</b>${pLink ? `<a href="${escapeHtml(pLink)}" target="_blank" style="background:#0284c7; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none;">Buka Maps</a>` : `<span style="color:#dc2626;">Kosong!</span>`}</div></div>`;
+    htmlBlocks += `<div class="p-2" style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; font-size:11px;"><div class="flex justify-between items-center gap-2"><b>🏁 Lokasi Tujuan</b>${dLink ? `<a href="${escapeHtml(dLink)}" target="_blank" style="background:#16a34a; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none;">Buka Maps</a>` : `<span style="color:#dc2626;">Kosong!</span>`}</div></div>`;
+    if (serviceKey === 'custom') {
+      const desc = (document.getElementById('cDeskripsi')?.value || '').trim() || '-';
+      htmlBlocks += `<div class="p-2" style="background:#faf5ff; border:1px solid #c4b5fd; border-radius:9px; font-size:11px;"><b>⭐ Tugas:</b> ${escapeHtml(desc)}${customKendalaState.status ? `<div style="color:#92400e; font-weight:800; margin-top:3px;">📌 ${escapeHtml(customKendalaState.label)} (Fee Rp 0)</div>` : ''}</div>`;
+    }
+    const pfx = serviceKey === 'ojek' ? 'o' : 'c';
+    const tM = parseAngkaRp(document.getElementById(pfx + 'Tunggu')?.value), uT = getTunggu(tM), prk = parseAngkaRp(document.getElementById(pfx + 'Parkir')?.value);
+    const spk = (serviceKey === 'custom' && customKendalaState.status) ? 0 : parseAngkaRp(document.getElementById(pfx + 'Sepakat')?.value);
+    const gt = ongkir + uT + prk + spk + (extra.extraBiayaTotal || 0) + 1000;
+    sumEl.innerHTML = `<div><b>Jarak:</b> ${jarak} km ${infoJarak.isPP ? '(PP 2x)' : ''} • <b>Ongkir:</b> Rp ${ongkir.toLocaleString('id-ID')}</div>
+      <div>${spk > 0 ? `<b>Fee Kesepakatan:</b> Rp ${spk.toLocaleString('id-ID')} • ` : ''}<b>Admin:</b> Rp 1.000</div>
+      <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #86efac; font-size:13px; font-weight:900; color:#064e3b;">TOTAL BAYAR: Rp ${gt.toLocaleString('id-ID')}</div>`;
+  }
+
+  if (infoJarak.routeMeta && infoJarak.routeMeta.mapsUrl) {
+    htmlBlocks += `<a href="${escapeHtml(infoJarak.routeMeta.mapsUrl)}" target="_blank" style="display:block; text-align:center; background:#0f172a; color:#fde047; padding:7px; border-radius:8px; font-size:11px; font-weight:900; text-decoration:none;">🧭 Cek Link Rute Google Maps (Akan Tercetak di Bill) ➔</a>`;
+  } else {
+    warnings.push('ℹ️ Link Rute Google Maps belum terbentuk karena ada link lokasi yang koordinatnya belum terbaca. Anda bisa cek ulang linknya atau tetap lanjut buat bill.');
+  }
+  if (jarak >= 15) warnings.push(`📏 Jarak terdeteksi cukup jauh (${jarak} km). Pastikan semua titik Maps sudah akurat.`);
+
+  listEl.innerHTML = htmlBlocks;
+  if (warnEl) {
+    if (warnings.length > 0) {
+      warnEl.innerHTML = warnings.join('<br><br>');
+      warnEl.classList.remove('hidden');
+    } else {
+      warnEl.classList.add('hidden');
+    }
+  }
+
+  pendingConfirmBillAction = onConfirmFn;
+  document.getElementById('modalConfirmMapsBeforeBill')?.classList.add('open');
+};
+
+// 8. BANK MENU WARUNG (BERBAGI ANTAR-DRIVER) + PENGINGAT HANTU NELA SAAT KIRIM FOTO DI CHAT
+function mulaiDengarkanBankMenuDrv() {
+  db.ref(BANK_MENU_NODE).on('value', (snap) => {
+    const val = snap.val() || {};
+    bankMenuAllList = Object.keys(val)
+      .map(k => ({ id: k, ...val[k] }))
+      .filter(x => x && x.imageData)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (document.getElementById('modalBankMenuDrv')?.classList.contains('open')) {
+      renderDaftarBankMenuDrv();
+    }
+  });
+}
+
+function bukaModalBankMenuDrv() {
+  tutupPanelChatBawahDriver();
+  renderDaftarBankMenuDrv();
+  document.getElementById('modalBankMenuDrv')?.classList.add('open');
+}
+function tutupModalBankMenuDrv() {
+  document.getElementById('modalBankMenuDrv')?.classList.remove('open');
+}
+
+function pilihFilterKecBankMenuDrv(kec) {
+  activeBankMenuKecFilter = kec;
+  renderDaftarBankMenuDrv();
+}
+
+function renderDaftarBankMenuDrv() {
+  const chipsEl = document.getElementById('bankMenuKecChips');
+  const box = document.getElementById('bankMenuListContainer');
+  if (!box) return;
+
+  const kecSet = new Set(['SEMUA', 'Batujajar', 'Padalarang', 'Cihampelas', 'Cimahi', 'Bandung', 'Margaasih', 'Cililin', 'Lembang']);
+  bankMenuAllList.forEach(m => { if (m.kecamatan) kecSet.add(formatAreaDisplay(m.kecamatan)); });
+
+  if (chipsEl) {
+    chipsEl.innerHTML = Array.from(kecSet).map(k => {
+      const act = activeBankMenuKecFilter.toLowerCase() === k.toLowerCase();
+      return `<button type="button" class="area-chip-other ${act ? 'active' : ''}" onclick="pilihFilterKecBankMenuDrv('${escapeHtml(k).replace(/'/g, "\\'")}')">${k === 'SEMUA' ? '🌐 Semua' : '📍 ' + escapeHtml(k)}</button>`;
+    }).join('');
+  }
+
+  const q = (document.getElementById('bankMenuSearchInp')?.value || '').trim().toLowerCase();
+  const filtered = bankMenuAllList.filter(m => {
+    if (activeBankMenuKecFilter !== 'SEMUA' && normalizeKeyword(m.kecamatan) !== normalizeKeyword(activeBankMenuKecFilter)) return false;
+    if (q && !`${m.warungName || ''} ${m.kecamatan || ''} ${m.category || ''} ${m.note || ''}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    box.innerHTML = `<div class="text-center p-4" style="font-size:11.5px; color:#64748b; background:#f8fafc; border-radius:12px;">Belum ada foto menu warung di area ini.<br>Ketuk tombol hijau <b>➕ Foto</b> di kanan atas atau <b>💾 Simpan ke Bank Menu</b> setelah kirim foto di chat!</div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="bank-menu-grid">` + filtered.map(m => {
+    const dt = m.createdAt ? new Date(m.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+    return `<div class="bank-menu-card">
+      <img src="${m.imageData}" alt="${escapeHtml(m.warungName || 'Menu')}" onclick="bukaFullImage(this.src)">
+      <div class="bank-menu-meta">
+        <div>
+          <div style="font-size:11.5px; font-weight:900; color:#0f172a; line-height:1.25;">${escapeHtml(m.warungName || 'Warung')}</div>
+          <div style="font-size:9.8px; color:#475569; margin-top:2px;">📍 ${escapeHtml(m.kecamatan || '-')} • ${escapeHtml(m.category || 'Makanan')}</div>
+          ${m.note ? `<div style="font-size:9.5px; color:#64748b; margin-top:1px;">${escapeHtml(m.note)}</div>` : ''}
+          <div style="font-size:9px; color:#94a3b8; margin-top:2px;">Update: ${escapeHtml(dt)}</div>
+        </div>
+        <button type="button" onclick="kirimMenuDariBankKeChat('${escapeHtml(m.id)}')" style="width:100%; background:#16a34a; color:#ffffff; border:none; border-radius:8px; padding:6px; font-size:10.5px; font-weight:900; cursor:pointer;">📤 Kirim ke Chat</button>
+      </div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function kirimMenuDariBankKeChat(menuId) {
+  const m = bankMenuAllList.find(x => x.id === menuId);
+  if (!m) return;
+  if (!activeChatOrderId || isCurrentRoomReadonly) {
+    alert("⚠️ Buka ruang chat customer terlebih dahulu untuk mengirim menu ini.");
+    return;
+  }
+  const dt = m.createdAt ? new Date(m.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+  const cap = `🍽️ Daftar Menu: *${m.warungName || 'Warung'}* (${m.kecamatan || '-'})\n${m.note ? m.note + '\n' : ''}_(Foto menu update ${dt} — harga dapat berubah sewaktu-waktu sesuai warung)_`;
+  pushPesanDariDriverAtauAdmin({ text: cap, media: m.imageData, mediaType: 'image', preview: `🍽️ Menu ${m.warungName || 'Warung'}` });
+  tutupModalBankMenuDrv();
+  showToastMessage(`✅ Menu ${m.warungName} terkirim ke chat!`);
+}
+
+function bukaModalSimpanBankMenuDrv(imgSrc) {
+  if (!imgSrc) return;
+  pendingBankMenuImgData = imgSrc;
+  const imgEl = document.getElementById('saveBankMenuPreviewImg');
+  if (imgEl) imgEl.src = imgSrc;
+  const kecInp = document.getElementById('saveBankMenuKecInp');
+  if (kecInp) kecInp.value = getPrimaryStandbyAreaName() || 'Batujajar';
+  const wInp = document.getElementById('saveBankMenuWarungInp');
+  if (wInp) wInp.value = '';
+  const nInp = document.getElementById('saveBankMenuNoteInp');
+  if (nInp) nInp.value = '';
+  document.getElementById('modalSimpanBankMenuDrv')?.classList.add('open');
+}
+function tutupModalSimpanBankMenuDrv() {
+  document.getElementById('modalSimpanBankMenuDrv')?.classList.remove('open');
+}
+
+async function handleTambahFotoBankMenuLangsung(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  if (!file || !file.type.startsWith('image/')) return;
+  try {
+    showToastMessage("⏳ Menyiapkan foto menu...");
+    const comp = await kompresGambarChat(file, 960, 0.74);
+    bukaModalSimpanBankMenuDrv(comp);
+  } catch (err) { alert("❌ Gagal membaca foto."); }
+}
+
+async function simpanFotoKeBankMenuFirebase() {
+  const warungName = (document.getElementById('saveBankMenuWarungInp')?.value || '').trim();
+  const kecamatan = formatAreaDisplay(document.getElementById('saveBankMenuKecInp')?.value || '');
+  const category = document.getElementById('saveBankMenuCatSel')?.value || 'Makanan';
+  const note = (document.getElementById('saveBankMenuNoteInp')?.value || '').trim();
+  if (!pendingBankMenuImgData) { alert("⚠️ Foto menu belum siap."); return; }
+  if (!warungName) { alert("⚠️ Tulis nama warung / tokonya terlebih dahulu!"); return; }
+
+  const btn = document.getElementById('btnConfirmSaveBankMenu');
+  if (btn) { btn.disabled = true; btn.innerText = '⏳ Menyimpan...'; }
+  try {
+    await db.ref(BANK_MENU_NODE).push({
+      warungName,
+      kecamatan,
+      category,
+      note,
+      imageData: pendingBankMenuImgData,
+      uploadedByNrp: localStorage.getItem('nl_driver_nrp') || '',
+      uploadedByName: (driverData && driverData.driver) || 'Driver',
+      createdAt: Date.now()
+    });
+    tutupModalSimpanBankMenuDrv();
+    showToastMessage(`✅ "${warungName}" berhasil disimpan ke Bank Menu!`);
+  } catch (e) {
+    alert("❌ Gagal menyimpan ke Bank Menu. Cek sinyal internet Anda.");
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = '💾 SIMPAN SEKARANG KE BANK MENU'; }
+  }
+}
+
+// Inject "💾 Simpan ke Bank Menu" button below every image sent by Driver in renderRoomMessages
+const _v22OrigRenderRoomMsgs = renderRoomMessages;
+renderRoomMessages = function() {
+  _v22OrigRenderRoomMsgs();
+  const box = document.getElementById('roomMessageList');
+  if (!box) return;
+  box.querySelectorAll('.chat-bubble-out .chat-media-box img').forEach(img => {
+    if (img.parentElement && !img.parentElement.querySelector('.btn-save-bank-menu-chat')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-save-bank-menu-chat';
+      btn.innerText = '💾 Simpan ke Bank Menu Warung';
+      btn.onclick = (ev) => { ev.stopPropagation(); bukaModalSimpanBankMenuDrv(img.src); };
+      img.parentElement.appendChild(btn);
+    }
+  });
+};
+
+// Trigger Nela Ghost-Tip whenever Driver sends a photo in chat (reminds to save to Bank Menu!)
+const _v22OrigKirimMediaDrv = kirimMediaDriver;
+kirimMediaDriver = async function(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  const isImg = !!(file && file.type && file.type.startsWith('image/'));
+  let previewForNela = '';
+  if (isImg) {
+    try { previewForNela = await kompresGambarChat(file, 900, 0.72); } catch (err) {}
+  }
+  await _v22OrigKirimMediaDrv(e);
+  if (isImg && previewForNela && typeof showNelaCoachDrv === 'function') {
+    setTimeout(() => {
+      showNelaCoachDrv({
+        id: 'drv_bank_menu_tip_' + Date.now(),
+        force: true,
+        position: 'top',
+        autoHideMs: 9500,
+        title: '✨ Nela • Ingat Bank Menu!',
+        msg: 'Jangan lupa simpan foto ini ke <b>Bank Menu Warung</b> ya Kang kalau ini daftar menu / foto jualan yang jelas, biar suatu saat ada customer lain tanya tinggal kirim 1 klik 😊',
+        actions: [
+          { label: '💾 Simpan ke Bank Menu', cls: 'primary', onClick: () => bukaModalSimpanBankMenuDrv(previewForNela) },
+          { label: 'Nanti', cls: 'ghost' }
+        ]
+      });
+    }, 850);
+  }
+};
+
+// Auto-attach ✕ clear-link button next to extra-block link inputs
+function hapusLinkExtraBlockDrv(btnEl) {
+  const blk = btnEl && btnEl.closest ? btnEl.closest('.extra-block') : null;
+  if (!blk) return;
+  const inp = blk.querySelector('.exLinkInput');
+  if (inp) { inp.value = ''; inp.classList.remove('has-link'); }
+  delete blk.dataset.lat; delete blk.dataset.lng; delete blk.dataset.src; delete blk.dataset.link;
+  const stEl = blk.querySelector('.exLocStatus');
+  if (stEl) { stEl.innerText = '⚠️ Link dihapus — tempel link atau tandai ulang'; stEl.classList.remove('locked'); }
+  const svc = (blk.parentElement && blk.parentElement.id) ? blk.parentElement.id.replace('ExtraServices', '') : 'jastip';
+  if (routeStates[svc]) { routeStates[svc].lastRouteMeta = null; hitungRuteOtomatis(svc); }
+  showToastMessage("🗑️ Link lokasi tambahan dihapus!");
+}
+if (typeof tambahJasaEkstraLangsung === 'function') {
+  const _v22OrigTambahExtra = tambahJasaEkstraLangsung;
+  tambahJasaEkstraLangsung = function(targetPage, jenis) {
+    _v22OrigTambahExtra(targetPage, jenis);
+    const cont = document.getElementById(targetPage + 'ExtraServices');
+    if (cont) {
+      cont.querySelectorAll('.extra-block .exLinkInput').forEach(inp => {
+        const wrap = inp.parentElement;
+        if (wrap && !wrap.querySelector('.btn-clear-link-drv')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-clear-link-drv';
+          btn.title = 'Hapus Link';
+          btn.innerText = '✕';
+          btn.onclick = function() { hapusLinkExtraBlockDrv(this); };
+          wrap.appendChild(btn);
+        }
+      });
+    }
+  };
+}
+
+// Start Bank Menu listener on boot
+const _v22OrigBootDrv = bootDriverApp;
+bootDriverApp = function() {
+  _v22OrigBootDrv();
+  mulaiDengarkanBankMenuDrv();
+  updateJastipChecklistProgress(false);
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
 else bootDriverApp();
 </script>
+
+
+<!-- ==================== V22-A MODAL 1: PILIH STATUS KENDALA (TOKO TUTUP / HABIS / CANCEL) ==================== -->
+<div class="custom-modal" id="modalPilihKendalaDrv" style="z-index:790;">
+  <div class="modal-inner" style="border:2.5px solid #f59e0b; padding:15px;">
+    <div class="flex justify-between items-center mb-2">
+      <div>
+        <h3 class="font-black" style="font-size:13px; color:#92400e;" id="kendalaModalTitle">Pilih Keterangan Lokasi / Produk</h3>
+        <div style="font-size:10px; color:#64748b;" id="kendalaModalSub">Harga &amp; fee otomatis Rp 0, jarak rute tetap masuk ongkir</div>
+      </div>
+      <button type="button" onclick="tutupModalPilihKendala()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+    <div id="kendalaChoiceList"></div>
+    <div class="field mb-3" style="background:#f8fafc; border-color:#cbd5e1;">
+      <label style="color:#475569;">CATATAN TAMBAHAN (OPSIONAL)</label>
+      <input type="text" id="kendalaCustomNoteInp" placeholder="Misal: Warung tutup karena hujan / stok sate habis" style="color:#0f172a; font-size:12px;">
+    </div>
+    <button type="button" class="cta-button" style="background:#64748b; box-shadow:none; padding:10px; font-size:11.5px;" onclick="tutupModalPilihKendala()">Tutup</button>
+  </div>
+</div>
+
+<!-- ==================== V22-A MODAL 2: BANK MENU WARUNG (BERBAGI ANTAR-DRIVER) ==================== -->
+<div class="custom-modal" id="modalBankMenuDrv" style="z-index:780;">
+  <div class="modal-inner" style="border:2.5px solid #ea580c; padding:14px; max-height:92vh; display:flex; flex-direction:column;">
+    <div class="flex justify-between items-center mb-2">
+      <div>
+        <h3 class="font-black" style="font-size:13.5px; color:#9a3412;">🍽️ BANK MENU WARUNG NEXT LEVEL</h3>
+        <div style="font-size:10px; color:#64748b; font-weight:700;">Berbagi antar semua driver • 1 klik kirim ke chat customer</div>
+      </div>
+      <button type="button" onclick="tutupModalBankMenuDrv()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div class="flex gap-2 mb-2">
+      <input type="text" id="bankMenuSearchInp" placeholder="🔍 Cari nama warung / menu / kecamatan..." oninput="renderDaftarBankMenuDrv()" style="flex:1; border:1.5px solid #cbd5e1; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:700; outline:none;">
+      <label style="background:#16a34a; color:#ffffff; border-radius:10px; padding:8px 10px; font-size:11px; font-weight:900; cursor:pointer; white-space:nowrap; display:flex; align-items:center;">
+        ➕ Foto
+        <input type="file" accept="image/*" class="hidden" onchange="handleTambahFotoBankMenuLangsung(event)">
+      </label>
+    </div>
+
+    <div id="bankMenuKecChips" class="area-filter-chips-drv" style="padding-bottom:6px; margin-bottom:4px;"></div>
+
+    <div id="bankMenuListContainer" style="flex:1; overflow-y:auto; min-height:200px;"></div>
+  </div>
+</div>
+
+<!-- ==================== V22-A MODAL 3: SIMPAN FOTO KE BANK MENU WARUNG ==================== -->
+<div class="custom-modal" id="modalSimpanBankMenuDrv" style="z-index:810;">
+  <div class="modal-inner" style="border:2.5px solid #16a34a; padding:15px;">
+    <div class="flex justify-between items-center mb-2">
+      <div>
+        <h3 class="font-black" style="font-size:13.5px; color:#065f46;">💾 SIMPAN KE BANK MENU WARUNG</h3>
+        <div style="font-size:10px; color:#64748b; font-weight:700;">Bisa dipakai semua driver &amp; jadi referensi Nela buat customer</div>
+      </div>
+      <button type="button" onclick="tutupModalSimpanBankMenuDrv()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="text-align:center; margin-bottom:9px; background:#0f172a; border-radius:10px; padding:6px;">
+      <img id="saveBankMenuPreviewImg" src="" alt="Preview Menu" style="max-width:100%; max-height:175px; object-fit:contain; border-radius:7px; display:inline-block;">
+    </div>
+
+    <div class="field mb-2" style="background:#ffffff; border-color:#16a34a;">
+      <label style="color:#065f46;">NAMA WARUNG / TOKO *</label>
+      <input type="text" id="saveBankMenuWarungInp" placeholder="Contoh: Donat Susu Donsu / Sate Depan Lapangan Fadilah" style="color:#0f172a;">
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-2">
+      <div class="field" style="background:#ffffff; border-color:#16a34a;">
+        <label style="color:#065f46;">KECAMATAN *</label>
+        <input type="text" id="saveBankMenuKecInp" placeholder="Contoh: Batujajar" style="color:#0f172a;">
+      </div>
+      <div class="field" style="background:#ffffff; border-color:#16a34a;">
+        <label style="color:#065f46;">KATEGORI</label>
+        <select id="saveBankMenuCatSel" style="color:#0f172a; font-size:12px;">
+          <option value="Makanan">🍜 Makanan</option>
+          <option value="Minuman">🧋 Minuman</option>
+          <option value="Jajanan">🍩 Jajanan / Kue</option>
+          <option value="Lainnya">🛍️ Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="field mb-3" style="background:#ffffff; border-color:#cbd5e1;">
+      <label style="color:#475569;">PATOKAN / CATATAN MENU (OPSIONAL)</label>
+      <input type="text" id="saveBankMenuNoteInp" placeholder="Contoh: Depan Bidan Cicih / buka sore" style="color:#0f172a;">
+    </div>
+
+    <button type="button" id="btnConfirmSaveBankMenu" class="cta-button" style="background:linear-gradient(90deg, #16a34a 0%, #059669 100%); padding:12px;" onclick="simpanFotoKeBankMenuFirebase()">
+      💾 SIMPAN SEKARANG KE BANK MENU
+    </button>
+  </div>
+</div>
 
 <!-- ==================== REVISI V21: WIDGET NELA KOORDINATOR LAPANGAN ==================== -->
 <div id="nelaCoachDock" class="nela-coach-dock" role="status" aria-live="polite">
