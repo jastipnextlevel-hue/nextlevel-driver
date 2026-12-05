@@ -1701,6 +1701,57 @@ body.chat-room-locked {
 }
 .btn-susulan-keu-card:active { transform: scale(0.98); }
 
+
+/* ==================== REVISI V23.5 DRIVER: TOMBOL HAPUS 1-KLIK (✕) DI SETIAP KOLOM INPUT & DESKRIPSI ==================== */
+.drv-clearable-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 3px;
+}
+.drv-clearable-wrap > input,
+.drv-clearable-wrap > textarea {
+  flex: 1;
+  min-width: 0;
+}
+.btn-clr-fld-drv {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(185, 28, 28, 0.16);
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+.btn-clr-fld-drv:active {
+  background: #dc2626;
+  color: #ffffff;
+  transform: scale(0.9);
+}
+.btn-clr-fld-drv.is-empty {
+  display: none;
+}
+.guest-sender-pill-drv {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
 </style>
 </head>
 <body>
@@ -14323,8 +14374,8 @@ function jadwalkanDeteksiBingungBillDrv(pageName) {
 
 // Hook openPageDriver to trigger proactive Nela field coordinator tips
 const _v21OrigOpenPageDrv = openPageDriver;
-openPageDriver = function(pageName, skipSave = false) {
-  _v21OrigOpenPageDrv(pageName, skipSave);
+openPageDriver = function(pageName, save = true) {
+  _v21OrigOpenPageDrv(pageName, save);
   if (drvBillIdleTimer) { clearTimeout(drvBillIdleTimer); drvBillIdleTimer = null; }
   if (pageName === 'home') {
     setTimeout(jalankanCekKoordinatorBerandaDrv, 1800);
@@ -16442,6 +16493,539 @@ bootDriverApp = function() {
   const remBar = document.getElementById('adminRemoteModeBar');
   const scrDrv = document.getElementById('screen-driver');
   if (remBar && scrDrv) scrDrv.classList.toggle('remote-bar-on', !remBar.classList.contains('hidden'));
+};
+
+
+/* ==================== REVISI V23.5 DRIVER: AUTO-SAVE DRAFT PENUH ANTI-HILANG SAAT KE WA, TOMBOL HAPUS 1-KLIK (✕), PULIHKAN KONTEKS CHAT & PERBAIKAN 6 BUG AUDIT ==================== */
+const FORM_ORDER_CTX_KEY_DRV = 'nl_active_form_order_ctx_v235';
+let isPreparingConfirmBillModalDrv = false;
+let drvClearBtnObserver = null;
+
+// 1. SERIALISASI & RESTORE BLOK JASA TAMBAHAN (ExtraServices) UNTUK SEMUA 4 FORM
+function serializeExtraServicesDrv(serviceKey) {
+  const cont = document.getElementById(serviceKey + 'ExtraServices');
+  if (!cont) return [];
+  const items = [];
+  cont.querySelectorAll('.extra-block').forEach((blk) => {
+    const type = blk.getAttribute('data-type') || 'jastip';
+    const base = {
+      type,
+      link: (blk.dataset.link || blk.querySelector('.exLinkInput')?.value || '').trim(),
+      lat: blk.dataset.lat || '',
+      lng: blk.dataset.lng || '',
+      src: blk.dataset.src || '',
+      patokan: (blk.querySelector('.exPatokan')?.value || '').trim()
+    };
+    if (type === 'jastip') {
+      base.nama = blk.querySelector('.exJastipNama')?.value || '';
+      base.prods = [];
+      blk.querySelectorAll('.exProdRow').forEach(r => {
+        base.prods.push({
+          nama: r.querySelector('.exdNama')?.value || '',
+          jml: r.querySelector('.exdJml')?.value || '1',
+          harga: r.querySelector('.exdHarga')?.value || ''
+        });
+      });
+    } else if (type === 'ambil') {
+      base.nama = blk.querySelector('.exAmbilNama')?.value || '';
+      base.fee = blk.querySelector('.exAmbilFee')?.value || '2000';
+    } else if (type === 'ojek') {
+      base.rute = blk.querySelector('.exOjekRute')?.value || '';
+      base.km = blk.querySelector('.exOjekKm')?.value || '1';
+      base.ongkir = blk.querySelector('.exOjekOngkir')?.value || '10000';
+    } else {
+      base.desc = blk.querySelector('.exCustomDesc')?.value || '';
+      base.fee = blk.querySelector('.exCustomFee')?.value || '15000';
+    }
+    items.push(base);
+  });
+  return items;
+}
+
+function restoreExtraServicesDrv(serviceKey, items) {
+  const cont = document.getElementById(serviceKey + 'ExtraServices');
+  if (!cont) return;
+  cont.innerHTML = '';
+  if (!Array.isArray(items) || items.length === 0) return;
+  const prevTarget = activeTargetService;
+  activeTargetService = serviceKey;
+  items.forEach((it) => {
+    if (!it || !it.type) return;
+    pilihJasaEkstra(it.type, it, false);
+    const blk = cont.lastElementChild;
+    if (blk) {
+      if (it.lat && it.lng) {
+        blk.dataset.lat = String(it.lat);
+        blk.dataset.lng = String(it.lng);
+        blk.dataset.src = it.src || 'LINK MAPS';
+      }
+      if (it.link) {
+        blk.dataset.link = it.link;
+        const inp = blk.querySelector('.exLinkInput');
+        if (inp) { inp.value = it.link; inp.classList.add('has-link'); }
+        const stEl = blk.querySelector('.loc-status-pill');
+        if (stEl) {
+          const pt = (it.lat && it.lng) ? { lat: parseFloat(it.lat), lng: parseFloat(it.lng), src: it.src || 'LINK MAPS' } : null;
+          stEl.innerText = formatPointPillText(pt, '', it.link);
+          stEl.classList.add('locked');
+        }
+      }
+      // Pastikan tombol ✕ hapus link ikut terpasang pada blok extra yg dipulihkan
+      const lnkInp = blk.querySelector('.exLinkInput');
+      const wrap = lnkInp ? lnkInp.closest('.loc-link-wrap') : null;
+      if (wrap && !wrap.querySelector('.btn-clear-link-drv')) {
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.className = 'btn-clear-link-drv';
+        xBtn.title = 'Hapus Link';
+        xBtn.innerText = '✕';
+        xBtn.onclick = function() { hapusLinkExtraBlockDriver(blk); };
+        wrap.appendChild(xBtn);
+      }
+    }
+  });
+  activeTargetService = prevTarget;
+}
+
+function autoResizeFormTextareasDrv(containerId) {
+  const cont = document.getElementById(containerId);
+  if (!cont) return;
+  cont.querySelectorAll('textarea').forEach(ta => {
+    ta.style.height = 'auto';
+    if (ta.scrollHeight > 0) ta.style.height = ta.scrollHeight + 'px';
+  });
+}
+
+// 2. HOOK SAVE & RESTORE KEEMPAT FORM AGAR MENYIMPAN PENUH (EXTRA SERVICES + METODE BAYAR + KENDALA CUSTOM)
+const _v235OrigSaveJastip = saveJastipState;
+saveJastipState = function() {
+  _v235OrigSaveJastip();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_jastip_draft') || '{}');
+    d.extraServices = serializeExtraServicesDrv('jastip');
+    d.paymentMethod = currentPaymentMethod || 'TUNAI (COD)';
+    d.savedAt = Date.now();
+    localStorage.setItem('nl_jastip_draft', JSON.stringify(d));
+  } catch (e) {}
+};
+
+const _v235OrigRestoreJastip = restoreJastipState;
+restoreJastipState = function() {
+  const ok = _v235OrigRestoreJastip();
+  try {
+    const raw = localStorage.getItem('nl_jastip_draft');
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d.paymentMethod) {
+        currentPaymentMethod = d.paymentMethod;
+        const btnCash = document.getElementById('payMethodCash'), btnTrf = document.getElementById('payMethodTransfer');
+        if (btnCash && btnTrf) {
+          btnCash.classList.toggle('active', d.paymentMethod === 'TUNAI (COD)');
+          btnTrf.classList.toggle('active', d.paymentMethod !== 'TUNAI (COD)');
+        }
+      }
+      if (Array.isArray(d.extraServices) && d.extraServices.length > 0) {
+        restoreExtraServicesDrv('jastip', d.extraServices);
+      }
+      autoResizeFormTextareasDrv('driver-page-jastip');
+      updateBillLivePreview('jastip');
+    }
+  } catch (e) {}
+  pasangTombolHapusSemuaInputFormDrv();
+  return ok;
+};
+
+const _v235OrigPilihMetodeBayar = pilihMetodeBayar;
+pilihMetodeBayar = function(metode) {
+  _v235OrigPilihMetodeBayar(metode);
+  saveJastipState();
+};
+
+const _v235OrigSaveAmbil = saveAmbilState;
+saveAmbilState = function() {
+  _v235OrigSaveAmbil();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_ambil_draft') || '{}');
+    d.extraServices = serializeExtraServicesDrv('ambil');
+    d.savedAt = Date.now();
+    localStorage.setItem('nl_ambil_draft', JSON.stringify(d));
+  } catch (e) {}
+};
+
+const _v235OrigRestoreAmbil = restoreAmbilState;
+restoreAmbilState = function() {
+  const ok = _v235OrigRestoreAmbil();
+  try {
+    const raw = localStorage.getItem('nl_ambil_draft');
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (Array.isArray(d.extraServices) && d.extraServices.length > 0) {
+        restoreExtraServicesDrv('ambil', d.extraServices);
+      }
+      updateBillLivePreview('ambil');
+    }
+  } catch (e) {}
+  pasangTombolHapusSemuaInputFormDrv();
+  return ok;
+};
+
+const _v235OrigSaveOjek = saveOjekState;
+saveOjekState = function() {
+  _v235OrigSaveOjek();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_ojek_draft') || '{}');
+    d.extraServices = serializeExtraServicesDrv('ojek');
+    d.savedAt = Date.now();
+    localStorage.setItem('nl_ojek_draft', JSON.stringify(d));
+  } catch (e) {}
+};
+
+const _v235OrigRestoreOjek = restoreOjekState;
+restoreOjekState = function() {
+  const ok = _v235OrigRestoreOjek();
+  try {
+    const raw = localStorage.getItem('nl_ojek_draft');
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (Array.isArray(d.extraServices) && d.extraServices.length > 0) {
+        restoreExtraServicesDrv('ojek', d.extraServices);
+      }
+      updateBillLivePreview('ojek');
+    }
+  } catch (e) {}
+  pasangTombolHapusSemuaInputFormDrv();
+  return ok;
+};
+
+const _v235OrigSaveCustom = saveCustomState;
+saveCustomState = function() {
+  _v235OrigSaveCustom();
+  try {
+    const d = JSON.parse(localStorage.getItem('nl_custom_draft') || '{}');
+    d.extraServices = serializeExtraServicesDrv('custom');
+    d.customKendala = (typeof customKendalaState === 'object' && customKendalaState) ? { ...customKendalaState } : { status: '', label: '', note: '' };
+    d.savedAt = Date.now();
+    localStorage.setItem('nl_custom_draft', JSON.stringify(d));
+  } catch (e) {}
+};
+
+const _v235OrigRestoreCustom = restoreCustomState;
+restoreCustomState = function() {
+  const ok = _v235OrigRestoreCustom();
+  try {
+    const raw = localStorage.getItem('nl_custom_draft');
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (Array.isArray(d.extraServices) && d.extraServices.length > 0) {
+        restoreExtraServicesDrv('custom', d.extraServices);
+      }
+      if (d.customKendala && d.customKendala.status && typeof terapkanKendalaLangsung === 'function') {
+        customKendalaState = { ...d.customKendala };
+        const btn = document.getElementById('btnKendala_custom');
+        const pill = document.getElementById('pillKendala_custom');
+        const lblFull = d.customKendala.label || getKendalaDisplayText(d.customKendala.status, d.customKendala.note || '');
+        if (btn) { btn.classList.add('active'); btn.innerText = `📌 Status: ${lblFull} (Ubah)`; }
+        if (pill) {
+          pill.classList.remove('hidden');
+          pill.innerHTML = `<span>📌 <b>${escapeHtml(lblFull)}</b> — Fee Kesepakatan Rp 0 (Ongkir &amp; Admin tetap)</span><button type="button" onclick="terapkanKendalaLangsung('custom', 'main', '', '')" style="background:#16a34a; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer;">Normal</button>`;
+        }
+      }
+      autoResizeFormTextareasDrv('driver-page-custom');
+      updateBillLivePreview('custom');
+    }
+  } catch (e) {}
+  pasangTombolHapusSemuaInputFormDrv();
+  return ok;
+};
+
+// 3. KUNCI ANTI-TIMPA AUTO-FILL (JANGAN PERNAH HAPUS KETIKAN PRODUK DRIVER WALAU LINK TOKO BELUM DITEMPEL!)
+function isFormDraftSudahDiisiDriver(serviceKey) {
+  if (serviceKey === 'jastip') {
+    const boxes = document.querySelectorAll('#jastipLokasi .lokasiBox');
+    if (boxes.length > 1) return true;
+    if (boxes.length === 1) {
+      const b = boxes[0];
+      const tokoNm = (b.querySelector('.jNama')?.value || '').trim();
+      const pat = (b.querySelector('.jPatokan')?.value || '').trim();
+      if (b.dataset.link || (tokoNm && tokoNm !== 'Warung 1') || pat) return true;
+      const rows = b.querySelectorAll('.prodCardBox');
+      if (rows.length > 1) return true;
+      for (let i = 0; i < rows.length; i++) {
+        const pNm = (rows[i].querySelector('.dNama')?.value || '').trim();
+        const pHrg = parseAngkaRp(rows[i].querySelector('.dHarga')?.value || '0');
+        if (pNm || pHrg > 0) return true;
+      }
+    }
+  } else if (serviceKey === 'ambil') {
+    const boxes = document.querySelectorAll('#ambilLokasi .lokasiBox');
+    if (boxes.length > 1) return true;
+    if (boxes.length === 1) {
+      const b = boxes[0];
+      const nm = (b.querySelector('.aNama')?.value || '').trim();
+      const pat = (b.querySelector('.aPatokan')?.value || '').trim();
+      if (b.dataset.link || (nm && nm !== 'Lokasi Pengambilan 1') || pat) return true;
+    }
+  }
+  return false;
+}
+
+const _v235OrigIsiAutoCustomer = isiOtomatisTitikCustomerUntukForm;
+isiOtomatisTitikCustomerUntukForm = function(serviceKey) {
+  if ((serviceKey === 'jastip' || serviceKey === 'ambil') && isFormDraftSudahDiisiDriver(serviceKey)) {
+    // Hanya isi titik lokasi customer (tujuan antar) jika masih kosong — JANGAN timpa daftar toko/produk driver!
+    const ptMain = cariTitikLokasiCustomerDariChat();
+    if (ptMain && !routeStates[serviceKey].destLink) {
+      routeStates[serviceKey].destLink = ptMain.link || '';
+      routeStates[serviceKey].pickupLabel = ptMain.label || 'Lokasi Customer';
+      if (!isNaN(ptMain.lat) && !isNaN(ptMain.lng)) routeStates[serviceKey].dest = ptMain;
+      perbaruiLabelTitikService(serviceKey);
+      hitungRuteOtomatis(serviceKey);
+      simpanDraftSesuaiService(serviceKey);
+    }
+    return;
+  }
+  _v235OrigIsiAutoCustomer(serviceKey);
+};
+
+// 4. SIMPAN DARURAT SAAT PINDAH KE WHATSAPP / LAYAR MATI + PULIHKAN KONTEKS CHAT ORDER
+function simpanKonteksFormDanDraftDaruratDrv() {
+  if (['jastip', 'ojek', 'ambil', 'custom'].includes(currentActiveDriverPage)) {
+    simpanDraftSesuaiService(currentActiveDriverPage);
+    try {
+      localStorage.setItem('nl_active_driver_page', currentActiveDriverPage);
+      if (activeChatOrderId) {
+        localStorage.setItem(FORM_ORDER_CTX_KEY_DRV, JSON.stringify({
+          orderId: activeChatOrderId,
+          fromChat: !!navigatedFromChatRoom,
+          pageId: currentActiveDriverPage,
+          savedAt: Date.now()
+        }));
+      }
+    } catch (e) {}
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    simpanKonteksFormDanDraftDaruratDrv();
+  } else if (document.visibilityState === 'visible') {
+    if (['jastip', 'ojek', 'ambil', 'custom'].includes(currentActiveDriverPage)) {
+      pasangTombolHapusSemuaInputFormDrv();
+    }
+  }
+});
+window.addEventListener('pagehide', simpanKonteksFormDanDraftDaruratDrv);
+window.addEventListener('blur', simpanKonteksFormDanDraftDaruratDrv);
+
+const _v235OrigBukaFormBill = bukaFormBillDariChat;
+bukaFormBillDariChat = function() {
+  if (activeChatOrderId) {
+    try {
+      localStorage.setItem(FORM_ORDER_CTX_KEY_DRV, JSON.stringify({
+        orderId: activeChatOrderId,
+        fromChat: true,
+        pageId: currentActiveDriverPage,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+  _v235OrigBukaFormBill();
+};
+
+function pulihkanKonteksChatOrderUntukFormDrv() {
+  try {
+    const raw = localStorage.getItem(FORM_ORDER_CTX_KEY_DRV);
+    if (!raw) return;
+    const ctx = JSON.parse(raw);
+    if (!ctx || !ctx.orderId) return;
+    // Kadaluarsa konteks setelah 12 jam
+    if (ctx.savedAt && (Date.now() - ctx.savedAt) > (12 * 60 * 60 * 1000)) {
+      localStorage.removeItem(FORM_ORDER_CTX_KEY_DRV);
+      return;
+    }
+    const found = (chatOrderDatabase || []).find(o => o && o.id === ctx.orderId);
+    if (found && found.status === 'aktif' && isOrderHandledByMe(found)) {
+      if (!activeChatOrderId) {
+        activeChatOrderId = found.id;
+        activeChatOrder = found;
+        isCurrentRoomReadonly = false;
+      }
+      if (ctx.fromChat && ['jastip', 'ojek', 'ambil', 'custom'].includes(currentActiveDriverPage)) {
+        navigatedFromChatRoom = true;
+        document.querySelectorAll('.btn-back-context').forEach(b => {
+          b.innerHTML = '💬 KEMBALI KE CHAT';
+          b.style.background = '#25d366';
+          b.style.color = '#ffffff';
+        });
+      }
+    } else if (found && (found.status === 'selesai' || found.status === 'dibatalkan')) {
+      localStorage.removeItem(FORM_ORDER_CTX_KEY_DRV);
+    }
+  } catch (e) {}
+}
+
+// 5. TOMBOL HAPUS 1-KLIK (✕) DI SETIAP KOLOM DESKRIPSI & INPUT FORM PESANAN (JASTIP, OJEK, AMBIL, CUSTOM + JASA TAMBAHAN)
+function perbaruiVisibilitasTombolClearDrv(inp, btn) {
+  if (!inp || !btn) return;
+  const hasVal = String(inp.value || '').length > 0;
+  btn.classList.toggle('is-empty', !hasVal);
+}
+
+function bungkusInputDenganTombolClearDrv(inp) {
+  if (!inp || inp.dataset.v235ClearReady === '1') return;
+  if (inp.readOnly || inp.disabled || inp.type === 'hidden' || inp.type === 'checkbox' || inp.type === 'file') return;
+  if (inp.classList.contains('loc-link-input') || inp.classList.contains('exLinkInput')) return;
+
+  inp.dataset.v235ClearReady = '1';
+  const parent = inp.parentNode;
+  if (!parent) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'drv-clearable-wrap';
+  parent.insertBefore(wrap, inp);
+  wrap.appendChild(inp);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-clr-fld-drv';
+  btn.title = 'Hapus isi kolom ini';
+  btn.setAttribute('aria-label', 'Hapus isi kolom');
+  btn.innerText = '✕';
+  btn.onclick = (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    inp.value = '';
+    if (inp.tagName === 'TEXTAREA') {
+      inp.style.height = 'auto';
+    }
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    perbaruiVisibilitasTombolClearDrv(inp, btn);
+    inp.focus();
+  };
+  wrap.appendChild(btn);
+
+  inp.addEventListener('input', () => perbaruiVisibilitasTombolClearDrv(inp, btn));
+  inp.addEventListener('change', () => perbaruiVisibilitasTombolClearDrv(inp, btn));
+  perbaruiVisibilitasTombolClearDrv(inp, btn);
+}
+
+function pasangTombolHapusSemuaInputFormDrv() {
+  ['driver-page-jastip', 'driver-page-ojek', 'driver-page-ambil', 'driver-page-custom'].forEach(pageId => {
+    const sec = document.getElementById(pageId);
+    if (!sec) return;
+    sec.querySelectorAll('.field input, .field textarea').forEach(el => bungkusInputDenganTombolClearDrv(el));
+  });
+}
+
+function aktifkanObserverTombolHapusFormDrv() {
+  if (drvClearBtnObserver || typeof MutationObserver === 'undefined') return;
+  drvClearBtnObserver = new MutationObserver(() => {
+    pasangTombolHapusSemuaInputFormDrv();
+  });
+  ['driver-page-jastip', 'driver-page-ojek', 'driver-page-ambil', 'driver-page-custom'].forEach(pageId => {
+    const sec = document.getElementById(pageId);
+    if (sec) drvClearBtnObserver.observe(sec, { childList: true, subtree: true });
+  });
+}
+
+// 6. PERBAIKAN BUG #2: LABEL KHUSUS "🤝 Penerima (...)" UNTUK PESAN TAMU SKEMA C DI RUANG CHAT DRIVER
+const _v235OrigRenderRoomMessages = renderRoomMessages;
+renderRoomMessages = function() {
+  _v235OrigRenderRoomMessages();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+  const clearedTs = parseInt(driverClearedRoomTs[activeChatOrderId] || 0, 10);
+  const hiddenMap = driverHiddenMsgs[activeChatOrderId] || {};
+  const msgs = Object.values(activeRoomMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  const children = box.children;
+  msgs.forEach((m, idx) => {
+    if (!m || !children[idx]) return;
+    const isGuest = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+    if (isGuest) {
+      const nameEl = children[idx].querySelector('.bubble-sender-name');
+      if (nameEl) {
+        const cleanLbl = String(m.senderName || '🤝 Penerima (Tamu)').trim();
+        nameEl.innerHTML = `<span class="guest-sender-pill-drv">${escapeHtml(cleanLbl)}</span>`;
+      }
+      children[idx].style.borderLeft = '3.5px solid #2563eb';
+    }
+  });
+};
+
+// 7. PERBAIKAN BUG #3: LENGKAPI resetFormService() UNTUK SEMUA KOLOM SISA + KENDALA CUSTOM
+const _v235OrigResetFormService = resetFormService;
+resetFormService = function(serviceKey) {
+  _v235OrigResetFormService(serviceKey);
+  if (serviceKey === 'ambil') {
+    ['aTunggu', 'aSepakat'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+  } else if (serviceKey === 'ojek') {
+    ['oTunggu', 'oParkir', 'oSepakat'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+  } else if (serviceKey === 'custom') {
+    ['cTunggu', 'cParkir'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+    if (typeof customKendalaState === 'object') {
+      customKendalaState = { status: '', label: '', note: '' };
+    }
+    const btnK = document.getElementById('btnKendala_custom');
+    const pillK = document.getElementById('pillKendala_custom');
+    if (btnK) { btnK.classList.remove('active'); btnK.innerText = 'Klik di sini kalau lokasi tutup / tidak jadi / cancel pelanggan'; }
+    if (pillK) pillK.classList.add('hidden');
+  } else if (serviceKey === 'jastip') {
+    pilihMetodeBayar('TUNAI (COD)');
+  }
+  localStorage.removeItem(FORM_ORDER_CTX_KEY_DRV);
+  updateBillLivePreview(serviceKey);
+  setTimeout(pasangTombolHapusSemuaInputFormDrv, 60);
+};
+
+// 8. PERBAIKAN BUG #6: ANTI KLIK GANDA SAAT TOMBOL BUAT BILL DITEKAN DI SINYAL LEMOT
+const _v235OrigBukaConfirmBill = bukaModalConfirmMapsSebelumBill;
+bukaModalConfirmMapsSebelumBill = async function(serviceKey, onConfirmFn) {
+  if (isPreparingConfirmBillModalDrv) return;
+  isPreparingConfirmBillModalDrv = true;
+  try {
+    await _v235OrigBukaConfirmBill(serviceKey, onConfirmFn);
+  } finally {
+    isPreparingConfirmBillModalDrv = false;
+  }
+};
+
+// 9. HOOK openPageDriver, jadwalkanRenderInbox & bootDriverApp (AMAN 100%, ZERO-TOUCH LOT & KEUANGAN!)
+const _v235OrigOpenPageDrv = openPageDriver;
+openPageDriver = function(pageId, save = true) {
+  _v235OrigOpenPageDrv(pageId, save);
+  if (['jastip', 'ojek', 'ambil', 'custom'].includes(pageId)) {
+    pulihkanKonteksChatOrderUntukFormDrv();
+    setTimeout(pasangTombolHapusSemuaInputFormDrv, 80);
+  }
+  if (pageId === 'chat-room') {
+    const inp = document.getElementById('driverChatTextInput');
+    if (inp && inp.dataset.v235KbScroll !== '1') {
+      inp.dataset.v235KbScroll = '1';
+      inp.addEventListener('focus', () => {
+        setTimeout(() => {
+          const b = document.getElementById('roomMessageList');
+          if (b) b.scrollTop = b.scrollHeight;
+        }, 140);
+      });
+    }
+  }
+};
+
+const _v235OrigJadwalkanInbox = jadwalkanRenderInbox;
+jadwalkanRenderInbox = function() {
+  _v235OrigJadwalkanInbox();
+  pulihkanKonteksChatOrderUntukFormDrv();
+};
+
+const _v235OrigBootDrv = bootDriverApp;
+bootDriverApp = function() {
+  _v235OrigBootDrv();
+  aktifkanObserverTombolHapusFormDrv();
+  pasangTombolHapusSemuaInputFormDrv();
+  setTimeout(pulihkanKonteksChatOrderUntukFormDrv, 1000);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
