@@ -1752,6 +1752,65 @@ body.chat-room-locked {
   font-weight: 900;
 }
 
+
+/* ==================== REVISI V23.9 DRIVER: SWIPE-TO-REPLY & KUTIP PESAN ALA WHATSAPP ==================== */
+.drv-reply-preview-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-left: 4px solid #16a34a;
+  padding: 7px 10px;
+  margin: 0 8px 2px 8px;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.08);
+}
+.drv-reply-preview-bar.open {
+  display: flex;
+}
+.drv-quoted-box {
+  background: rgba(15, 23, 42, 0.06);
+  border-left: 3.5px solid #16a34a;
+  border-radius: 7px;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+.drv-quoted-sender {
+  font-size: 10px;
+  font-weight: 900;
+  color: #15803d;
+  margin-bottom: 1px;
+}
+.drv-quoted-text {
+  font-size: 11px;
+  color: #334155;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.32;
+}
+.btn-reply-msg-drv {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 3px;
+}
+.btn-reply-msg-drv:active {
+  color: #16a34a;
+}
+.drv-quote-flash {
+  animation: drvQuoteFlashAnim 1.2s ease;
+}
+@keyframes drvQuoteFlashAnim {
+  0% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.65); }
+  100% { box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13); }
+}
+
 </style>
 </head>
 <body>
@@ -2808,6 +2867,13 @@ body.chat-room-locked {
             <div class="emoji-grid-drv" id="driverEmojiGrid"></div>
           </div>
 
+          <div id="drvReplyPreviewBar" class="drv-reply-preview-bar">
+            <div style="flex:1; min-width:0;">
+              <div id="drvReplyPreviewSender" style="font-size:11px; font-weight:900; color:#15803d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Membalas pesan</div>
+              <div id="drvReplyPreviewText" style="font-size:11px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px;">-</div>
+            </div>
+            <button type="button" onclick="batalReplyDriverV239()" style="width:26px; height:26px; border-radius:50%; border:none; background:#f1f5f9; color:#475569; font-size:13px; font-weight:900; cursor:pointer; flex-shrink:0;" aria-label="Batal kutip">✕</button>
+          </div>
           <div class="drv-wa-bottom-bar">
             <div class="drv-input-pill">
               <button type="button" id="btnDrvEmojiToggle" class="drv-pill-icon" onclick="toggleEmojiDrawerDriver()" title="Emoticon">😊</button>
@@ -17106,6 +17172,206 @@ renderRoomMessages = function() {
       badge.innerText = '✅ Tombol hijau "Kirim Link ke WA Penerima" aktif di layar Customer';
       if (meta) el.insertBefore(badge, meta);
       else el.appendChild(badge);
+    }
+  });
+};
+
+
+/* ==================== REVISI V23.9 DRIVER: SWIPE-TO-REPLY & KUTIP PESAN DI RUANG CHAT DRIVER ==================== */
+let drvReplyTargetV239 = null;
+
+function setReplyTargetDriverV239(msgKey) {
+  const m = activeRoomMessagesMap && activeRoomMessagesMap[msgKey];
+  if (!m) return;
+  let sName = 'Customer';
+  if (m.sender === 'driver') sName = m.senderName || driverData.driver || 'Anda';
+  else if (m.sender === 'admin') sName = 'Admin NEXT LEVEL';
+  else if (m.sender === 'system') sName = 'Nela / Sistem';
+  else sName = m.senderName || getCustomerDisplayName(activeChatOrder) || 'Customer';
+
+  let txt = String(m.text || '').replace(/^🤖\s*Nela:\s*/i, '').trim();
+  if (!txt) {
+    if (m.mediaType === 'image') txt = '📷 Foto';
+    else if (m.mediaType === 'audio') txt = '🎙️ Voice Note';
+    else if (m.mediaType === 'location') txt = '📍 Lokasi Google Maps';
+    else txt = 'Pesan';
+  }
+  const mLink = (m.lat && m.lng) ? buatLinkGoogleMapsTitik(m.lat, m.lng) : '';
+
+  drvReplyTargetV239 = {
+    id: msgKey,
+    senderName: sName,
+    text: txt.slice(0, 220),
+    mapsLink: mLink
+  };
+  const bar = document.getElementById('drvReplyPreviewBar');
+  const sEl = document.getElementById('drvReplyPreviewSender');
+  const tEl = document.getElementById('drvReplyPreviewText');
+  if (bar && sEl && tEl) {
+    sEl.innerText = sName;
+    tEl.innerText = txt.replace(/\s+/g, ' ').slice(0, 110);
+    bar.classList.add('open');
+    document.getElementById('driverChatTextInput')?.focus();
+  }
+}
+
+function batalReplyDriverV239() {
+  drvReplyTargetV239 = null;
+  document.getElementById('drvReplyPreviewBar')?.classList.remove('open');
+}
+
+function scrollHighlightBubbleDrvV239(msgKey) {
+  if (!msgKey) return;
+  const el = document.querySelector(`#roomMessageList [data-drv-msg-id="${CSS.escape ? CSS.escape(msgKey) : msgKey}"]`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('drv-quote-flash');
+  void el.offsetWidth;
+  el.classList.add('drv-quote-flash');
+}
+
+function pasangSwipeToReplyDriverV239() {
+  const box = document.getElementById('roomMessageList');
+  if (!box || box.dataset.v239Swipe === '1') return;
+  box.dataset.v239Swipe = '1';
+  let startX = 0, startY = 0, activeEl = null, swiping = false;
+
+  box.addEventListener('touchstart', (e) => {
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    const b = e.target.closest('[data-drv-msg-id]');
+    if (!b) return;
+    startX = t.clientX;
+    startY = t.clientY;
+    activeEl = b;
+    swiping = false;
+  }, { passive: true });
+
+  box.addEventListener('touchmove', (e) => {
+    if (!activeEl) return;
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (!swiping && dx > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      swiping = true;
+    }
+    if (swiping) {
+      const clamped = Math.max(0, Math.min(dx, 64));
+      activeEl.style.transition = 'none';
+      activeEl.style.transform = `translateX(${clamped}px)`;
+    }
+  }, { passive: true });
+
+  const endSwipe = () => {
+    if (!activeEl) return;
+    const b = activeEl;
+    const curX = parseFloat((b.style.transform || '').replace(/[^0-9.-]/g, '')) || 0;
+    b.style.transition = 'transform 0.18s ease';
+    b.style.transform = 'translateX(0px)';
+    if (swiping && curX >= 42) {
+      const mk = b.getAttribute('data-drv-msg-id') || '';
+      if (mk) {
+        if ('vibrate' in navigator) { try { navigator.vibrate(25); } catch (e) {} }
+        setReplyTargetDriverV239(mk);
+      }
+    }
+    activeEl = null;
+    swiping = false;
+  };
+  box.addEventListener('touchend', endSwipe, { passive: true });
+  box.addEventListener('touchcancel', endSwipe, { passive: true });
+}
+
+// Hook pushPesanDariDriverAtauAdmin agar ikut menyimpan replyTo jika sedang mengutip pesan
+const _v239OrigPushDrv = pushPesanDariDriverAtauAdmin;
+pushPesanDariDriverAtauAdmin = function(payload) {
+  if (!drvReplyTargetV239) {
+    return _v239OrigPushDrv(payload);
+  }
+  if (!activeChatOrderId || !activeChatOrder || isCurrentRoomReadonly) return;
+  const repCopy = { ...drvReplyTargetV239 };
+  batalReplyDriverV239();
+
+  const targetOrderId = activeChatOrderId;
+  const mine = isOrderHandledByMe(activeChatOrder) || isCurrentRoomQueueChat;
+  const asAdmin = isAdminMonitorMode && !mine;
+  const myNrp = localStorage.getItem('nl_driver_nrp') || '';
+  const senderName = asAdmin ? 'Admin NEXT LEVEL' : (driverData.driver || 'Mitra Driver');
+  const senderRole = asAdmin ? 'admin' : 'driver';
+  const jam = getJamSekarang();
+  const nowTs = Date.now();
+
+  const msgObj = {
+    sender: senderRole, senderName: senderName, senderNrp: asAdmin ? 'ADMIN' : myNrp,
+    text: payload.text || '', time: jam, timestamp: nowTs, delivered: false, read: false,
+    replyTo: repCopy
+  };
+  if (payload.media) msgObj.media = payload.media;
+  if (payload.mediaType) msgObj.mediaType = payload.mediaType;
+  if (payload.fileName) msgObj.fileName = payload.fileName;
+  if (payload.lat) msgObj.lat = payload.lat;
+  if (payload.lng) msgObj.lng = payload.lng;
+
+  const newMsgRef = db.ref(`${MESSAGES_NODE}/${targetOrderId}`).push();
+  newMsgRef.set(msgObj).then(() => {
+    newMsgRef.update({ delivered: true });
+    db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({ lastDelivered: true });
+  }).catch(() => {});
+
+  db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({
+    lastMessage: payload.preview || payload.text || 'Media terkirim',
+    lastSender: senderRole,
+    lastDelivered: isFirebaseConnected,
+    lastRead: false,
+    lastTimestamp: nowTs,
+    time: jam
+  });
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/unreadCustomer`).transaction(c => (c || 0) + 1);
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/typing/driver`).set(false);
+  if (typeof kirimFcmPushDariDriver === 'function' && activeChatOrder && activeChatOrder.customerNrp) {
+    kirimFcmPushDariDriver('customer', String(activeChatOrder.customerNrp), `💬 ${senderName}`, payload.preview || payload.text || 'Pesan baru', 'https://nextlevel-customer.vercel.app/');
+  }
+};
+
+// Hook renderRoomMessages untuk menampilkan kotak kutipan, data-drv-msg-id, tombol ↩️, & swipe-to-reply
+const _v239OrigRenderRoomDrv = renderRoomMessages;
+renderRoomMessages = function() {
+  _v239OrigRenderRoomDrv();
+  pasangSwipeToReplyDriverV239();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+  const clearedTs = parseInt(driverClearedRoomTs[activeChatOrderId] || 0, 10);
+  const hiddenMap = driverHiddenMsgs[activeChatOrderId] || {};
+  const msgs = Object.values(activeRoomMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  const children = box.children;
+  msgs.forEach((m, idx) => {
+    const el = children[idx];
+    if (!m || !el) return;
+    if (el.classList.contains('chat-bubble-sys') || el.classList.contains('order-summary-chat-card')) return;
+    const mk = m._key || '';
+    el.setAttribute('data-drv-msg-id', mk);
+    if (m.replyTo && m.replyTo.text && !el.querySelector('.drv-quoted-box')) {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'drv-quoted-box';
+      qDiv.onclick = () => scrollHighlightBubbleDrvV239(m.replyTo.id || '');
+      qDiv.innerHTML = `<div class="drv-quoted-sender">${escapeHtml(m.replyTo.senderName || 'Pesan')}</div><div class="drv-quoted-text">${escapeHtml(String(m.replyTo.text || '').slice(0, 140))}</div>`;
+      const nameEl = el.querySelector('.bubble-sender-name');
+      if (nameEl && nameEl.nextSibling) el.insertBefore(qDiv, nameEl.nextSibling);
+      else el.prepend(qDiv);
+    }
+    const meta = el.querySelector('.chat-bubble-meta');
+    if (meta && !meta.querySelector('.btn-reply-msg-drv')) {
+      const rb = document.createElement('button');
+      rb.type = 'button';
+      rb.className = 'btn-reply-msg-drv';
+      rb.title = 'Balas / Kutip pesan ini';
+      rb.innerText = '↩️';
+      rb.onclick = () => setReplyTargetDriverV239(mk);
+      meta.prepend(rb);
     }
   });
 };
