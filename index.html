@@ -2714,11 +2714,12 @@ body.chat-room-locked {
           </div>
         </div>
 
-        <div id="roomActionStrip" class="hidden" style="background:#f8fafc; border-bottom:1px solid #cbd5e1; padding:6px 7px; display:flex; gap:4px; flex-shrink:0;">
-          <button type="button" id="btnRoomBuatBill" class="btn-sm flex-1" style="background:#facc15; color:#000; border:none; padding:6px 3px; font-size:9.8px;" onclick="bukaFormBillDariChat()">🧾 Bill</button>
-          <button type="button" id="btnRoomPreventif" class="btn-sm flex-1" style="background:#7c3aed; color:#fff; border:none; padding:6px 3px; font-size:9.8px;" onclick="bukaModalMintaPreventifDrv()">🛡️ Preventif</button>
-          <button type="button" id="btnRoomOperOrder" class="btn-sm flex-1" style="background:#f97316; color:#fff; border:none; padding:6px 3px; font-size:9.8px;" onclick="operOrderKeDriverLain()">🔄 Oper</button>
-          <button type="button" id="btnRoomSelesaiOrder" class="btn-sm flex-1" style="background:#059669; color:#fff; border:none; padding:6px 3px; font-size:9.8px;" onclick="selesaikanOrderDariChat()">✅ Selesai</button>
+        <div id="roomActionStrip" class="hidden" style="background:#f8fafc; border-bottom:1px solid #cbd5e1; padding:6px 6px; display:flex; gap:4px; flex-shrink:0;">
+          <button type="button" id="btnRoomBuatBill" class="btn-sm flex-1" style="background:#facc15; color:#000; border:none; padding:6px 2px; font-size:9.2px;" onclick="bukaFormBillDariChat()">🧾 Bill</button>
+          <button type="button" id="btnRoomLinkPenerima" class="btn-sm flex-1" style="background:#0284c7; color:#fff; border:none; padding:6px 2px; font-size:9.2px;" onclick="kirimLinkPenerimaDariDriver()">🔗 Penerima</button>
+          <button type="button" id="btnRoomPreventif" class="btn-sm flex-1" style="background:#7c3aed; color:#fff; border:none; padding:6px 2px; font-size:9.2px;" onclick="bukaModalMintaPreventifDrv()">🛡️ Preventif</button>
+          <button type="button" id="btnRoomOperOrder" class="btn-sm flex-1" style="background:#f97316; color:#fff; border:none; padding:6px 2px; font-size:9.2px;" onclick="operOrderKeDriverLain()">🔄 Oper</button>
+          <button type="button" id="btnRoomSelesaiOrder" class="btn-sm flex-1" style="background:#059669; color:#fff; border:none; padding:6px 2px; font-size:9.2px;" onclick="selesaikanOrderDariChat()">✅ Selesai</button>
         </div>
         <div id="roomTrustStrip" class="room-trust-strip hidden">
           <span id="roomTrustLabel">🆕 Pelanggan Baru</span>
@@ -17026,6 +17027,87 @@ bootDriverApp = function() {
   aktifkanObserverTombolHapusFormDrv();
   pasangTombolHapusSemuaInputFormDrv();
   setTimeout(pulihkanKonteksChatOrderUntukFormDrv, 1000);
+};
+
+
+/* ==================== REVISI V23.6 DRIVER: TOMBOL CADANGAN "🔗 Penerima" (SKEMA C TANPA TUKAR NO. WA) ==================== */
+async function kirimLinkPenerimaDariDriver() {
+  if (!activeChatOrderId || !activeChatOrder) {
+    showToastMessage('⚠️ Tidak ada pesanan aktif.');
+    return;
+  }
+  if (isCurrentRoomReadonly || activeChatOrder.status === 'selesai' || activeChatOrder.status === 'dibatalkan') {
+    showToastMessage('⚠️ Pesanan ini sudah tidak aktif.');
+    return;
+  }
+  if (!confirm('🔗 Kirim tombol Link Chat Penerima ke layar Customer?\n\nCustomer tinggal klik untuk meneruskan link ke WA penerima/pembeli agar mereka bisa langsung chat & kirim shareloc ke Anda tanpa tukar nomor WA pribadi.')) {
+    return;
+  }
+
+  try {
+    const snap = await db.ref(`${ORDERS_NODE}/${activeChatOrderId}/guestAccess`).once('value');
+    let ga = snap.val();
+    if (!ga || !ga.token) {
+      const newTok = Math.random().toString(36).slice(2, 7) + Math.random().toString(36).slice(2, 7);
+      ga = { token: newTok, active: true, createdAt: Date.now() };
+      await db.ref(`${ORDERS_NODE}/${activeChatOrderId}/guestAccess`).set(ga);
+    }
+
+    const jam = getJamSekarang(), nowTs = Date.now();
+    const senderName = isAdminMonitorMode ? 'Admin NEXT LEVEL' : (driverData.driver || 'Driver NEXT LEVEL');
+    const offerText = '🔗 Kak, demi keamanan & kenyamanan bersama tanpa bertukar nomor WA pribadi, silakan klik tombol hijau di bawah untuk kirim *Link Chat Penerima NEXT LEVEL* ke WA penerima/pembeli ya. Nanti penerima bisa langsung chat & kirim shareloc ke saya di sini 🙏';
+
+    const newRef = db.ref(`${MESSAGES_NODE}/${activeChatOrderId}`).push();
+    await newRef.set({
+      sender: isAdminMonitorMode ? 'admin' : 'driver',
+      senderName: senderName,
+      msgType: 'share_guest_link_offer',
+      text: offerText,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: false
+    });
+    await db.ref(`${ORDERS_NODE}/${activeChatOrderId}`).update({
+      lastMessage: '🔗 Tombol Link Chat Penerima dikirim',
+      lastSender: isAdminMonitorMode ? 'admin' : 'driver',
+      lastDelivered: true,
+      lastRead: false,
+      lastTimestamp: nowTs,
+      time: jam
+    });
+    await db.ref(`${ORDERS_NODE}/${activeChatOrderId}/unreadCustomer`).transaction(c => (c || 0) + 1);
+    showToastMessage('✅ Tombol Link Penerima dikirim ke Customer!');
+  } catch (err) {
+    alert('❌ Gagal mengirim link penerima karena kendala koneksi. Coba lagi ya.');
+  }
+}
+
+const _v236OrigRenderRoomDrv = renderRoomMessages;
+renderRoomMessages = function() {
+  _v236OrigRenderRoomDrv();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+  const clearedTs = parseInt(driverClearedRoomTs[activeChatOrderId] || 0, 10);
+  const hiddenMap = driverHiddenMsgs[activeChatOrderId] || {};
+  const msgs = Object.values(activeRoomMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  const children = box.children;
+  msgs.forEach((m, idx) => {
+    const el = children[idx];
+    if (!m || !el || el.dataset.v236OfferBadge === '1') return;
+    if (m.msgType === 'share_guest_link_offer') {
+      el.dataset.v236OfferBadge = '1';
+      const meta = el.querySelector('.chat-bubble-meta');
+      const badge = document.createElement('div');
+      badge.style.cssText = 'margin-top:6px; padding:5px 8px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; font-size:10.5px; color:#1e40af; font-weight:800;';
+      badge.innerText = '✅ Tombol hijau "Kirim Link ke WA Penerima" aktif di layar Customer';
+      if (meta) el.insertBefore(badge, meta);
+      else el.appendChild(badge);
+    }
+  });
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
