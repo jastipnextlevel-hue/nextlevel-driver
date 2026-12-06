@@ -1811,6 +1811,80 @@ body.chat-room-locked {
   100% { box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13); }
 }
 
+
+/* ==================== REVISI V24.0 DRIVER: GRUP 3 PIHAK, AVATAR BUBBLE, SALIN LINK LOKASI & PRIVASI BILL ==================== */
+.drv-grp-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 94%;
+  align-self: flex-start;
+  margin-bottom: 6px;
+}
+.drv-grp-row > .chat-bubble-in {
+  margin-bottom: 0 !important;
+  max-width: calc(100% - 34px);
+}
+.drv-grp-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd5e1;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.drv-grp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.drv-grp-avatar.role-penerima {
+  background: #ea580c;
+  border-color: #fb923c;
+}
+.drv-loc-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+.drv-loc-actions-row .chat-loc-card {
+  flex: 1;
+  margin-bottom: 0 !important;
+}
+.btn-copy-loc-drv-v24 {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 9px;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-copy-loc-drv-v24:active { background: #0369a1; }
+.drv-bill-priv-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
 </style>
 </head>
 <body>
@@ -17376,6 +17450,239 @@ renderRoomMessages = function() {
   });
 };
 
+
+/* ==================== REVISI V24.0 DRIVER: AUTO-GRUP 3 PIHAK, LIVE TYPING PENERIMA, AVATAR BUBBLE, SALIN LINK LOKASI & PRIVASI BILL ==================== */
+let isGuestTypingDrvV24 = '';
+let activeRoomGuestTypingRefV24 = null;
+
+const _v24OrigBersihkanRoomDrv = bersihkanListenerRuangChat;
+bersihkanListenerRuangChat = function() {
+  if (activeRoomGuestTypingRefV24) { activeRoomGuestTypingRefV24.off(); activeRoomGuestTypingRefV24 = null; }
+  isGuestTypingDrvV24 = '';
+  return _v24OrigBersihkanRoomDrv();
+};
+
+const _v24OrigBukaChatDrv = bukaChatLangsung;
+bukaChatLangsung = function(orderId, autoTake = false) {
+  _v24OrigBukaChatDrv(orderId, autoTake);
+  if (!orderId) return;
+  if (activeRoomGuestTypingRefV24) { activeRoomGuestTypingRefV24.off(); activeRoomGuestTypingRefV24 = null; }
+  activeRoomGuestTypingRefV24 = db.ref(`${ORDERS_NODE}/${orderId}/typing/guest`);
+  activeRoomGuestTypingRefV24.on('value', (snap) => {
+    const v = snap.val();
+    isGuestTypingDrvV24 = v ? (typeof v === 'string' ? v : 'Penerima') : '';
+    updateRoomHeaderSubtitle();
+  });
+};
+
+const _v24OrigUpdateRoomSubDrv = updateRoomHeaderSubtitle;
+updateRoomHeaderSubtitle = function() {
+  _v24OrigUpdateRoomSubDrv();
+  const subEl = document.getElementById('roomTargetSub');
+  const titleEl = document.getElementById('roomTargetCustomer');
+  if (!subEl || !activeChatOrder) return;
+
+  const gAcc = activeChatOrder.guestAccess || {};
+  const isGroup = !!gAcc.joined;
+  const custClean = String(getCustomerDisplayName(activeChatOrder) || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const gName = String(gAcc.guestName || 'Penerima').trim();
+
+  if (isGroup && titleEl) {
+    titleEl.innerText = `Grup Pengiriman • ${custClean} & ${gName}`;
+  }
+
+  if (isGuestTypingDrvV24) {
+    subEl.innerHTML = `<span style="color:#ea580c; font-weight:800;">${escapeHtml(isGuestTypingDrvV24)} (Penerima) sedang mengetik...</span>`;
+    return;
+  }
+  if (isCustTypingNow && isGroup) {
+    subEl.innerHTML = `<span style="color:#1daa61; font-weight:800;">${escapeHtml(custClean)} (Pengirim) sedang mengetik...</span>`;
+    return;
+  }
+  if (isGroup) {
+    subEl.innerText = `Anda, ${custClean} (Pengirim), ${gName} (Penerima)`;
+  }
+};
+
+const _v24OrigPushDrv = pushPesanDariDriverAtauAdmin;
+pushPesanDariDriverAtauAdmin = function(payload) {
+  if (!payload || !payload.isBillMessage) {
+    return _v24OrigPushDrv(payload);
+  }
+  if (!activeChatOrderId || !activeChatOrder || isCurrentRoomReadonly) return;
+  const targetOrderId = activeChatOrderId;
+  const mine = isOrderHandledByMe(activeChatOrder) || isCurrentRoomQueueChat;
+  const asAdmin = isAdminMonitorMode && !mine;
+  const myNrp = localStorage.getItem('nl_driver_nrp') || '';
+  const senderName = asAdmin ? 'Admin NEXT LEVEL' : (driverData.driver || 'Mitra Driver');
+  const senderRole = asAdmin ? 'admin' : 'driver';
+  const jam = getJamSekarang();
+  const nowTs = Date.now();
+
+  const msgObj = {
+    sender: senderRole, senderName: senderName, senderNrp: asAdmin ? 'ADMIN' : myNrp,
+    text: payload.text || '', time: jam, timestamp: nowTs, delivered: false, read: false,
+    isBillMessage: true,
+    hideFromGuest: !!payload.hideFromGuest,
+    showToGuest: !!payload.showToGuest
+  };
+  const newMsgRef = db.ref(`${MESSAGES_NODE}/${targetOrderId}`).push();
+  newMsgRef.set(msgObj).then(() => {
+    newMsgRef.update({ delivered: true });
+    db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({ lastDelivered: true });
+  }).catch(() => {});
+
+  db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({
+    lastMessage: payload.preview || '🧾 Nota Resmi NEXT LEVEL',
+    lastSender: senderRole,
+    lastDelivered: isFirebaseConnected,
+    lastRead: false,
+    lastTimestamp: nowTs,
+    time: jam,
+    driverProgress: 'bill_sent',
+    driverProgressAt: nowTs
+  });
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/unreadCustomer`).transaction(c => (c || 0) + 1);
+  if (typeof kirimFcmPushDariDriver === 'function' && activeChatOrder && activeChatOrder.customerNrp) {
+    kirimFcmPushDariDriver('customer', String(activeChatOrder.customerNrp), `🧾 Nota dari ${senderName}`, payload.preview || 'Struk bill resmi telah dikirim', 'https://nextlevel-customer.vercel.app/');
+  }
+};
+
+function tutupModalBillVisDrvV24() {
+  document.getElementById('modalBillVisibilityDrv')?.classList.remove('open');
+}
+
+function eksekusiKirimBillDenganPrivasiV24(hideFromGuest) {
+  tutupModalBillVisDrvV24();
+  if (!currentGeneratedPlainBillText) return;
+  const previewStr = `🧾 Nota Resmi NEXT LEVEL${lastGeneratedBillMeta && lastGeneratedBillMeta.grandTotal ? ' — Rp ' + lastGeneratedBillMeta.grandTotal : ''}`;
+  pushPesanDariDriverAtauAdmin({
+    text: currentGeneratedPlainBillText,
+    preview: previewStr,
+    isBillMessage: true,
+    hideFromGuest: !!hideFromGuest,
+    showToGuest: !hideFromGuest
+  });
+  showToastMessage(hideFromGuest ? '🔒 Nota dikirim khusus ke Pengirim (tersembunyi dari Penerima)!' : '📤 Nota dikirim ke Pengirim & Penerima!');
+}
+
+const _v24OrigKirimBillChatDrv = kirimBillKeRuangChatCustomer;
+kirimBillKeRuangChatCustomer = function() {
+  if (localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
+    if (typeof cekDanKunciPendingBillSaatBoot === 'function') cekDanKunciPendingBillSaatBoot();
+    alert('⚠️ Bill belum tersimpan ke server Firebase! Pastikan masuk ke server dulu sebelum mengirim ke customer.');
+    return;
+  }
+  if (!currentGeneratedPlainBillText) return;
+  if (!activeChatOrderId || !activeChatOrder || isCurrentRoomReadonly) {
+    alert('⚠️ Tidak ada ruang chat aktif yang terbuka.');
+    return;
+  }
+  const hasGuest = !!(activeChatOrder.guestAccess && (activeChatOrder.guestAccess.joined || activeChatOrder.guestAccess.token));
+  if (hasGuest) {
+    document.getElementById('modalBillVisibilityDrv')?.classList.add('open');
+    return;
+  }
+  return _v24OrigKirimBillChatDrv();
+};
+
+const _v24OrigRenderRoomDrv = renderRoomMessages;
+renderRoomMessages = function() {
+  _v24OrigRenderRoomDrv();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+  const clearedTs = parseInt(driverClearedRoomTs[activeChatOrderId] || 0, 10);
+  const hiddenMap = driverHiddenMsgs[activeChatOrderId] || {};
+  const msgs = Object.values(activeRoomMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  const gAcc = (activeChatOrder && activeChatOrder.guestAccess) || {};
+  const isGroup = !!gAcc.joined;
+  const custClean = String(getCustomerDisplayName(activeChatOrder) || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const custPhoto = (activeChatOrder && activeChatOrder.customerPhoto) || '';
+
+  const origChildren = Array.from(box.children);
+  msgs.forEach((m, idx) => {
+    const el = origChildren[idx];
+    if (!m || !el) return;
+    if (el.classList.contains('chat-bubble-sys') || el.classList.contains('order-summary-chat-card')) return;
+
+    if (m.isBillMessage && m.hideFromGuest && !el.querySelector('.drv-bill-priv-badge')) {
+      const badge = document.createElement('div');
+      badge.className = 'drv-bill-priv-badge';
+      badge.innerText = '🔒 Bill Privat (Hanya Pengirim & Driver)';
+      const nameEl = el.querySelector('.bubble-sender-name');
+      if (nameEl && nameEl.nextSibling) el.insertBefore(badge, nameEl.nextSibling);
+      else el.prepend(badge);
+    }
+
+    if (m.mediaType === 'location') {
+      const locUrl = (m.lat && m.lng)
+        ? `https://www.google.com/maps?q=${m.lat},${m.lng}`
+        : (m.mapsLink || '');
+      const routeUrl = (m.lat && m.lng)
+        ? `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}`
+        : (m.mapsLink || '');
+
+      let existingCard = el.querySelector('.chat-loc-card');
+      if (!existingCard && routeUrl) {
+        existingCard = document.createElement('a');
+        existingCard.className = 'chat-loc-card';
+        existingCard.href = routeUrl;
+        existingCard.target = '_blank';
+        existingCard.rel = 'noopener noreferrer';
+        existingCard.innerHTML = '📍 <span>Buka Rute di Google Maps ➔</span>';
+        const nameEl = el.querySelector('.bubble-sender-name');
+        if (nameEl && nameEl.nextSibling) el.insertBefore(existingCard, nameEl.nextSibling);
+        else el.prepend(existingCard);
+      }
+
+      if (existingCard && locUrl && !el.querySelector('.btn-copy-loc-drv-v24')) {
+        const rowWrap = document.createElement('div');
+        rowWrap.className = 'drv-loc-actions-row';
+        existingCard.parentNode.insertBefore(rowWrap, existingCard);
+        rowWrap.appendChild(existingCard);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-copy-loc-drv-v24';
+        copyBtn.innerText = '📋 Salin Link';
+        copyBtn.onclick = () => salinTeksKeClipboard(locUrl, '✅ Link lokasi disalin! Tinggal tempel di Form Bill');
+        rowWrap.appendChild(copyBtn);
+      }
+    }
+
+    const isGuest = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+    const isIncoming = el.classList.contains('chat-bubble-in');
+    if (isIncoming && (isGroup || isGuest) && !el.parentElement.classList.contains('drv-grp-row')) {
+      const nameEl = el.querySelector('.bubble-sender-name');
+      const cleanGuestNm = String(m.senderName || '').replace(/^🤝\s*Penerima\s*\(?|\)$/gi, '').trim() || gAcc.guestName || 'Penerima';
+      if (nameEl) {
+        if (isGuest) {
+          nameEl.innerHTML = `<span style="color:#c2410c; font-weight:900;">${escapeHtml(cleanGuestNm)} (Penerima)</span>`;
+        } else {
+          nameEl.innerHTML = `<span style="color:#1d4ed8; font-weight:900;">${escapeHtml(custClean)} (Pengirim)</span>`;
+        }
+      }
+      const row = document.createElement('div');
+      row.className = 'drv-grp-row';
+      const av = document.createElement('div');
+      av.className = 'drv-grp-avatar ' + (isGuest ? 'role-penerima' : '');
+      if (isGuest) {
+        av.innerText = (cleanGuestNm || 'P').slice(0, 2).toUpperCase();
+      } else if (custPhoto) {
+        av.innerHTML = `<img src="${escapeHtml(custPhoto)}" alt="Pengirim">`;
+      } else {
+        av.innerText = custClean.slice(0, 2).toUpperCase();
+      }
+      el.parentNode.insertBefore(row, el);
+      row.appendChild(av);
+      row.appendChild(el);
+    }
+  });
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
 else bootDriverApp();
 </script>
@@ -17486,6 +17793,31 @@ else bootDriverApp();
     </div>
     <div id="nelaCoachProgWrap" class="nela-coach-prog-track hidden">
       <div id="nelaCoachProgBar" class="nela-coach-prog-bar"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== REVISI V24.0 DRIVER: MODAL PILIH PRIVASI STRUK BILL DI GRUP 3 PIHAK ==================== -->
+<div class="custom-modal" id="modalBillVisibilityDrv" style="z-index:780;">
+  <div class="modal-inner" style="border:2.5px solid #059669; padding:15px;">
+    <div class="flex justify-between items-center mb-2">
+      <div>
+        <h3 class="font-black" style="font-size:13.5px; color:#065f46;">🧾 Privasi Pengiriman Struk Bill</h3>
+        <div style="font-size:10.5px; color:#475569; font-weight:700;">Grup 3 Pihak aktif (ada Penerima di ruang chat ini)</div>
+      </div>
+      <button type="button" onclick="tutupModalBillVisDrvV24()" style="background:none; border:none; color:#64748b; font-size:19px; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:11.5px; color:#334155; line-height:1.48; margin-bottom:12px;">
+      Pilih siapa saja yang boleh melihat rincian struk bill &amp; nomor rekening Anda di ruang chat ini:
+    </p>
+    <div class="flex-col flex gap-2">
+      <button type="button" class="cta-button" style="background:linear-gradient(90deg, #059669 0%, #16a34a 100%); padding:12px; font-size:12px; line-height:1.35;" onclick="eksekusiKirimBillDenganPrivasiV24(true)">
+        🔒 Kirim ke Pengirim Saja (Disarankan)<br><span style="font-size:10px; font-weight:700; opacity:0.95;">Disembunyikan dari Penerima — cocok untuk hadiah / ongkir pengirim</span>
+      </button>
+      <button type="button" class="cta-button" style="background:linear-gradient(90deg, #0284c7 0%, #2563eb 100%); box-shadow:none; padding:12px; font-size:12px; line-height:1.35;" onclick="eksekusiKirimBillDenganPrivasiV24(false)">
+        👥 Tampilkan ke Pengirim &amp; Penerima<br><span style="font-size:10px; font-weight:700; opacity:0.95;">Cocok kalau Penerima yang bayar COD / minta lihat nota</span>
+      </button>
     </div>
   </div>
 </div>
