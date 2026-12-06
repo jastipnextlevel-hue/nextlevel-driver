@@ -1096,8 +1096,7 @@ body.chat-room-locked {
 /* RUANG CHAT DRIVER ALA WHATSAPP */
 #driver-page-chat-room.chat-room-fullscreen { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 100vh; height: 100dvh; z-index: 260; background: #efeae2; display: flex; flex-direction: column; overflow: hidden; padding: 0; margin: 0; }
 #driver-page-chat-room.chat-room-fullscreen.kb-open .quick-status-strip,
-#driver-page-chat-room.chat-room-fullscreen.kb-open .skema-toolbar,
-#driver-page-chat-room.chat-room-fullscreen.kb-open #roomActionStrip { display: none !important; }
+#driver-page-chat-room.chat-room-fullscreen.kb-open .skema-toolbar { display: none !important; }
 .chat-room-header-wa { background: #ffffff; color: #111b21; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px 6px; display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-shrink: 0; border-bottom: 1px solid #e9edef; z-index: 5; }
 .btn-call-header { background: transparent; border: none; color: #111b21; width: 36px; height: 36px; border-radius: 50%; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 .btn-call-header:active { background: #f0f2f5; }
@@ -1979,6 +1978,70 @@ body.chat-room-locked {
   height: 15px;
   fill: #ffffff;
   display: block;
+}
+
+
+/* ==================== REVISI V24.5 DRIVER: CLEAN WHATSAPP BUBBLES, LONG-PRESS MENU & GRUP SERAGAM ==================== */
+.btn-reply-msg-drv,
+.btn-del-msg-bubble {
+  display: none !important;
+}
+.wa-msg-sheet-backdrop-drv {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  background: rgba(15, 23, 42, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+}
+.wa-msg-sheet-backdrop-drv.open { display: flex; }
+.wa-msg-sheet-card-drv {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid #e2e8f0;
+  margin-bottom: 6px;
+}
+.wa-msg-sheet-preview-drv {
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.wa-msg-sheet-btn-drv {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+}
+.wa-msg-sheet-btn-drv:active { background: #f1f5f9; }
+.wa-msg-sheet-btn-drv.danger { color: #dc2626; }
+.drv-hdr-sub-multi {
+  white-space: normal !important;
+  line-height: 1.24 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 </style>
@@ -2983,7 +3046,7 @@ body.chat-room-locked {
         </div>
 
         <div id="chatInputControlsWrap" style="background:transparent; flex-shrink:0; position:relative;">
-          <input type="file" id="driver-file-galeri" accept="image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaDriver(event)">
+          <input type="file" id="driver-file-galeri" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaDriver(event)">
           <input type="file" id="driver-file-kamera" accept="image/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaDriver(event)">
           <input type="file" id="driver-file-video" accept="video/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaDriver(event)">
           <input type="file" id="driver-file-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaDriver(event)">
@@ -4774,6 +4837,7 @@ function initHistoryBackHandlerDriver() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal terbuka paling atas terlebih dahulu */
     const modalCloseHandlers = [
+      { id: 'modalWaMsgActionDrv', fn: () => tutupWaMsgActionSheetDrvV245() },
       { id: 'modalSimpanBankMenuDrv', fn: () => tutupModalSimpanBankMenuDrv() },
       { id: 'modalPilihKendalaDrv', fn: () => tutupModalPilihKendala() },
       { id: 'modalBankMenuDrv', fn: () => tutupModalBankMenuDrv() },
@@ -7565,8 +7629,9 @@ function muatProfilCustomerOnDemand(nrp) {
       customersProfileMap[key].photo = ph;
       jadwalkanRenderInbox();
       if (activeChatOrder && activeChatOrder.customerNrp === nrp) {
+        const isGrpDrv = !!(activeChatOrder.guestAccess && activeChatOrder.guestAccess.joined);
         const av = document.getElementById('roomCustAvatar');
-        if (av) av.innerHTML = getCustomerAvatarHtml(activeChatOrder);
+        if (av) av.innerHTML = isGrpDrv ? `<img src="${LOGO_NEXT_LEVEL}" alt="NEXT LEVEL">` : getCustomerAvatarHtml(activeChatOrder);
       }
     }
   }).catch(() => {});
@@ -12231,6 +12296,10 @@ function bukaZoomAvatarCustomerDrv(orderId, ev = null) {
   const qItem = myOrderQueuesMap && myOrderQueuesMap[orderId];
   const ord = chatOrderDatabase.find(o => o.id === orderId) || qItem || activeChatOrder;
   if (!ord) return;
+  if (ord.guestAccess && ord.guestAccess.joined && activeChatOrderId === orderId) {
+    bukaZoomFotoProfilDrv(LOGO_NEXT_LEVEL, 'Grup WhatsApp NEXT LEVEL', null);
+    return;
+  }
   const photo = getCustomerPhotoUrlForZoomDrv(ord);
   const title = getCustomerDisplayName(ord) || 'Foto Profil Customer';
   if (!photo) {
@@ -17420,7 +17489,7 @@ function batalReplyDriverV239() {
 
 function scrollHighlightBubbleDrvV239(msgKey) {
   if (!msgKey) return;
-  const el = document.querySelector(`#roomMessageList [data-drv-msg-id="${CSS.escape ? CSS.escape(msgKey) : msgKey}"]`);
+  const el = document.querySelector(`#roomMessageList [data-drv-msg-id="${(typeof CSS !== 'undefined' && typeof CSS.escape === 'function') ? CSS.escape(msgKey) : msgKey}"]`);
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.remove('drv-quote-flash');
@@ -17880,7 +17949,7 @@ kirimLinkPenerimaDariDriver = async function() {
 
     const jam = getJamSekarang(), nowTs = Date.now();
     const senderName = isAdminMonitorMode ? 'Admin NEXT LEVEL' : (driverData.driver || 'Driver NEXT LEVEL');
-    const offerText = '🔗 Kak, demi keamanan & kenyamanan bersama tanpa bertukar nomor WA pribadi, silakan ketuk tombol WhatsApp di bawah untuk membagikan *Link Chat Penerima NEXT LEVEL* ke WA penerima/pembeli/penumpang ya. Nanti begitu penerima membuka link tersebut, *halaman chat ini otomatis berubah menjadi Grup* agar kita bertiga bisa langsung koordinasi & kirim shareloc di sini 🙏';
+    const offerText = '🔗 Supaya memperlancar dan mempermudah proses pengantaran, mohon Kakak klik tombol *Bagikan link ke penerima* di bawah ini ya 🙏\n\nNanti penerima akan menerima link dari Kakak selaku pengirim/pemesan jasa supaya bisa bergabung ke room chat ini, sehingga obrolan otomatis berubah menjadi *Grup*. Jadi Kakak dan penerima sama-sama bisa memantau serta kita bisa langsung diskusi & koordinasi bersama di sini 😊';
 
     const newRef = db.ref(`${MESSAGES_NODE}/${activeChatOrderId}`).push();
     await newRef.set({
@@ -17950,6 +18019,197 @@ renderRoomMessages = function() {
       else el.appendChild(btn);
     }
   });
+};
+
+
+/* ==================== REVISI V24.5 DRIVER: HEADER GRUP SERAGAM LOGO NEXT LEVEL, ZOOM AVATAR PENGIRIM, CLEAN BUBBLES & LONG-PRESS MENU ALA WA ==================== */
+let drvLongPressCtxV245 = null;
+
+function formatDeskripsiGrupDrvV245(ord) {
+  if (!ord) return 'Pengiriman NEXT LEVEL';
+  const pl = ord.orderPayload || {};
+  const sk = String(pl.serviceKey || '').toLowerCase();
+  const svcRaw = String(ord.service || '').toLowerCase();
+  const itemRaw = String(pl.customDesc || '').split('•')[0].replace(/^(?:ambil|antar|kirim|jastip|ojek|pesanan|orderan)\s+/i, '').trim();
+  const shortItem = (itemRaw && itemRaw.length <= 26) ? itemRaw : (itemRaw ? itemRaw.slice(0, 24).trim() + '…' : '');
+  if (sk === 'ojek' || svcRaw.includes('ojek')) return shortItem ? `Ojek • ${shortItem}` : 'Ojek Panggilan';
+  if (sk === 'jastip' || svcRaw.includes('jastip')) return shortItem ? `Jastip ${shortItem}` : 'Jastip / Belanja';
+  if (sk === 'custom' || svcRaw.includes('custom') || svcRaw.includes('khusus')) return shortItem ? `Order Khusus • ${shortItem}` : 'Orderan Khusus';
+  return shortItem ? `Antar ${shortItem}` : 'Antar Pesanan';
+}
+
+function formatNamaPenerimaDrvV245(rawName) {
+  const c = String(rawName || '').replace(/^🤝\s*Penerima\s*\(?|\)$/gi, '').trim();
+  if (!c || /^penerima$/i.test(c)) return 'Penerima';
+  return `${c} (Penerima)`;
+}
+
+const _v245OrigUpdateRoomSubDrv = updateRoomHeaderSubtitle;
+updateRoomHeaderSubtitle = function() {
+  _v245OrigUpdateRoomSubDrv();
+  const titleEl = document.getElementById('roomTargetCustomer');
+  const subEl = document.getElementById('roomTargetSub');
+  const avEl = document.getElementById('roomCustAvatar');
+  if (!activeChatOrder) return;
+  const gAcc = activeChatOrder.guestAccess || {};
+  if (!gAcc.joined) {
+    if (subEl) subEl.classList.remove('drv-hdr-sub-multi');
+    return;
+  }
+
+  const custClean = String(getCustomerDisplayName(activeChatOrder) || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const gLbl = formatNamaPenerimaDrvV245(gAcc.guestName);
+  const descTxt = formatDeskripsiGrupDrvV245(activeChatOrder);
+
+  if (avEl) avEl.innerHTML = `<img src="${LOGO_NEXT_LEVEL}" alt="NEXT LEVEL">`;
+  if (titleEl) titleEl.innerText = 'Grup WhatsApp NEXT LEVEL';
+  if (subEl) {
+    subEl.classList.add('drv-hdr-sub-multi');
+    if (isGuestTypingDrvV24) {
+      subEl.innerHTML = `<span style="color:#ea580c; font-weight:800;">${escapeHtml(formatNamaPenerimaDrvV245(isGuestTypingDrvV24))} sedang mengetik...</span>`;
+    } else if (isCustTypingNow) {
+      subEl.innerHTML = `<span style="color:#1daa61; font-weight:800;">${escapeHtml(custClean)} (Pengirim) sedang mengetik...</span>`;
+    } else {
+      subEl.innerText = `${descTxt} • Anda (Driver), ${custClean} (Pengirim), ${gLbl}`;
+    }
+  }
+};
+
+function pasangLongPressMenuChatDrvV245() {
+  const box = document.getElementById('roomMessageList');
+  if (!box || box.dataset.v245LongPress === '1') return;
+  box.dataset.v245LongPress = '1';
+
+  let lpTimer = null, startX = 0, startY = 0;
+
+  const triggerMenu = (bub) => {
+    if (!bub) return;
+    const msgId = bub.getAttribute('data-drv-msg-id') || bub.getAttribute('data-msg-id') || '';
+    if (!msgId) return;
+    bukaWaMsgActionSheetDrvV245(msgId);
+  };
+
+  box.addEventListener('touchstart', (ev) => {
+    if (!ev.touches || ev.touches.length !== 1) return;
+    const bub = ev.target.closest('.chat-bubble-in, .chat-bubble-out, .chat-bubble-admin');
+    if (!bub) return;
+    startX = ev.touches[0].clientX;
+    startY = ev.touches[0].clientY;
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(() => {
+      try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+      triggerMenu(bub);
+    }, 480);
+  }, { passive: true });
+
+  box.addEventListener('touchmove', (ev) => {
+    if (!lpTimer || !ev.touches || !ev.touches[0]) return;
+    if (Math.abs(ev.touches[0].clientX - startX) > 12 || Math.abs(ev.touches[0].clientY - startY) > 12) {
+      clearTimeout(lpTimer); lpTimer = null;
+    }
+  }, { passive: true });
+
+  box.addEventListener('touchend', () => { clearTimeout(lpTimer); lpTimer = null; }, { passive: true });
+  box.addEventListener('touchcancel', () => { clearTimeout(lpTimer); lpTimer = null; }, { passive: true });
+
+  box.addEventListener('contextmenu', (ev) => {
+    const bub = ev.target.closest('.chat-bubble-in, .chat-bubble-out, .chat-bubble-admin');
+    if (!bub) return;
+    ev.preventDefault();
+    triggerMenu(bub);
+  });
+}
+
+function bukaWaMsgActionSheetDrvV245(msgId) {
+  if (!activeChatOrderId || !activeRoomMessagesMap) return;
+  const m = activeRoomMessagesMap[msgId];
+  if (!m) return;
+  const isMine = (m.sender === 'driver' || m.sender === 'admin');
+  const canDeleteAll = isMine && !m.deletedForAll && !m.isBillMessage && m.sender !== 'system' && !isCurrentRoomReadonly;
+  const copyText = m.mapsLink || (m.lat && m.lng ? `https://www.google.com/maps?q=${m.lat},${m.lng}` : (m.text || ''));
+
+  drvLongPressCtxV245 = { msgId, m, copyText, canDeleteAll };
+  const prevEl = document.getElementById('waSheetPreviewDrv');
+  if (prevEl) prevEl.innerText = (copyText || 'Pesan').replace(/\s+/g, ' ').slice(0, 80);
+
+  document.getElementById('waSheetBtnReplyDrv')?.classList.toggle('hidden', !!m.deletedForAll);
+  document.getElementById('waSheetBtnCopyDrv')?.classList.toggle('hidden', !copyText || !!m.deletedForAll);
+  document.getElementById('waSheetBtnDelAllDrv')?.classList.toggle('hidden', !canDeleteAll);
+  document.getElementById('modalWaMsgActionDrv')?.classList.add('open');
+}
+
+function tutupWaMsgActionSheetDrvV245() {
+  document.getElementById('modalWaMsgActionDrv')?.classList.remove('open');
+  drvLongPressCtxV245 = null;
+}
+
+function aksiWaSheetDrvV245(action) {
+  const ctx = drvLongPressCtxV245;
+  tutupWaMsgActionSheetDrvV245();
+  if (!ctx || !activeChatOrderId) return;
+
+  if (action === 'reply') {
+    setReplyTargetDriverV239(ctx.msgId);
+  } else if (action === 'copy') {
+    if (ctx.copyText) salinTeksKeClipboard(ctx.copyText, '✅ Pesan disalin!');
+  } else if (action === 'delete_me') {
+    hapusPesanBubbleUntukSaya(ctx.msgId);
+  } else if (action === 'delete_all' && ctx.canDeleteAll) {
+    if (!confirm('🚫 Hapus pesan ini untuk semua orang di chat ini?')) return;
+    db.ref(`${MESSAGES_NODE}/${activeChatOrderId}/${ctx.msgId}`).update({
+      deletedForAll: true,
+      text: '🚫 Pesan ini telah dihapus',
+      media: null,
+      mediaType: null,
+      mapsLink: null,
+      lat: null,
+      lng: null,
+      replyTo: null,
+      fileName: null,
+      audioDuration: null
+    }).then(() => {
+      showToastMessage('🚫 Pesan dihapus untuk semua orang');
+    }).catch(() => showToastMessage('❌ Gagal menghapus pesan'));
+  }
+}
+
+const _v245OrigRenderRoomDrv = renderRoomMessages;
+renderRoomMessages = function() {
+  _v245OrigRenderRoomDrv();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+
+  const custClean = String(getCustomerDisplayName(activeChatOrder) || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const custPhoto = getCustomerPhotoUrlForZoomDrv(activeChatOrder);
+
+  box.querySelectorAll('[data-drv-msg-id]').forEach((el) => {
+    const mid = el.getAttribute('data-drv-msg-id');
+    const m = mid && activeRoomMessagesMap ? activeRoomMessagesMap[mid] : null;
+    if (!m) return;
+
+    const rowParent = el.parentElement;
+    if (rowParent && rowParent.classList.contains('drv-grp-row')) {
+      const av = rowParent.querySelector('.drv-grp-avatar');
+      const nameEl = el.querySelector('.bubble-sender-name');
+      const isGuest = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+      if (isGuest && nameEl) {
+        const gLbl = formatNamaPenerimaDrvV245(m.senderName || (activeChatOrder && activeChatOrder.guestAccess && activeChatOrder.guestAccess.guestName));
+        nameEl.innerHTML = `<span style="color:#c2410c; font-weight:900;">${escapeHtml(gLbl)}</span>`;
+      }
+      if (!isGuest && av && custPhoto) {
+        av.style.cursor = 'pointer';
+        av.onclick = (e) => bukaZoomFotoProfilDrv(custPhoto, `${custClean} (Pengirim)`, e);
+      }
+    }
+
+    if (m.deletedForAll) {
+      const nameEl = el.querySelector('.bubble-sender-name');
+      const metaEl = el.querySelector('.chat-bubble-meta');
+      el.innerHTML = (nameEl ? nameEl.outerHTML : '') + '<div style="font-style:italic; color:#64748b; font-size:12.5px;">🚫 Pesan ini telah dihapus</div>' + (metaEl ? metaEl.outerHTML : '');
+    }
+  });
+
+  pasangLongPressMenuChatDrvV245();
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
@@ -18088,6 +18348,19 @@ else bootDriverApp();
         👥 Tampilkan ke Pengirim &amp; Penerima<br><span style="font-size:10px; font-weight:700; opacity:0.95;">Cocok kalau Penerima yang bayar COD / minta lihat nota</span>
       </button>
     </div>
+  </div>
+</div>
+
+
+<!-- ==================== V24.5 DRIVER: MENU TEKAN LAMA PESAN ALA WHATSAPP ==================== -->
+<div id="modalWaMsgActionDrv" class="wa-msg-sheet-backdrop-drv" onclick="if(event.target.id==='modalWaMsgActionDrv') tutupWaMsgActionSheetDrvV245()">
+  <div class="wa-msg-sheet-card-drv">
+    <div id="waSheetPreviewDrv" class="wa-msg-sheet-preview-drv">Opsi Pesan</div>
+    <button type="button" id="waSheetBtnReplyDrv" class="wa-msg-sheet-btn-drv" onclick="aksiWaSheetDrvV245('reply')"><span>↩️</span><span>Balas Pesan</span></button>
+    <button type="button" id="waSheetBtnCopyDrv" class="wa-msg-sheet-btn-drv" onclick="aksiWaSheetDrvV245('copy')"><span>📋</span><span>Salin Teks / Link</span></button>
+    <button type="button" class="wa-msg-sheet-btn-drv" onclick="aksiWaSheetDrvV245('delete_me')"><span>🗑️</span><span>Hapus untuk Saya</span></button>
+    <button type="button" id="waSheetBtnDelAllDrv" class="wa-msg-sheet-btn-drv danger hidden" onclick="aksiWaSheetDrvV245('delete_all')"><span>🚫</span><span>Hapus untuk Semua Orang</span></button>
+    <button type="button" class="wa-msg-sheet-btn-drv" style="justify-content:center; color:#64748b; border-bottom:none;" onclick="tutupWaMsgActionSheetDrvV245()">Batal</button>
   </div>
 </div>
 
