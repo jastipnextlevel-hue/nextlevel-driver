@@ -1885,6 +1885,102 @@ body.chat-room-locked {
   font-weight: 900;
 }
 
+
+/* ==================== REVISI V24.1: INLINE VISUAL ICONS (GOOGLE MAPS, TITIK BIRU, PIN MERAH, BAGIKAN, SALIN, LAMPIRAN, KAMERA, TITIK TIGA, FOTO NELA) ==================== */
+.nl-ico-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -4px;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  margin: 0 2px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.nl-ico-badge svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.nl-ico-badge.round {
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #22c55e;
+}
+.nl-ico-badge.round img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nl-ico-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: -2px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 1px 7px 1px 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 2px;
+}
+.nl-ico-copy-pill svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+
+/* ==================== REVISI V24.2 DRIVER: TOMBOL KREM LOGO WA HIJAU BAGIKAN LINK PENERIMA ==================== */
+.wa-share-cream-btn-drv {
+  width: 100%;
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef9eb 100%);
+  color: #111827;
+  border: 1.5px solid #25d366;
+  border-radius: 11px;
+  padding: 9px 10px;
+  font-size: 11.2px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.18);
+  text-align: left;
+  line-height: 1.3;
+}
+.wa-share-cream-btn-drv:active {
+  transform: scale(0.98);
+  background: #f0fdf4;
+}
+.wa-logo-green-circle-drv {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #25d366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wa-logo-green-circle-drv svg {
+  width: 15px;
+  height: 15px;
+  fill: #ffffff;
+  display: block;
+}
+
 </style>
 </head>
 <body>
@@ -4003,10 +4099,9 @@ body.chat-room-locked {
         </div>
 
         <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-left:4px solid #0284c7; border-radius:11px; padding:9px 10px; font-size:11.8px; line-height:1.45; color:#0f172a;">
-          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Mentok / Tetap Tidak Bisa? Pakai Cara Bagikan &amp; Tempel Link Maps:</div>
-          <div>1. Buka aplikasi <b>Google Maps</b> di HP, lalu arahkan/ketuk titik lokasi yang dimaksud.</div>
-          <div>2. Ketuk tombol <b>Bagikan</b> → pilih <b>Salin link</b>.</div>
-          <div>3. Kembali ke aplikasi NEXT LEVEL Driver, lalu <b>tempel (paste) link</b> tersebut ke kolom link lokasi.</div>
+          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Cara Tercepat Lewat Aplikasi Google Maps (Pastikan Maps Ter-update di Play Store):</div>
+          <div>• <b>Lokasi Sekarang:</b> Buka aplikasi <b>Maps</b> → tunggu muncul <b>titik biru</b> → ketuk <b>ikon Bagikan</b> di kanan → ketuk <b>Salin</b> → tempel di kolom link.</div>
+          <div>• <b>Tandai Titik Sendiri di Peta:</b> Buka <b>Maps</b> → <b>arahkan peta ke lokasi yang diinginkan</b> → <b>perbesar wilayahnya pakai 2 jari</b> → <b>tekan &amp; tahan ±2 detik</b> sampai keluar <b>pin merah ("Pin dipasang")</b> → ketuk <b>Bagikan</b> → ketuk <b>Salin</b> → tempel di kolom link.</div>
         </div>
       </div>
     </div>
@@ -4535,10 +4630,34 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+
+function renderNlInlineIconsV241(htmlStr) {
+  if (!htmlStr || htmlStr.indexOf('[ICO:') === -1) return htmlStr;
+  const NELA_IMG = 'https://nextlevel-asisten.vercel.app/nela.jpg';
+  const mapIcos = {
+    '[ICO:MAPS]': '<span class="nl-ico-badge" title="Aplikasi Google Maps"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 2.13.95 4.04 2.45 5.33L12 10.5V2z"/><path fill="#4285F4" d="M12 2v8.5l4.55 3.83C18.05 13.04 19 11.13 19 9c0-3.87-3.13-7-7-7z"/><path fill="#FBBC04" d="M7.45 14.33C8.82 16.22 10.67 18.67 12 22V10.5l-4.55 3.83z"/><path fill="#34A853" d="M12 10.5V22c1.33-3.33 3.18-5.78 4.55-7.67L12 10.5z"/><circle cx="12" cy="9" r="2.7" fill="#ffffff"/></svg></span>',
+    '[ICO:BLUEDOT]': '<span class="nl-ico-badge round" style="border-color:#93c5fd; background:#dbeafe;" title="Titik Biru Lokasi Saat Ini"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#93c5fd" opacity="0.55"/><circle cx="12" cy="12" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/></svg></span>',
+    '[ICO:REDPIN]': '<span class="nl-ico-badge" style="border-color:#fca5a5; background:#fef2f2;" title="Pin Merah (Pin dipasang)"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.8" fill="#7f1d1d"/></svg></span>',
+    '[ICO:SHARE]': '<span class="nl-ico-badge" title="Ikon Bagikan"><svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6" fill="#1e293b"/><circle cx="6" cy="12" r="2.6" fill="#1e293b"/><circle cx="18" cy="19" r="2.6" fill="#1e293b"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.3"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.7"/></svg></span>',
+    '[ICO:COPY]': '<span class="nl-ico-copy-pill" title="Tombol Salin"><svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Salin</span>',
+    '[ICO:CLIP]': '<span class="nl-ico-badge" title="Ikon Lampiran (Penjepit Kertas)"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>',
+    '[ICO:CAM]': '<span class="nl-ico-badge" title="Ikon Kamera"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>',
+    '[ICO:MENU3]': '<span class="nl-ico-badge" title="Titik Tiga Pojok Kanan Atas"><svg viewBox="0 0 24 24" fill="#0f172a"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></span>',
+    '[ICO:NELA]': '<span class="nl-ico-badge round" title="Tanya Nela"><img src="' + NELA_IMG + '" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela"></span>'
+  };
+  let out = htmlStr;
+  Object.keys(mapIcos).forEach(tok => {
+    out = out.split(tok).join(mapIcos[tok]);
+  });
+  return out;
+}
+
 function formatRichTextWithLinks(rawText) {
   let html = escapeHtml(rawText || '');
   html = html.replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  html = html.replace(/(^|\s)_([^_\n]+)_(?=\s|[.,!?):]|$)/g, '$1<i>$2</i>');
   html = html.replace(/(https?:\/\/[^\s<]+)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#0284c7; text-decoration:underline; font-weight:800; word-break:break-all;">$1</a>');
+  html = renderNlInlineIconsV241(html);
   html = html.replace(/\n/g, '<br>');
   return html;
 }
@@ -17679,6 +17798,151 @@ renderRoomMessages = function() {
       el.parentNode.insertBefore(row, el);
       row.appendChild(av);
       row.appendChild(el);
+    }
+  });
+};
+
+
+/* ==================== REVISI V24.2 DRIVER: TOMBOL WA KREM BAGIKAN LINK PENERIMA, KETERANGAN AUTO-GRUP & JUDUL GRUP DINAMIS (SEMUA 4 JASA) ==================== */
+const WA_SVG_PATH_DRV_V242 = 'M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z';
+
+function buatJudulGrupPengirimanDrvV242(ord) {
+  if (!ord) return 'Grup Pesanan NEXT LEVEL';
+  const pl = ord.orderPayload || {};
+  const sk = String(pl.serviceKey || '').toLowerCase();
+  const svcRaw = String(ord.service || '').toLowerCase();
+  const itemRaw = String(pl.customDesc || '').split('•')[0].replace(/^(?:ambil|antar|kirim|jastip|ojek|pesanan|orderan)\s+/i, '').trim();
+  const shortItem = (itemRaw && itemRaw.length <= 24) ? itemRaw : (itemRaw ? itemRaw.slice(0, 22).trim() + '…' : '');
+  const custClean = String(getCustomerDisplayName(ord) || 'Customer').split('-')[0].trim() || 'Customer';
+
+  if (sk === 'ojek' || svcRaw.includes('ojek')) {
+    return shortItem ? `Grup Ojek • ${shortItem}` : `Grup Ojek • ${custClean}`;
+  }
+  if (sk === 'jastip' || svcRaw.includes('jastip')) {
+    return shortItem ? `Grup Jastip ${shortItem}` : `Grup Jastip • ${custClean}`;
+  }
+  if (sk === 'custom' || svcRaw.includes('custom') || svcRaw.includes('khusus')) {
+    return shortItem ? `Grup Order Khusus • ${shortItem}` : `Grup Order Khusus • ${custClean}`;
+  }
+  if (sk === 'ambil' || svcRaw.includes('ambil') || svcRaw.includes('antar')) {
+    return shortItem ? `Grup Antar ${shortItem}` : `Grup Antar Pesanan`;
+  }
+  return shortItem ? `Grup Pesanan • ${shortItem}` : `Grup Pesanan • ${custClean}`;
+}
+
+async function bagikanLinkPenerimaViaWaDriverV242(orderId) {
+  const oid = orderId || activeChatOrderId;
+  if (!oid) return;
+  try {
+    const snap = await db.ref(`${ORDERS_NODE}/${oid}/guestAccess`).once('value');
+    let ga = snap.val();
+    if (!ga || !ga.token) {
+      const newTok = Math.random().toString(36).slice(2, 7) + Math.random().toString(36).slice(2, 7);
+      ga = { token: newTok, active: true, createdAt: Date.now() };
+      await db.ref(`${ORDERS_NODE}/${oid}/guestAccess`).set(ga);
+    }
+    const url = `https://nextlevel-customer.vercel.app/?guestOrder=${encodeURIComponent(oid)}&gt=${encodeURIComponent(ga.token)}`;
+    const dName = (activeChatOrder && activeChatOrder.driverName) || driverData.driver || 'Driver NEXT LEVEL';
+    const waTxt = `Halo Kak! Ini link grup chat pengiriman *NEXT LEVEL* bersama driver *${dName}*.\n\nSilakan klik link di bawah ini (langsung buka di Chrome, tanpa download & tanpa daftar) untuk kirim lokasi/patokan dan koordinasi langsung di grup:\n${url}`;
+    salinTeksKeClipboard(url, '📋 Link Penerima disalin & membuka WhatsApp...');
+    window.open(`https://wa.me/?text=${encodeURIComponent(waTxt)}`, '_blank');
+  } catch (e) {
+    showToastMessage('❌ Gagal menyiapkan link penerima.');
+  }
+}
+
+kirimLinkPenerimaDariDriver = async function() {
+  if (!activeChatOrderId || !activeChatOrder) {
+    showToastMessage('⚠️ Tidak ada pesanan aktif.');
+    return;
+  }
+  if (isCurrentRoomReadonly || activeChatOrder.status === 'selesai' || activeChatOrder.status === 'dibatalkan') {
+    showToastMessage('⚠️ Pesanan ini sudah tidak aktif.');
+    return;
+  }
+  if (!confirm('🔗 Kirim tombol WhatsApp Link Penerima ke layar Customer?\n\nBerlaku untuk semua layanan (Jastip, Ojek, Ambil/Antar, maupun Orderan Khusus). Begitu penerima membuka link tersebut, ruang chat ini otomatis berubah menjadi Grup 3 Pihak!')) {
+    return;
+  }
+
+  try {
+    const snap = await db.ref(`${ORDERS_NODE}/${activeChatOrderId}/guestAccess`).once('value');
+    let ga = snap.val();
+    if (!ga || !ga.token) {
+      const newTok = Math.random().toString(36).slice(2, 7) + Math.random().toString(36).slice(2, 7);
+      ga = { token: newTok, active: true, createdAt: Date.now() };
+      await db.ref(`${ORDERS_NODE}/${activeChatOrderId}/guestAccess`).set(ga);
+    }
+
+    const jam = getJamSekarang(), nowTs = Date.now();
+    const senderName = isAdminMonitorMode ? 'Admin NEXT LEVEL' : (driverData.driver || 'Driver NEXT LEVEL');
+    const offerText = '🔗 Kak, demi keamanan & kenyamanan bersama tanpa bertukar nomor WA pribadi, silakan ketuk tombol WhatsApp di bawah untuk membagikan *Link Chat Penerima NEXT LEVEL* ke WA penerima/pembeli/penumpang ya. Nanti begitu penerima membuka link tersebut, *halaman chat ini otomatis berubah menjadi Grup* agar kita bertiga bisa langsung koordinasi & kirim shareloc di sini 🙏';
+
+    const newRef = db.ref(`${MESSAGES_NODE}/${activeChatOrderId}`).push();
+    await newRef.set({
+      sender: isAdminMonitorMode ? 'admin' : 'driver',
+      senderName: senderName,
+      msgType: 'share_guest_link_offer',
+      text: offerText,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: false
+    });
+    await db.ref(`${ORDERS_NODE}/${activeChatOrderId}`).update({
+      lastMessage: '🔗 Mengirim tombol Link Grup Penerima',
+      lastSender: isAdminMonitorMode ? 'admin' : 'driver',
+      lastTimestamp: nowTs,
+      time: jam
+    });
+    db.ref(`${ORDERS_NODE}/${activeChatOrderId}/unreadCustomer`).transaction(c => (c || 0) + 1);
+    if (typeof kirimFcmPushDariDriver === 'function' && activeChatOrder.customerNrp) {
+      kirimFcmPushDariDriver('customer', String(activeChatOrder.customerNrp), `🔗 Link Grup Penerima dari ${senderName}`, 'Ketuk tombol WhatsApp di chat untuk membagikan link ke penerima.', 'https://nextlevel-customer.vercel.app/');
+    }
+    showToastMessage('✅ Tombol Link Grup Penerima terkirim ke Customer!');
+  } catch (e) {
+    showToastMessage('❌ Gagal mengirim link penerima. Periksa sinyal Anda.');
+  }
+};
+
+// Update header Grup Driver dengan judul dinamis sesuai layanan/item
+const _v242OrigUpdateRoomSubDrv = updateRoomHeaderSubtitle;
+updateRoomHeaderSubtitle = function() {
+  _v242OrigUpdateRoomSubDrv();
+  const titleEl = document.getElementById('roomTargetCustomer');
+  if (!titleEl || !activeChatOrder) return;
+  const gAcc = activeChatOrder.guestAccess || {};
+  if (gAcc.joined) {
+    titleEl.innerText = buatJudulGrupPengirimanDrvV242(activeChatOrder);
+  }
+};
+
+// Tampilkan tombol krem berlogo WhatsApp hijau pada bubble share_guest_link_offer di layar Driver juga!
+const _v242OrigRenderRoomDrv = renderRoomMessages;
+renderRoomMessages = function() {
+  _v242OrigRenderRoomDrv();
+  const box = document.getElementById('roomMessageList');
+  if (!box || !activeChatOrderId) return;
+  const clearedTs = parseInt(driverClearedRoomTs[activeChatOrderId] || 0, 10);
+  const hiddenMap = driverHiddenMsgs[activeChatOrderId] || {};
+  const msgs = Object.values(activeRoomMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  const children = Array.from(box.children);
+  msgs.forEach((m, idx) => {
+    let el = children[idx];
+    if (!m || !el) return;
+    if (el.classList.contains('drv-grp-row')) el = el.querySelector('.chat-bubble-in');
+    if (!el) return;
+    if (m.msgType === 'share_guest_link_offer' && !el.querySelector('.wa-share-cream-btn-drv')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wa-share-cream-btn-drv';
+      btn.innerHTML = `<span class="wa-logo-green-circle-drv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WA_SVG_PATH_DRV_V242}"/></svg></span><span style="flex:1; min-width:0;">Klik di sini untuk membagikan link ke penerima</span><span style="color:#16a34a; font-weight:900;">➔</span>`;
+      btn.onclick = () => bagikanLinkPenerimaViaWaDriverV242(activeChatOrderId);
+      const metaEl = el.querySelector('.chat-bubble-meta');
+      if (metaEl) el.insertBefore(btn, metaEl);
+      else el.appendChild(btn);
     }
   });
 };
