@@ -8652,20 +8652,7 @@ function prosesAmbilPesananResmi(orderId) {
       read: true
     });
 
-    /* TAHAP 4: CETAK KARTU RINGKASAN PESANAN RAPI OTOMATIS DI RUANG CHAT */
-    if (orderPayloadObj) {
-      db.ref(`${MESSAGES_NODE}/${orderId}`).push({
-        sender: "system",
-        senderName: "Ringkasan Pesanan NEXT LEVEL",
-        msgType: "order_summary_card",
-        orderPayload: orderPayloadObj,
-        text: "📋 Ringkasan Pesanan Resmi (ketuk tombol Salin Link pada tiap lokasi Maps)",
-        time: jam,
-        timestamp: nowTs + 5,
-        delivered: true,
-        read: true
-      });
-    }
+    /* V27.0: Kartu Ringkasan Pesanan dihapus dari room chat karena histori chat awal Nela sudah tampil rapi di kiri */
 
     if (ordLocal) {
       ordLocal.status = "aktif";
@@ -9059,18 +9046,28 @@ function renderRoomMessages() {
     return;
   }
 
+  const NELA_AVATAR_DRV_V27 = 'https://nextlevel-asisten.vercel.app/nela.jpg';
   box.innerHTML = msgs.map(m => {
-    if (m.msgType === 'order_summary_card' && m.orderPayload) {
-      return renderKartuRingkasanOrderDiChat(m.orderPayload, m.time);
+    if (m.msgType === 'order_summary_card') {
+      return '<div class="order-summary-chat-card hidden" style="display:none !important;"></div>';
     }
-    if (m.sender === 'system') {
+    const isNelaMsgDrv = (
+      m.sender === 'nela' ||
+      m.msgType === 'nela_handover_bye' ||
+      m.msgType === 'nela_waiting_driver' ||
+      m._key === '_nela_handover_bye' ||
+      (m.sender === 'system' && /^🤖\s*Nela:/i.test(String(m.text || '')))
+    );
+    if (m.sender === 'system' && !isNelaMsgDrv) {
       return `<div class="chat-bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
     }
-    const isOut = (m.sender === 'driver' || m.sender === 'admin');
-    const bubbleClass = m.sender === 'admin' ? 'chat-bubble-admin' : (isOut ? 'chat-bubble-out' : 'chat-bubble-in');
-    const senderLabel = m.sender === 'admin'
-      ? '~ Admin NEXT LEVEL'
-      : (isOut ? `~ ${escapeHtml(m.senderName || driverData.driver || 'Driver')}` : escapeHtml(getCustomerDisplayName(activeChatOrder)));
+    const isOut = !isNelaMsgDrv && (m.sender === 'driver' || m.sender === 'admin');
+    const bubbleClass = isNelaMsgDrv ? 'chat-bubble-in' : (m.sender === 'admin' ? 'chat-bubble-admin' : (isOut ? 'chat-bubble-out' : 'chat-bubble-in'));
+    const senderLabel = isNelaMsgDrv
+      ? `<span style="display:inline-flex; align-items:center; gap:5px; color:#047857;"><img src="${NELA_AVATAR_DRV_V27}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela" style="width:16px; height:16px; border-radius:50%; object-fit:cover; border:1px solid #22c55e;"><span>Nela (Next Level Asisten)</span></span>`
+      : (m.sender === 'admin'
+          ? '~ Admin NEXT LEVEL'
+          : (isOut ? `~ ${escapeHtml(m.senderName || driverData.driver || 'Driver')}` : escapeHtml(getCustomerDisplayName(activeChatOrder))));
 
     let mediaHtml = '';
     if (m.media) {
@@ -9089,7 +9086,7 @@ function renderRoomMessages() {
       <div class="${bubbleClass}">
         <div class="bubble-sender-name">${senderLabel}</div>
         ${mediaHtml}
-        ${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}
+        ${m.text ? `<div>${formatRichTextWithLinks(isNelaMsgDrv ? String(m.text).replace(/^🤖\s*Nela:\s*/i, '') : m.text)}</div>` : ''}
         <div class="chat-bubble-meta">
           <button type="button" class="btn-del-msg-bubble" onclick="hapusPesanBubbleUntukSaya('${m._key}')" title="Hapus di layar saya">🗑️</button>
           <span>${escapeHtml(m.time || '')}</span>
@@ -17846,13 +17843,16 @@ renderRoomMessages = function() {
       }
     }
 
-    const isGuest = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+    const isNelaGrp = (m.sender === 'nela' || m.msgType === 'nela_handover_bye' || m.msgType === 'nela_waiting_driver' || m._key === '_nela_handover_bye' || (m.sender === 'system' && /^🤖\s*Nela:/i.test(String(m.text || ''))));
+    const isGuest = !isNelaGrp && !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
     const isIncoming = el.classList.contains('chat-bubble-in');
     if (isIncoming && (isGroup || isGuest) && !el.parentElement.classList.contains('drv-grp-row')) {
       const nameEl = el.querySelector('.bubble-sender-name');
       const cleanGuestNm = String(m.senderName || '').replace(/^🤝\s*Penerima\s*\(?|\)$/gi, '').trim() || gAcc.guestName || 'Penerima';
       if (nameEl) {
-        if (isGuest) {
+        if (isNelaGrp) {
+          nameEl.innerHTML = `<span style="color:#047857; font-weight:900;">Nela (Next Level Asisten)</span>`;
+        } else if (isGuest) {
           nameEl.innerHTML = `<span style="color:#c2410c; font-weight:900;">${escapeHtml(cleanGuestNm)} (Penerima)</span>`;
         } else {
           nameEl.innerHTML = `<span style="color:#1d4ed8; font-weight:900;">${escapeHtml(custClean)} (Pengirim)</span>`;
@@ -17862,7 +17862,9 @@ renderRoomMessages = function() {
       row.className = 'drv-grp-row';
       const av = document.createElement('div');
       av.className = 'drv-grp-avatar ' + (isGuest ? 'role-penerima' : '');
-      if (isGuest) {
+      if (isNelaGrp) {
+        av.innerHTML = `<img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela">`;
+      } else if (isGuest) {
         av.innerText = (cleanGuestNm || 'P').slice(0, 2).toUpperCase();
       } else if (custPhoto) {
         av.innerHTML = `<img src="${escapeHtml(custPhoto)}" alt="Pengirim">`;
@@ -18196,7 +18198,8 @@ renderRoomMessages = function() {
         const gLbl = formatNamaPenerimaDrvV245(m.senderName || (activeChatOrder && activeChatOrder.guestAccess && activeChatOrder.guestAccess.guestName));
         nameEl.innerHTML = `<span style="color:#c2410c; font-weight:900;">${escapeHtml(gLbl)}</span>`;
       }
-      if (!isGuest && av && custPhoto) {
+      const isNelaV245 = (m.sender === 'nela' || m.msgType === 'nela_handover_bye' || m.msgType === 'nela_waiting_driver' || m._key === '_nela_handover_bye');
+      if (!isGuest && !isNelaV245 && av && custPhoto) {
         av.style.cursor = 'pointer';
         av.onclick = (e) => bukaZoomFotoProfilDrv(custPhoto, `${custClean} (Pengirim)`, e);
       }
@@ -18210,6 +18213,83 @@ renderRoomMessages = function() {
   });
 
   pasangLongPressMenuChatDrvV245();
+};
+
+
+/* ==================== REVISI V27.0 DRIVER: POP-UP PESANAN RINGKAS & LIHAT VIDEO WAJAH 2 DETIK CUSTOMER BARU ==================== */
+function bersihkanTeksKebutuhanDrvV27(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const mNeed = s.match(/(?:Keperluan\s*\/\s*Kebutuhan|Kebutuhan\s*\/\s*Keperluan|Tuliskan\s+kebutuhan\s*\/\s*keperluan\s+anda)\s*:\s*([^\n]+)/i);
+  if (mNeed && mNeed[1] && mNeed[1].trim()) return mNeed[1].trim();
+  if (/Halo\s+(?:Kak|Nela)/i.test(s) && /(?:Kabupaten|Kecamatan|Butuh\s+Driver)/i.test(s)) return '';
+  return s.split('•')[0].trim();
+}
+
+const _v27OrigBuildDetailPayloadDrv = buildHtmlDetailOrderPayload;
+buildHtmlDetailOrderPayload = function(ord, payload) {
+  const pl = payload || (ord && ord.orderPayload) || null;
+  if (pl && pl.viaNelaConcierge) {
+    const cleanNeed = bersihkanTeksKebutuhanDrvV27(pl.customDesc || pl.driverNote || (ord && ord.lastMessage) || '');
+    const areaLbl = (ord && ord.pickupArea) || pl.pickupLabel || 'Batujajar';
+    const lines = [
+      `<div><b>Layanan:</b> ${escapeHtml((ord && ord.service) || pl.serviceKey || 'Pesanan NEXT LEVEL')}</div>`,
+      `<div class="mt-1"><b>📍 Wilayah Diminta:</b> ${escapeHtml(areaLbl)}</div>`
+    ];
+    if (cleanNeed) {
+      lines.push(`<div class="mt-1"><b>📝 Keperluan Customer:</b> ${escapeHtml(cleanNeed)}</div>`);
+    }
+    if (pl.pickupMapsLink) {
+      lines.push(`<div class="mt-1"><a href="${escapeHtml(pl.pickupMapsLink)}" target="_blank" style="color:#0284c7; font-weight:800;">🔗 Buka Google Maps Customer</a></div>`);
+    }
+    lines.push(`<div class="mt-2" style="font-size:10.8px; color:#475569; font-style:italic;">💬 Detail lengkap (titik jemput/antar &amp; rincian) langsung dibahas bersama customer di room chat setelah Terima.</div>`);
+    return lines.join('');
+  }
+  return _v27OrigBuildDetailPayloadDrv(ord, payload);
+};
+
+// Hook bukaModalDetailAntrean -> Untuk Customer Baru, tampilkan tombol "🎥 Lihat Video Wajah 2 Detik Customer Baru" di dalam pop-up pesanan masuk (TIDAK pernah tampil di room chat & No. WA tetap rahasia di Admin!)
+const _v27OrigBukaDetailAntreDrv = bukaModalDetailAntrean;
+bukaModalDetailAntrean = function(orderId) {
+  _v27OrigBukaDetailAntreDrv(orderId);
+  const bodyEl = document.getElementById('qDetailOrderBody');
+  const qItem = myOrderQueuesMap && myOrderQueuesMap[orderId];
+  const ord = chatOrderDatabase.find(o => o.id === orderId) || qItem;
+  if (!bodyEl || !ord || !ord.customerNrp) return;
+
+  const custKey = toCustomerFbKey(ord.customerNrp);
+  if (!custKey) return;
+
+  const holderId = 'v27NewCustFaceBox_' + String(orderId).replace(/[^a-zA-Z0-9_-]/g, '');
+  const oldHolder = document.getElementById(holderId);
+  if (oldHolder) oldHolder.remove();
+
+  const holder = document.createElement('div');
+  holder.id = holderId;
+  holder.className = 'mt-2';
+  bodyEl.appendChild(holder);
+
+  db.ref('customers/' + custKey).once('value').then((snap) => {
+    const cv = snap.val();
+    if (!cv) return;
+    const isTrusted = !!(cv.isTrustedWa || parseInt(cv.completedOrders || 0, 10) >= 1);
+    const faceVid = cv.onboardingFaceVideo || '';
+    if (isTrusted || !faceVid) return;
+
+    const vidWrapId = holderId + '_vid';
+    holder.innerHTML = `
+      <div style="background:#eff6ff; border:1.5px solid #60a5fa; border-radius:11px; padding:9px 10px;">
+        <div style="font-size:11px; font-weight:900; color:#1e3a8a; margin-bottom:5px;">🛡️ Verifikasi Pelanggan Baru (Video 2 Detik)</div>
+        <button type="button" onclick="const v=document.getElementById('${vidWrapId}'); if(v){v.classList.toggle('hidden');}" style="width:100%; background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color:#ffffff; border:none; border-radius:9px; padding:8px 10px; font-size:11.5px; font-weight:900; cursor:pointer;">
+          🎥 Lihat Video Wajah Customer Baru (2 Detik)
+        </button>
+        <div id="${vidWrapId}" class="hidden" style="margin-top:8px; background:#0f172a; border-radius:9px; padding:6px;">
+          <video src="${faceVid}" controls playsinline style="width:100%; max-height:210px; border-radius:7px; display:block; background:#000;"></video>
+          <div style="font-size:9.8px; color:#cbd5e1; margin-top:4px; text-align:center;">Video ini hanya tampil di pop-up pesanan masuk (tidak masuk ke room chat).</div>
+        </div>
+      </div>
+    `;
+  }).catch(() => {});
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
