@@ -3047,7 +3047,7 @@ body.chat-room-locked {
           <div class="drv-wa-bottom-bar">
             <div class="drv-input-pill">
               <button type="button" id="btnDrvEmojiToggle" class="drv-pill-icon" onclick="toggleEmojiDrawerDriver()" title="Emoticon">😊</button>
-              <textarea id="driverChatTextInput" class="driver-chat-textarea" rows="1" placeholder="Ketik pesan" onfocus="tutupPanelChatBawahDriver()" oninput="onDriverTypingInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();kirimPesanDriver();}"></textarea>
+              <textarea id="driverChatTextInput" class="driver-chat-textarea" rows="1" placeholder="Ketik pesan" onfocus="tutupPanelChatBawahDriver()" oninput="onDriverTypingInput(this)" enterkeyhint="enter"></textarea>
               <button type="button" class="drv-pill-icon" onclick="toggleAttachMenuDriver()" title="Lampirkan">📎</button>
               <label for="driver-file-kamera" id="btnDrvCamInline" class="drv-pill-icon" title="Buka Kamera">📷</label>
             </div>
@@ -4099,9 +4099,14 @@ body.chat-room-locked {
         </div>
 
         <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-left:4px solid #0284c7; border-radius:11px; padding:9px 10px; font-size:11.8px; line-height:1.45; color:#0f172a;">
-          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Cara Tercepat Lewat Aplikasi Google Maps (Pastikan Maps Ter-update di Play Store):</div>
-          <div>• <b>Lokasi Sekarang:</b> Buka aplikasi <b>Maps</b> → tunggu muncul <b>titik biru</b> → ketuk <b>ikon Bagikan</b> di kanan → ketuk <b>Salin</b> → tempel di kolom link.</div>
-          <div>• <b>Tandai Titik Sendiri di Peta:</b> Buka <b>Maps</b> → <b>arahkan peta ke lokasi yang diinginkan</b> → <b>perbesar wilayahnya pakai 2 jari</b> → <b>tekan &amp; tahan ±2 detik</b> sampai keluar <b>pin merah ("Pin dipasang")</b> → ketuk <b>Bagikan</b> → ketuk <b>Salin</b> → tempel di kolom link.</div>
+          <div style="font-weight:900; color:#1e3a8a; margin-bottom:4px;">🗺️ Cara Kirim Lokasi Lewat Aplikasi Google Maps (Pastikan Maps Ter-update di Play Store):</div>
+          <div><b>1.</b> Buka aplikasi <b>Google Maps</b> di HP.</div>
+          <div><b>2.</b> Arahkan peta ke wilayah lokasi yang diinginkan (posisi saat ini / toko / titik tujuan).</div>
+          <div><b>3.</b> <b>Perbesar peta menggunakan 2 jari</b> tepat di titik lokasinya.</div>
+          <div><b>4.</b> <b>Tekan &amp; tahan layar ±2 detik</b> sampai keluar <b>pin merah ("Pin dipasang")</b> <i>(atau tunggu <b>titik biru</b> jika lokasi sekarang)</i>.</div>
+          <div><b>5.</b> Ketuk <b>ikon Bagikan</b> <i>(ikon 3 titik bercabang seperti unsur kimia — biasanya ada di kanan atas, tengah, atau bawah layar)</i>.</div>
+          <div><b>6.</b> Ketuk <b>ikon Salin</b> <i>(ikon kotak bertumpuk)</i>.</div>
+          <div><b>7.</b> Kembali ke aplikasi NEXT LEVEL lalu <b>tempel (paste) link-nya di kolom link atau room chat ini</b>.</div>
         </div>
       </div>
     </div>
