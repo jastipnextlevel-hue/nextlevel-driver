@@ -10939,7 +10939,7 @@ function tampilkanBill(billText, title = "STRUK RESMI NEXT LEVEL", isHistoryView
 function kirimBillKeRuangChatCustomer() {
   if (!currentGeneratedPlainBillText) return;
   if (!activeChatOrderId || !activeChatOrder || isCurrentRoomReadonly) { alert("⚠️ Tidak ada ruang chat aktif yang terbuka."); return; }
-  pushPesanDariDriverAtauAdmin({ text: currentGeneratedPlainBillText, preview: `🧾 Nota Resmi NEXT LEVEL${lastGeneratedBillMeta && lastGeneratedBillMeta.grandTotal ? ' — Rp ' + lastGeneratedBillMeta.grandTotal : ''}` });
+  pushPesanDariDriverAtauAdmin({ text: currentGeneratedPlainBillText, preview: `🧾 Nota Resmi NEXT LEVEL${lastGeneratedBillMeta && lastGeneratedBillMeta.grandTotal ? ' — Rp ' + lastGeneratedBillMeta.grandTotal : ''}`, isBillMessage: true });
   showToastMessage("📤 Nota resmi berhasil dikirim ke chat customer!");
 }
 
@@ -18279,17 +18279,225 @@ bukaModalDetailAntrean = function(orderId) {
     const vidWrapId = holderId + '_vid';
     holder.innerHTML = `
       <div style="background:#eff6ff; border:1.5px solid #60a5fa; border-radius:11px; padding:9px 10px;">
-        <div style="font-size:11px; font-weight:900; color:#1e3a8a; margin-bottom:5px;">🛡️ Verifikasi Pelanggan Baru (Video 2 Detik)</div>
+        <div style="font-size:11px; font-weight:900; color:#1e3a8a; margin-bottom:5px;">🛡️ Verifikasi Pelanggan Baru (Video 3 Detik • Khusus Tonton)</div>
         <button type="button" onclick="const v=document.getElementById('${vidWrapId}'); if(v){v.classList.toggle('hidden');}" style="width:100%; background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color:#ffffff; border:none; border-radius:9px; padding:8px 10px; font-size:11.5px; font-weight:900; cursor:pointer;">
-          🎥 Lihat Video Wajah Customer Baru (2 Detik)
+          🎥 Lihat Video Wajah Customer Baru (3 Detik)
         </button>
         <div id="${vidWrapId}" class="hidden" style="margin-top:8px; background:#0f172a; border-radius:9px; padding:6px;">
-          <video src="${faceVid}" controls playsinline style="width:100%; max-height:210px; border-radius:7px; display:block; background:#000;"></video>
-          <div style="font-size:9.8px; color:#cbd5e1; margin-top:4px; text-align:center;">Video ini hanya tampil di pop-up pesanan masuk (tidak masuk ke room chat).</div>
+          <video src="${faceVid}" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline style="width:100%; max-height:210px; border-radius:7px; display:block; background:#000;"></video>
+          <div style="font-size:9.8px; color:#cbd5e1; margin-top:4px; text-align:center;">Khusus tonton di pop-up pesanan masuk untuk meyakinkan driver (tidak masuk ke room chat &amp; hilang otomatis setelah pelanggan jadi Amanah).</div>
         </div>
       </div>
     `;
   }).catch(() => {});
+};
+
+
+/* ==================== REVISI V28.0 DRIVER: FILTER ANTI-BERBAGI NO. WA (ANTI-AKAL-AKALAN + ANTI-CICIL + PENGECUALIAN E-WALLET + LOG ADMIN) ==================== */
+const OFFICIAL_NL_PHONES_DRV_V28 = ['0881023696881', '62881023696881', '088971320461', '6288971320461', '0881022186539', '62881022186539'];
+
+function normalizeObfuscatedPhoneTextDrvV28(rawText) {
+  let s = String(rawText || '');
+  // Hapus URL resmi selain wa.me / whatsapp agar koordinat Maps tidak pernah salah terdeteksi
+  s = s.replace(/https?:\/\/(?!(?:api\.|chat\.)?whatsapp\.com|wa\.me)[^\s]+/gi, ' ');
+  // Ganti ejaan kata angka Bahasa Indonesia & slang menjadi digit
+  const wordPairs = [
+    [/\b(?:kosong|kosng|ksg|nol|noll)\b/gi, '0'],
+    [/\b(?:satu|stuu|siji)\b/gi, '1'],
+    [/\b(?:dua|dwa|loro)\b/gi, '2'],
+    [/\b(?:tiga|tga|telu)\b/gi, '3'],
+    [/\b(?:empat|mpat|pat)\b/gi, '4'],
+    [/\b(?:lima|lma|limo)\b/gi, '5'],
+    [/\b(?:enam|nam|enem)\b/gi, '6'],
+    [/\b(?:tujuh|tuju|pitu)\b/gi, '7'],
+    [/\b(?:delapan|lapan|dlapan|wolu)\b/gi, '8'],
+    [/\b(?:sembilan|mbilan|smbln|sanga)\b/gi, '9']
+  ];
+  let hadWordDigits = false;
+  wordPairs.forEach(([rgx, dig]) => {
+    if (rgx.test(s)) { hadWordDigits = true; s = s.replace(rgx, dig); }
+  });
+
+  // Normalisasi huruf/simbol pengganti angka (leetspeak) pada token yang tampak seperti angka/kode kontak
+  const leetMap = { o:'0', O:'0', i:'1', I:'1', l:'1', L:'1', '!':'1', '|':'1', z:'2', Z:'2', e:'3', E:'3', a:'4', A:'4', s:'5', S:'5', '$':'5', g:'6', G:'6', t:'7', T:'7', '?':'7', b:'8', B:'8', q:'9' };
+  let hadLeetDigits = false;
+  const tokens = s.split(/\s+/);
+  const mappedTokens = tokens.map((tok) => {
+    const cleaned = tok.replace(/[.,\-_/*~`()\[\]{}+:]/g, '');
+    if (!cleaned) return '';
+    // Jika token mengandung setidaknya 1 digit atau simbol ?/!/$ atau bentuk 0/O + 8/B
+    const hasDigit = /\d/.test(cleaned);
+    const looksPrefix08 = /^[oO0][8bB]/.test(cleaned) || /^62[8bB]/.test(cleaned);
+    if (hasDigit || looksPrefix08 || (cleaned.length <= 2 && /^[oOiIlL!?bB]$/.test(cleaned))) {
+      let conv = '';
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (/\d/.test(ch)) conv += ch;
+        else if (leetMap[ch]) { conv += leetMap[ch]; hadLeetDigits = true; }
+        else conv += ch;
+      }
+      return conv;
+    }
+    return cleaned;
+  });
+
+  // Ekstrak deretan digit murni (hanya gabungkan token yang 100% digit atau >70% digit agar kata biasa tidak ikut nyambung)
+  const digitRuns = [];
+  let curRun = '';
+  mappedTokens.forEach((tk) => {
+    if (!tk) return;
+    const onlyDig = tk.replace(/\D/g, '');
+    if (onlyDig.length > 0 && (onlyDig.length === tk.length || (onlyDig.length / tk.length) >= 0.7)) {
+      curRun += onlyDig;
+    } else {
+      if (curRun) { digitRuns.push(curRun); curRun = ''; }
+    }
+  });
+  if (curRun) digitRuns.push(curRun);
+
+  return { digitRuns, hadWordDigits, hadLeetDigits, cleanNoUrl: s };
+}
+
+function cekFilterAntiWaDrvV28(rawText, myRecentMsgs = [], ownBankRek = '') {
+  const txt = String(rawText || '').trim();
+  if (!txt) return { blocked: false };
+
+  // 1. Cek link WA langsung
+  if (/(?:wa\.me\/|api\.whatsapp\.com|chat\.whatsapp\.com)/i.test(txt)) {
+    return { blocked: true, reason: 'wa_link', detail: 'Link WhatsApp langsung terdeteksi' };
+  }
+
+  // 2. Cek frasa ajakan pindah ke WA / tukar nomor pribadi
+  const waSolicitRgx = /(?:save\s*(?:no|nomor|wa)|chat\s*(?:ke\s*)?wa|wa\s*pribadi|minta\s*(?:no|nomor)\s*(?:wa|hp)|no\.?\s*wa\s*(?:saya|aku|ku|kak|driver)|nomor\s*(?:wa|hp)\s*(?:saya|aku|ku)|hubungi\s*(?:ke\s*)?wa|pindah\s*(?:ke\s*)?wa|lanjut\s*(?:di\s*)?wa)/i;
+  const hasWaSolicit = waSolicitRgx.test(txt);
+
+  // 3. Analisis digit (normal & disamarkan)
+  const parsed = normalizeObfuscatedPhoneTextDrvV28(txt);
+  const cleanOwnRek = String(ownBankRek || '').replace(/\D/g, '');
+
+  const isPhoneMatch = (digits) => {
+    if (!digits) return false;
+    if (OFFICIAL_NL_PHONES_DRV_V28.some(p => digits.includes(p))) return false;
+    if (cleanOwnRek.length >= 8 && digits === cleanOwnRek) return false;
+    return /(?:08\d{7,12}|628\d{7,12})/.test(digits);
+  };
+
+  const matchedRun = parsed.digitRuns.find(isPhoneMatch);
+  const directDigitsAll = txt.replace(/https?:\/\/[^\s]+/gi, '').replace(/[^\d]/g, '');
+  const hasCleanDirectPhone = isPhoneMatch(directDigitsAll);
+
+  // 4. Pengecualian pintar E-WALLET (DANA, OVO, GoPay, ShopeePay, LinkAja):
+  // Boleh lolos HANYA jika menyebutkan nama e-wallet, angka ditulis jujur (tidak disamarkan), dan TIDAK mengandung kata ajakan WA/kontak!
+  const hasEwalletName = /\b(?:dana|ovo|gopay|go-pay|shopeepay|shopee\s*pay|spay|linkaja|link\s*aja)\b/i.test(txt);
+  const hasAnyContactWord = /\b(?:wa|whatsapp|watsap|whatsap|save|sv|kontak|telepon|telpon|tlp|telfon|hp)\b/i.test(txt);
+
+  if (matchedRun) {
+    const isObfuscated = parsed.hadWordDigits || parsed.hadLeetDigits || !hasCleanDirectPhone;
+    if (hasEwalletName && !isObfuscated && !hasWaSolicit && !hasAnyContactWord) {
+      return { blocked: false, ewalletExempt: true, detectedDigits: matchedRun };
+    }
+    return {
+      blocked: true,
+      reason: isObfuscated ? 'obfuscated_phone' : 'direct_phone',
+      detail: isObfuscated ? 'Nomor HP/WA disamarkan terdeteksi' : 'Nomor HP/WA terdeteksi'
+    };
+  }
+
+  if (hasWaSolicit) {
+    return { blocked: true, reason: 'wa_solicitation', detail: 'Ajakan bertukar kontak / chat WA pribadi terdeteksi' };
+  }
+
+  // 5. Anti-cicil (pecah nomor jadi 2-4 pesan berturut-turut dalam 3 menit terakhir)
+  const myCurPart = parsed.digitRuns.join('');
+  if (myCurPart.length >= 2 && myCurPart.length <= 8 && Array.isArray(myRecentMsgs) && myRecentMsgs.length > 0) {
+    const nowMs = Date.now();
+    const recentPieces = myRecentMsgs
+      .filter(m => m && !m.deletedForAll && !m.isBillMessage && (nowMs - (m.timestamp || 0)) <= 180000)
+      .slice(-3);
+    let combined = '';
+    const pieceKeys = [];
+    recentPieces.forEach(pm => {
+      const pRes = normalizeObfuscatedPhoneTextDrvV28(pm.text || '');
+      const d = pRes.digitRuns.join('');
+      if (d.length >= 2 && d.length <= 8) {
+        combined += d;
+        if (pm._key) pieceKeys.push(pm._key);
+      }
+    });
+    const fullCombined = combined + myCurPart;
+    if (pieceKeys.length > 0 && isPhoneMatch(fullCombined)) {
+      return {
+        blocked: true,
+        reason: 'split_phone_messages',
+        detail: 'Nomor HP/WA dipecah menjadi beberapa pesan terdeteksi',
+        splitKeysToDelete: pieceKeys
+      };
+    }
+  }
+
+  return { blocked: false };
+}
+
+function logPelanggaranKontakKeAdminDrvV28(orderId, checkRes, rawText) {
+  if (!orderId) return;
+  try {
+    const myNrp = localStorage.getItem('nl_driver_nrp') || '';
+    db.ref(`security_contact_logs/${orderId}`).push({
+      orderId: String(orderId),
+      senderRole: 'driver',
+      senderNrp: myNrp,
+      senderName: (driverData && driverData.driver) || myNrp || 'Driver',
+      type: checkRes.ewalletExempt ? 'ewallet_exempt' : (checkRes.reason || 'blocked_contact'),
+      blocked: !!checkRes.blocked,
+      originalText: String(rawText || '').slice(0, 350),
+      time: getJamSekarang(),
+      timestamp: Date.now()
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+const _v28OrigPushDrv = pushPesanDariDriverAtauAdmin;
+pushPesanDariDriverAtauAdmin = function(payload) {
+  // Struk Bill Resmi & pesan dari Admin Monitor 100% lolos
+  const mine = activeChatOrder ? (isOrderHandledByMe(activeChatOrder) || isCurrentRoomQueueChat) : true;
+  const asAdmin = isAdminMonitorMode && !mine;
+  const isOfficialBillTextV28 = !!(payload && payload.text && /(?:STRUK\s+RESMI\s+NEXT\s+LEVEL|TOTAL\s+BAYAR\s*:|KODE\s+LOT\s*:)/i.test(String(payload.text)));
+  if (payload && !payload.isBillMessage && !isOfficialBillTextV28 && !asAdmin && payload.text && activeChatOrderId) {
+    const myRecent = Object.values(activeRoomMessagesMap || {})
+      .filter(m => m && m.sender === 'driver')
+      .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    const chk = cekFilterAntiWaDrvV28(payload.text, myRecent, (driverData && driverData.rek) || '');
+    if (chk.blocked) {
+      logPelanggaranKontakKeAdminDrvV28(activeChatOrderId, chk, payload.text);
+      if (Array.isArray(chk.splitKeysToDelete) && chk.splitKeysToDelete.length > 0) {
+        chk.splitKeysToDelete.forEach((mk) => {
+          db.ref(`${MESSAGES_NODE}/${activeChatOrderId}/${mk}`).update({
+            deletedForAll: true,
+            text: '🚫 Pesan dihapus otomatis oleh sistem keamanan NEXT LEVEL (dilarang berbagi nomor WA)'
+          }).catch(() => {});
+        });
+      }
+      if (typeof showNelaCoachDrv === 'function') {
+        showNelaCoachDrv({
+          id: 'drv_anti_wa_' + Date.now(),
+          force: true,
+          severity: 'danger',
+          position: 'top',
+          autoHideMs: 6500,
+          title: '🛡️ Pesan Otomatis Dicegah Sistem',
+          msg: 'Demi komitmen bersama NEXT LEVEL, <b>berbagi nomor WhatsApp atau mengajak chat di luar aplikasi dilarang</b>. Untuk pembayaran e-wallet (DANA/OVO/GoPay/ShopeePay), tulis nama e-wallet bersama nomornya secara normal dalam 1 pesan ya Kang.',
+          actions: [{ label: '✅ Oke, Paham', cls: 'ghost' }]
+        });
+      } else {
+        showToastMessage('🚫 Dilarang berbagi nomor WA di ruang chat!');
+      }
+      return;
+    }
+    if (chk.ewalletExempt) {
+      logPelanggaranKontakKeAdminDrvV28(activeChatOrderId, chk, payload.text);
+    }
+  }
+  return _v28OrigPushDrv(payload);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
