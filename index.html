@@ -7488,11 +7488,19 @@ function simpanDataDriverKeFirebase() {
   const myLeadSt = hitungStatusLeadDriver(nrp); const fVal = (myLeadSt.isLead && myLeadSt.exemptF) ? 0 : (parseInt(driverData.f) || 0); const tVal = (parseInt(driverData.k) || 0) + (parseInt(driverData.a) || 0) + fVal;
   const primaryArea = getPrimaryStandbyAreaName();
   const payload = {
-    password: pass, nrp: nrp, driver: driverData.driver || "", motor: driverData.motor || "", tgl: driverData.tgl || getTodayDDMMYY(), lot: parseInt(driverData.lot) || 0,
+    nrp: nrp, tgl: driverData.tgl || getTodayDDMMYY(), lot: parseInt(driverData.lot) || 0,
     k: parseInt(driverData.k) || 0, a: parseInt(driverData.a) || 0, f: fVal, t: tVal, isLeadDriver: !!myLeadSt.isLead, leadDriverExemptF: !!(myLeadSt.isLead && myLeadSt.exemptF),
-    bank: driverData.bank || "", rek: driverData.rek || "", an: driverData.an || "", saved: true, accumulatedDriverIncome: accumulatedDriverIncome || 0, orderIncomeBook: orderIncomeBook || [],
+    saved: true,
     currentArea: primaryArea, currentAreaSlug: normalizeAreaSlug(primaryArea), standbyLocations: driverStandbyLocations || [], isOnline: !!driverIsOnline, updatedAt: Date.now()
   };
+  if (pass) payload.password = pass;
+  if (driverData.driver) payload.driver = driverData.driver;
+  if (driverData.motor) payload.motor = driverData.motor;
+  if (driverData.bank) payload.bank = driverData.bank;
+  if (driverData.rek) payload.rek = driverData.rek;
+  if (driverData.an) payload.an = driverData.an;
+  if (typeof accumulatedDriverIncome === 'number' && accumulatedDriverIncome > 0) payload.accumulatedDriverIncome = accumulatedDriverIncome;
+  if (Array.isArray(orderIncomeBook) && orderIncomeBook.length > 0) payload.orderIncomeBook = orderIncomeBook;
   db.ref("drivers/" + nrp).update(payload);
   if (tVal >= 50000) {
     const lastAlertLot = parseInt(localStorage.getItem('nl_limit_alert_lot_' + nrp) || '0', 10);
@@ -7509,16 +7517,36 @@ function simpanDataDriverKeFirebase() {
   sinkronkanStandbyKeFirebase();
 }
 
+function normalisasiBukuKasArrV302(rawBook) {
+  if (Array.isArray(rawBook)) return rawBook.filter(Boolean);
+  if (rawBook && typeof rawBook === 'object') {
+    return Object.values(rawBook).filter(Boolean).sort((a, b) => (b.timestamp || b.id || 0) - (a.timestamp || a.id || 0));
+  }
+  return [];
+}
+
 function terapkanDataDriverKeUI(data) {
   if (!data) return;
-  const nrp = data.nrp || localStorage.getItem('nl_driver_nrp') || ''; const leadSt = hitungStatusLeadDriver(nrp);
-  const fLoaded = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(data.f ?? data.F ?? 0) || 0);
-  const kLoaded = parseInt(data.k ?? data.K ?? 0) || 0;
-  const aLoaded = parseInt(data.a ?? data.A ?? 0) || 0;
+  const prevDrv = (driverData && typeof driverData === 'object') ? driverData : {};
+  const nrp = data.nrp || localStorage.getItem('nl_driver_nrp') || '';
+  const isSameNrp = !!(nrp && String(localStorage.getItem('nl_driver_nrp') || '') === String(nrp));
+  const leadSt = hitungStatusLeadDriver(nrp);
+  const fLoaded = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(data.f ?? data.F ?? (isSameNrp ? prevDrv.f : 0) ?? 0) || 0);
+  const kLoaded = parseInt(data.k ?? data.K ?? (isSameNrp ? prevDrv.k : 0) ?? 0) || 0;
+  const aLoaded = parseInt(data.a ?? data.A ?? (isSameNrp ? prevDrv.a : 0) ?? 0) || 0;
+  const lotLoaded = parseInt(data.lot ?? (isSameNrp ? prevDrv.lot : 0) ?? 0) || 0;
   driverData = {
-    driver: data.driver || data.name || (data.ktpData && data.ktpData.nama) || "", motor: data.motor || "", tgl: getTodayDDMMYY(), lot: parseInt(data.lot) || 0,
-    k: kLoaded, a: aLoaded, f: fLoaded, t: kLoaded + aLoaded + fLoaded, bank: data.bank || "", rek: data.rek || "", an: data.an || "", saved: !!data.saved,
-    hasKtpVerified: !!(data.hasKtpVerified && data.ktpData && data.ktpData.nama), hasVideoVerified: !!data.hasVideoVerified, hasSelfieKtp: !!data.hasSelfieKtp, hasKycMedia: !!data.hasKycMedia, kycStatus: data.kycStatus || '', kycNote: data.kycNote || '', ktpData: data.ktpData || null,
+    driver: data.driver || data.name || (data.ktpData && data.ktpData.nama) || (isSameNrp ? (prevDrv.driver || '') : ''),
+    motor: data.motor || (isSameNrp ? (prevDrv.motor || '') : ''),
+    tgl: getTodayDDMMYY(),
+    lot: lotLoaded,
+    k: kLoaded, a: aLoaded, f: fLoaded, t: kLoaded + aLoaded + fLoaded,
+    bank: data.bank || (isSameNrp ? (prevDrv.bank || '') : ''),
+    rek: data.rek || (isSameNrp ? (prevDrv.rek || '') : ''),
+    an: data.an || (isSameNrp ? (prevDrv.an || '') : ''),
+    photo: data.photo || (isSameNrp ? (prevDrv.photo || '') : ''),
+    saved: !!(data.saved || (isSameNrp && prevDrv.saved)),
+    hasKtpVerified: !!(data.hasKtpVerified && data.ktpData && data.ktpData.nama), hasVideoVerified: !!data.hasVideoVerified, hasSelfieKtp: !!data.hasSelfieKtp, hasKycMedia: !!data.hasKycMedia, kycStatus: data.kycStatus || '', kycNote: data.kycNote || '', ktpData: data.ktpData || (isSameNrp ? (prevDrv.ktpData || null) : null),
     isLeadDriver: !!(data.isLeadDriver || leadSt.isLead), leadDriverPenaltyActive: !!leadSt.inPenalty
   };
 
@@ -7536,11 +7564,22 @@ function terapkanDataDriverKeUI(data) {
   localStorage.setItem('nl_driver_standby_locs', JSON.stringify(driverStandbyLocations));
   localStorage.setItem('nl_driver_online', driverIsOnline ? 'true' : 'false');
 
-  /* SINKRON PENDAPATAN & BUKU KAS MILIK AKUN INI SECARA KETAT */
-  accumulatedDriverIncome = typeof data.accumulatedDriverIncome === 'number' ? data.accumulatedDriverIncome : 0;
-  orderIncomeBook = Array.isArray(data.orderIncomeBook) ? data.orderIncomeBook : [];
-  localStorage.setItem('nl_driver_income', String(accumulatedDriverIncome));
-  localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook));
+  /* SINKRON PENDAPATAN & BUKU KAS MILIK AKUN INI SECARA KETAT (ANTI-WIPE SAAT BOOT/REFRESH) */
+  if (typeof data.accumulatedDriverIncome === 'number' && !isNaN(data.accumulatedDriverIncome)) {
+    accumulatedDriverIncome = isSameNrp ? Math.max(accumulatedDriverIncome || 0, data.accumulatedDriverIncome) : data.accumulatedDriverIncome;
+  } else if (!isSameNrp) {
+    accumulatedDriverIncome = 0;
+  }
+  if (data.orderIncomeBook !== undefined && data.orderIncomeBook !== null) {
+    const incomingBook = normalisasiBukuKasArrV302(data.orderIncomeBook);
+    if (!isSameNrp || incomingBook.length >= (Array.isArray(orderIncomeBook) ? orderIncomeBook.length : 0)) {
+      orderIncomeBook = incomingBook;
+    }
+  } else if (!isSameNrp) {
+    orderIncomeBook = [];
+  }
+  localStorage.setItem('nl_driver_income', String(accumulatedDriverIncome || 0));
+  localStorage.setItem('nl_income_book', JSON.stringify(Array.isArray(orderIncomeBook) ? orderIncomeBook : []));
 
   if (document.getElementById('fDriver')) document.getElementById('fDriver').value = driverData.driver;
   if (document.getElementById('fMotor')) document.getElementById('fMotor').value = driverData.motor;
@@ -9794,23 +9833,49 @@ function catatKeBukuKas(serviceName, incomeDriver, totalSetoranTAkumulasi, detai
   orderIncomeBook.unshift(entry);
   localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook));
   localStorage.setItem('nl_driver_income', accumulatedDriverIncome.toString());
-  simpanDataDriverKeFirebase();
+  if (!window._isCreatingBillLockV302) simpanDataDriverKeFirebase();
 }
 
 function kirimLaporanTeksKeAdmin() {
   const todayStr = getTodayString();
-  const filtered = (currentKeuanganTab === 'today')
-    ? orderIncomeBook.filter(item => item && item.tanggal === todayStr)
-    : (currentKeuanganTab === 'history' ? orderIncomeBook.filter(item => item && item.tanggal !== todayStr) : orderIncomeBook);
-  if (filtered.length === 0) { alert("Belum ada data transaksi pada periode ini untuk dikirimkan."); return; }
-  const totIncome = document.getElementById('detailTotalPendapatan').innerText;
-  const totSetoran = document.getElementById('detailTotalSetoranT').innerText;
+  const totIncome = document.getElementById('detailTotalPendapatan')?.innerText || 'Rp 0';
+  const totSetoran = document.getElementById('detailTotalSetoranT')?.innerText || ('Rp ' + getEffectiveSetoranT().toLocaleString('id-ID'));
   const allTimeStr = 'Rp ' + hitungTotalPendapatanSepanjangMasa().toLocaleString('id-ID');
-  const periode = document.getElementById('labelRincianPeriode').innerText.replace(':', '');
+  const periode = (document.getElementById('labelRincianPeriode')?.innerText || 'Rekap Keuangan').replace(':', '');
   let detailTeks = "";
-  filtered.forEach(item => {
-    detailTeks += `\n🔹 *[ORDER #${item.orderNum}] - ${item.serviceName}*\n▶️ *No. LOT:* ${item.lotNo}\n▶️ *Waktu:* ${item.tanggal} (${item.time})\n▶️ *Pendapatan:* Rp ${(item.incomeDriver || 0).toLocaleString('id-ID')}\n▶️ *Setoran T:* Rp ${(item.setoranT || 0).toLocaleString('id-ID')}\n▶️ *Sumber:* ${item.details}\n───────────────────────────`;
-  });
+
+  if (currentKeuanganTab === 'unpaid') {
+    const myNrp = localStorage.getItem('nl_driver_nrp');
+    const leadSt = hitungStatusLeadDriver(myNrp);
+    const unpaidV2 = Object.keys(driverBillsV2Map || {})
+      .map(k => ({ id: k, ...driverBillsV2Map[k] }))
+      .filter(b => b && b.status === 'unpaid')
+      .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    const coT = (driverCarryOverState.k || 0) + (driverCarryOverState.a || 0) + (leadSt.isLead && leadSt.exemptF ? 0 : (driverCarryOverState.f || 0));
+    if (unpaidV2.length === 0 && coT <= 0 && getEffectiveSetoranT() <= 0) {
+      alert("Belum ada setoran tertunda (Rp 0) untuk direkap ke Admin.");
+      return;
+    }
+    if (coT > 0 || (driverCarryOverState.lot || 0) > 0) {
+      detailTeks += `\n📌 *SALDO BAWAAN:* ${driverCarryOverState.lot || 0} LOT — Wajib Setor Rp ${coT.toLocaleString('id-ID')}\n───────────────────────────`;
+    }
+    unpaidV2.forEach((b, idx) => {
+      const bF = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(b.f || 0, 10) || 0);
+      const bT = (parseInt(b.k || 0, 10) || 0) + (parseInt(b.a || 0, 10) || 0) + bF;
+      detailTeks += `\n🔹 *[BELUM SETOR #${idx + 1}] - ${b.serviceName || 'ORDER'}*\n▶️ *No. LOT:* ${b.lotCode || '-'}\n▶️ *Waktu:* ${b.dateISO || '-'} (${b.time || '-'})\n▶️ *Pendapatan:* Rp ${(b.incomeDriver || 0).toLocaleString('id-ID')}\n▶️ *Setoran Order:* Rp ${bT.toLocaleString('id-ID')} (K:${b.k || 0} A:${b.a || 0} F:${bF})\n───────────────────────────`;
+    });
+    if (!detailTeks) {
+      detailTeks = `\n📌 *AKUMULASI AKTIF:* LOT ${driverData.lot || 0} — Total Setoran (T) ${totSetoran}\n───────────────────────────`;
+    }
+  } else {
+    const filtered = (currentKeuanganTab === 'today')
+      ? orderIncomeBook.filter(item => item && item.tanggal === todayStr)
+      : (currentKeuanganTab === 'history' ? orderIncomeBook.filter(item => item && item.tanggal !== todayStr) : orderIncomeBook);
+    if (filtered.length === 0) { alert("Belum ada data transaksi pada periode ini untuk dikirimkan."); return; }
+    filtered.forEach(item => {
+      detailTeks += `\n🔹 *[ORDER #${item.orderNum}] - ${item.serviceName}*\n▶️ *No. LOT:* ${item.lotNo}\n▶️ *Waktu:* ${item.tanggal} (${item.time})\n▶️ *Pendapatan:* Rp ${(item.incomeDriver || 0).toLocaleString('id-ID')}\n▶️ *Setoran T:* Rp ${(item.setoranT || 0).toLocaleString('id-ID')}\n▶️ *Sumber:* ${item.details}\n───────────────────────────`;
+    });
+  }
   const waMsg = `📊 *REKAP KEUANGAN DRIVER NEXT LEVEL* 📊\n═════════════════════════\n👤 *Driver:* ${driverData.driver} (${driverData.motor})\n📅 *Periode:* ${periode}\n💵 *Pendapatan Periode Ini:* *${totIncome}*\n🏆 *Total Sepanjang Masa:* *${allTimeStr}*\n📥 *Total Setoran Wajib (T):* *${totSetoran}*\n═════════════════════════\n\n📋 *RINCIAN TRANSAKSI:*${detailTeks}\n\n_Mohon diperiksa ya Admin! Terima kasih._ 🙏`;
   const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
   lastReportSentDate = getTodayString();
@@ -10798,8 +10863,11 @@ async function buatBillJastip() {
   activeBillServiceSource = 'jastip';
   lastGeneratedBillMeta = { service: "JASTIP", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas("🛍️ JASTIP", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('JASTIP', rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP: false, keterangan: '', locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK JASTIP — LOT ${driverData.lot}`, false);
   tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: subtotalBarang + extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
@@ -10836,8 +10904,11 @@ async function buatBillOjek() {
   activeBillServiceSource = 'ojek';
   lastGeneratedBillMeta = { service: "OJEK PANGGILAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas(isPP ? "🏍️ OJEK (PP)" : "🏍️ OJEK PANGGILAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek Panggilan${isPP ? ' (PP 2x)' : ''} (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, tungguMenit, uangTunggu, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek Panggilan${isPP ? ' (PP 2x)' : ''} (${jarak} km) - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK OJEK — LOT ${driverData.lot}`, false);
   tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : (totalFeeComponents > 0 ? `${totalFeeComponents} komponen fee` : 'Tanpa potongan F'), modalBarang: extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
@@ -10880,8 +10951,11 @@ async function buatBillAmbil() {
   activeBillServiceSource = 'ambil';
   lastGeneratedBillMeta = { service: "AMBIL PESANAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas(isPP ? "📦 AMBIL PESANAN (PP)" : "📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
-  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, tungguMenit, uangTunggu, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK AMBIL PESANAN — LOT ${driverData.lot}`, false);
   tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
@@ -10915,8 +10989,11 @@ async function buatBillCustom() {
   activeBillServiceSource = 'custom';
   lastGeneratedBillMeta = { service: "ORDERAN CUSTOM", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas(isPP ? "⭐ ORDERAN CUSTOM (PP)" : "⭐ ORDERAN CUSTOM", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('CUSTOM KHUSUS', rincianItemText, `• Custom${isPP ? ' (PP 2x)' : ''}: ${deskripsi} - Fee Rp ${sepakat.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
   tampilkanBill(finalBillText, `STRUK CUSTOM — LOT ${driverData.lot}`, false);
   tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: extra.extraBarangTotal, parkirRp: parkir, grossDriver: incThisOrder });
@@ -10924,14 +11001,15 @@ async function buatBillCustom() {
 
 /* ==================== TAMPILKAN, KIRIM KE CHAT, COPY & RESET FORM ==================== */
 function tampilkanBill(billText, title = "STRUK RESMI NEXT LEVEL", isHistoryView = false) {
+  const isHist = (isHistoryView === true);
   currentGeneratedPlainBillText = billText || '';
   document.getElementById('billTitle').innerText = title;
   document.getElementById('billTextFull').innerHTML = `<div class="receipt-text-paper">${formatRichTextWithLinks(currentGeneratedPlainBillText)}</div>`;
   const btnSendChat = document.getElementById('btnSendBillToChat');
   const canSendToActiveChat = !!(activeChatOrderId && activeChatOrder && activeChatOrder.status === 'aktif' && !isCurrentRoomReadonly);
-  if (btnSendChat) btnSendChat.classList.toggle('hidden', isHistoryView || !canSendToActiveChat);
+  if (btnSendChat) btnSendChat.classList.toggle('hidden', isHist || !canSendToActiveChat);
   const wrapSusulan = document.getElementById('receiptSusulanWrap');
-  if (wrapSusulan) wrapSusulan.classList.toggle('hidden', isHistoryView || !activeOpenBill);
+  if (wrapSusulan) wrapSusulan.classList.toggle('hidden', isHist || !activeOpenBill);
   document.getElementById('billPage').classList.add('open');
   dorongStateHistoryDriver('bill-view');
 }
@@ -11100,7 +11178,7 @@ async function bootDriverApp() {
 
   if (isRegistered && isUnlocked && savedNrp) {
     pasangListenerKhususAkunDriver(savedNrp);
-    terapkanDataDriverKeUI({ ...driverData, nrp: savedNrp, standbyLocations: driverStandbyLocations, isOnline: driverIsOnline });
+    terapkanDataDriverKeUI({ ...driverData, nrp: savedNrp, standbyLocations: driverStandbyLocations, isOnline: driverIsOnline, accumulatedDriverIncome, orderIncomeBook });
     if (document.getElementById('haloNrp')) document.getElementById('haloNrp').innerText = savedNrp;
 
     switchMainScreen('screen-driver', true);
@@ -11125,6 +11203,7 @@ async function bootDriverApp() {
         terapkanDataDriverKeUI({ ...freshData, nrp: savedNrp });
         evaluasiStatusLeadDriverSaya();
         perbaruiStatusAvailabilityDariOrder();
+        if (typeof hitungDanTerapkanSaldoDriverV221 === 'function') hitungDanTerapkanSaldoDriverV221();
       }
     }).catch(() => {});
   } else if (isRegistered || savedNrp) {
@@ -11243,12 +11322,16 @@ async function simpanBillV2KeFirebaseDenganKunci(billRecord) {
   const nrp = localStorage.getItem('nl_driver_nrp');
   if (!nrp) return false;
   const orderIdKey = billRecord.orderId || '';
-  let billId = billRecord.id || (orderIdKey && activeOrderBillIdMap[orderIdKey]) || ('bill_' + Date.now() + '_' + Math.floor(100 + Math.random() * 900));
+  let billId = billRecord.id || ('bill_' + Date.now() + '_' + Math.floor(100 + Math.random() * 900));
   billRecord.id = billId;
   billRecord.nrp = nrp;
   billRecord.status = 'unpaid';
   billRecord.updatedAt = Date.now();
   if (!billRecord.timestamp) billRecord.timestamp = Date.now();
+
+  // Langsung daftarkan ke memori driverBillsV2Map agar listener drivers/{nrp} tidak pernah menarik mundur LOT (-1) saat sync!
+  if (!driverBillsV2Map || typeof driverBillsV2Map !== 'object') driverBillsV2Map = {};
+  driverBillsV2Map[billId] = { ...billRecord };
 
   // Simpan antrean wajib kirim dulu sebelum kirim ke Firebase
   try { localStorage.setItem(PENDING_BILL_LOCK_KEY, JSON.stringify(billRecord)); } catch (e) {}
@@ -11442,7 +11525,7 @@ hitungKomponenDanSimpanBillAwal = function(serviceName, rincianBlocksText, locke
     incomeDriver: incomeDriver || 0,
     dateISO: getTodayString(),
     time: getJamSekarang(),
-    text: currentGeneratedPlainBillText || ''
+    text: (Array.isArray(orderIncomeBook) && orderIncomeBook[0] && orderIncomeBook[0].billText) || currentGeneratedPlainBillText || ''
   });
 };
 
@@ -13074,7 +13157,7 @@ bootDriverApp = async function() {
   return _v14OrigBootDriver();
 };
 
-// 3. SINGLE SOURCE OF TRUTH: TARIK LOT & K/A/F/T TERBARU DARI FIREBASE SEBELUM BUAT BILL
+// 3. SINGLE SOURCE OF TRUTH (V30.2 CARRY-OVER & REKENING SAFE): TARIK LOT, CARRY-OVER, REKENING & K/A/F/T TERBARU DARI FIREBASE SEBELUM BUAT BILL
 const _v14OrigPastikanProfil = pastikanSesiProfilUtuhSebelumBill;
 pastikanSesiProfilUtuhSebelumBill = async function() {
   const ok = await _v14OrigPastikanProfil();
@@ -13087,35 +13170,66 @@ pastikanSesiProfilUtuhSebelumBill = async function() {
       db.ref('drivers/' + nrp).once('value')
     ]);
     const v2Val = v2Snap.val() || {};
-    const v2List = Object.values(v2Val).filter(Boolean);
-    if (v2List.length > 0) {
-      const unpaid = v2List.filter(b => b.status === 'unpaid');
-      driverData.lot = unpaid.length;
-      driverData.k = unpaid.reduce((s, b) => s + (parseInt(b.k || 0, 10) || 0), 0);
-      driverData.a = unpaid.reduce((s, b) => s + (parseInt(b.a || 0, 10) || 0), 0);
-      driverData.f = unpaid.reduce((s, b) => s + (parseInt(b.f || 0, 10) || 0), 0);
-      driverData.t = driverData.k + driverData.a + driverData.f;
-    } else if (drvSnap.exists()) {
-      const d = drvSnap.val();
-      driverData.lot = parseInt(d.lot || 0, 10) || 0;
-      driverData.k = parseInt(d.k ?? d.K ?? 0, 10) || 0;
-      driverData.a = parseInt(d.a ?? d.A ?? 0, 10) || 0;
-      driverData.f = parseInt(d.f ?? d.F ?? 0, 10) || 0;
-      driverData.t = driverData.k + driverData.a + driverData.f;
-    }
-    if (drvSnap.exists()) {
-      const d = drvSnap.val();
-      if (Array.isArray(d.orderIncomeBook) && d.orderIncomeBook.length >= (orderIncomeBook || []).length) {
-        orderIncomeBook = d.orderIncomeBook;
+    driverBillsV2Map = v2Val;
+    driverBillsV2LoadedV303 = true;
+    const d = drvSnap.exists() ? (drvSnap.val() || {}) : null;
+    const leadSt = hitungStatusLeadDriver(nrp);
+    const exemptF = !!(leadSt.isLead && leadSt.exemptF);
+
+    if (d) {
+      // Pulihkan identitas & rekening jika cache lokal kosong (anti-hilang nomor rekening!)
+      if (!driverData.driver && (d.driver || d.name)) driverData.driver = d.driver || d.name;
+      if (!driverData.motor && d.motor) driverData.motor = d.motor;
+      if (!driverData.bank && d.bank) driverData.bank = d.bank;
+      if (!driverData.rek && d.rek) driverData.rek = d.rek;
+      if (!driverData.an && d.an) driverData.an = d.an;
+      if (!driverData.photo && d.photo) driverData.photo = d.photo;
+
+      if (typeof driverCarryOverState === 'object' && driverCarryOverState) {
+        driverCarryOverState = {
+          lot: parseInt(d.carryOverLot || 0, 10) || 0,
+          k: parseInt(d.carryOverK || 0, 10) || 0,
+          a: parseInt(d.carryOverA || 0, 10) || 0,
+          f: parseInt(d.carryOverF || 0, 10) || 0,
+          initialized: !!d.carryOverInitialized,
+          note: d.carryOverNote || ''
+        };
+      }
+
+      const srvBook = normalisasiBukuKasArrV302(d.orderIncomeBook);
+      if (srvBook.length >= (Array.isArray(orderIncomeBook) ? orderIncomeBook.length : 0)) {
+        orderIncomeBook = srvBook;
         localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook));
       }
-      if (typeof d.accumulatedDriverIncome === 'number' && d.accumulatedDriverIncome > accumulatedDriverIncome) {
+      if (typeof d.accumulatedDriverIncome === 'number' && d.accumulatedDriverIncome > (accumulatedDriverIncome || 0)) {
         accumulatedDriverIncome = d.accumulatedDriverIncome;
         localStorage.setItem('nl_driver_income', String(accumulatedDriverIncome));
       }
+
+      const sLot = parseInt(d.lot || 0, 10) || 0;
+      const sK = parseInt(d.k ?? d.K ?? 0, 10) || 0;
+      const sA = parseInt(d.a ?? d.A ?? 0, 10) || 0;
+      const sF = exemptF ? 0 : (parseInt(d.f ?? d.F ?? 0, 10) || 0);
+      const sT = sK + sA + sF;
+      lastServerLotSnapV304 = { lot: sLot, t: sT, loaded: true };
+      const locT = (parseInt(driverData.k || 0, 10) || 0) + (parseInt(driverData.a || 0, 10) || 0) + (exemptF ? 0 : (parseInt(driverData.f || 0, 10) || 0));
+      const locLot = parseInt(driverData.lot || 0, 10) || 0;
+
+      if (d.carryOverInitialized || sT > locT || sLot > locLot) {
+        driverData.lot = sLot;
+        driverData.k = sK;
+        driverData.a = sA;
+        driverData.f = sF;
+        driverData.t = sT;
+      }
     }
-    localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
-    updateFinancialDashboard();
+
+    if (typeof hitungDanTerapkanSaldoDriverV221 === 'function') {
+      hitungDanTerapkanSaldoDriverV221();
+    } else {
+      localStorage.setItem('nl_driver_data', JSON.stringify(driverData));
+      updateFinancialDashboard();
+    }
   } catch (e) {}
   return true;
 };
@@ -15795,10 +15909,14 @@ window._origBuatBillJastip = async function() {
   activeBillServiceSource = 'jastip';
   lastGeneratedBillMeta = { service: "JASTIP", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas("🛍️ JASTIP", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('JASTIP', rincianItemText, ringkasanTeks, subtotalBarang, totalFeeProduk, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP: false, keterangan: '', locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
-  tampilkanBill(finalBillText, "STRUK JASTIP", { appliedF: fTambahan, modalBelanja: subtotalBarang + (extra.extraBarangTotal || 0), parkir, netIncome, akumulasiT: driverData.t });
+  tampilkanBill(finalBillText, `STRUK JASTIP — LOT ${driverData.lot}`, false);
+  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: subtotalBarang + (extra.extraBarangTotal || 0), parkirRp: parkir, grossDriver: incThisOrder });
 };
 
 window._origBuatBillOjek = async function() {
@@ -15832,10 +15950,14 @@ window._origBuatBillOjek = async function() {
   activeBillServiceSource = 'ojek';
   lastGeneratedBillMeta = { service: "OJEK", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas("🏍️ OJEK", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('OJEK', rincianItemText, `• Ojek ${jarak} km${isPP ? ' (PP)' : ''} - Rp ${ongkir.toLocaleString('id-ID')}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
-  tampilkanBill(finalBillText, "STRUK OJEK", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+  tampilkanBill(finalBillText, `STRUK OJEK — LOT ${driverData.lot}`, false);
+  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : (totalFeeComponents > 0 ? `${totalFeeComponents} komponen fee` : 'Tanpa potongan F'), modalBarang: extra.extraBarangTotal || 0, parkirRp: parkir, grossDriver: incThisOrder });
 };
 
 window._origBuatBillAmbil = async function() {
@@ -15886,10 +16008,14 @@ window._origBuatBillAmbil = async function() {
   activeBillServiceSource = 'ambil';
   lastGeneratedBillMeta = { service: "AMBIL PESANAN", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas("📦 AMBIL PESANAN", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('AMBIL PESANAN', rincianItemText, ringkasanTeks, 0, feeAmbil, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
-  tampilkanBill(finalBillText, "STRUK AMBIL", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+  tampilkanBill(finalBillText, `STRUK AMBIL PESANAN — LOT ${driverData.lot}`, false);
+  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: extra.extraBarangTotal || 0, parkirRp: parkir, grossDriver: incThisOrder });
 };
 
 window._origBuatBillCustom = async function() {
@@ -15924,10 +16050,14 @@ window._origBuatBillCustom = async function() {
   activeBillServiceSource = 'custom';
   lastGeneratedBillMeta = { service: "CUSTOM KHUSUS", lotCode, grandTotal: grandTotal.toLocaleString('id-ID'), incomeDriver: incThisOrder.toLocaleString('id-ID'), setoranT: driverData.t.toLocaleString('id-ID'), payMethod: currentPaymentMethod, isSusulan: false };
   catatKontribusiOrderBulanan(myNrp);
+  currentGeneratedPlainBillText = finalBillText;
+  window._isCreatingBillLockV302 = true;
   catatKeBukuKas("⭐ CUSTOM KHUSUS", incThisOrder, driverData.t, sumberStr, finalBillText, lotCode, netIncome);
   hitungKomponenDanSimpanBillAwal('CUSTOM KHUSUS', rincianItemText, `• Custom: ${deskripsi}<br>`, 0, 0, ongkir, jarak, parkir, uangTunggu, tungguMenit, sepakat, extra, grandTotal, incThisOrder, totalFeeComponents, fTambahan, lotCode, routeMeta, isManualKm, shortcutInfo, { isPP, keterangan, locationLinks });
+  window._isCreatingBillLockV302 = false;
   syncDriverToFormAndStorage(); updateFinancialDashboard();
-  tampilkanBill(finalBillText, "STRUK CUSTOM", { appliedF: fTambahan, modalBelanja: extra.extraBarangTotal || 0, parkir, netIncome, akumulasiT: driverData.t });
+  tampilkanBill(finalBillText, `STRUK CUSTOM — LOT ${driverData.lot}`, false);
+  tampilkanPengingatPembagianUang({ kOrder: 2000, aOrder: 1000, fOrder: fTambahan, fNote: (leadSt.isLead && leadSt.exemptF) ? 'Lead Driver Aktif = Rp 0' : `${totalFeeComponents} komponen fee`, modalBarang: extra.extraBarangTotal || 0, parkirRp: parkir, grossDriver: incThisOrder });
 };
 
 // 6. AUTO-KOSONG FORM TOTAL SETELAH BILL SAH TERSIMPAN KE FIREBASE (TANPA PERLU TOMBOL TUTUP BILL!)
@@ -16374,6 +16504,7 @@ renderBannerBillAktif = function() {
 
 // 2. PROTEKSI PERMANEN ANTI-RESET LOT: SINKRON REAL-TIME drivers/{nrp} + driver_bills_v2/{nrp} DENGAN SALDO BAWAAN (CARRY-OVER)
 function hitungDanTerapkanSaldoDriverV221() {
+  if (window._isCreatingBillLockV302 || window._isResettingLotLockV303) return;
   const nrp = localStorage.getItem('nl_driver_nrp');
   if (!nrp) return;
   const leadSt = hitungStatusLeadDriver(nrp);
@@ -16387,23 +16518,26 @@ function hitungDanTerapkanSaldoDriverV221() {
   const coA = parseInt(driverCarryOverState.a || 0, 10) || 0;
   const coF = exemptF ? 0 : (parseInt(driverCarryOverState.f || 0, 10) || 0);
 
-  if (billsArr.length > 0 || driverCarryOverState.initialized) {
+  if (driverBillsV2LoadedV303 && (billsArr.length > 0 || driverCarryOverState.initialized)) {
     const v2Lot = coLot + unpaidV2.length;
     const v2K = coK + unpaidV2.reduce((s, b) => s + (parseInt(b.k || 0, 10) || 0), 0);
     const v2A = coA + unpaidV2.reduce((s, b) => s + (parseInt(b.a || 0, 10) || 0), 0);
     const v2F = exemptF ? 0 : (coF + unpaidV2.reduce((s, b) => s + (parseInt(b.f || 0, 10) || 0), 0));
     const v2T = v2K + v2A + v2F;
 
+    const curLot = parseInt(driverData.lot || 0, 10) || 0;
     const curT = (parseInt(driverData.k || 0, 10) || 0) + (parseInt(driverData.a || 0, 10) || 0) + (exemptF ? 0 : (parseInt(driverData.f || 0, 10) || 0));
 
+    const serverConfirmedZero = !!(lastServerLotSnapV304.loaded && lastServerLotSnapV304.lot === 0 && lastServerLotSnapV304.t === 0 && unpaidV2.length === 0 && !localStorage.getItem(PENDING_BILL_LOCK_KEY));
+
     // JANGAN PERNAH MENURUNKAN LOT/T LAMA SECARA TIDAK SENGAJA SAAT TRANSISI UPDATE!
-    if (driverCarryOverState.initialized || v2T >= curT) {
+    if (driverCarryOverState.initialized || serverConfirmedZero || (v2T >= curT && v2Lot >= curLot)) {
       driverData.lot = v2Lot;
       driverData.k = v2K;
       driverData.a = v2A;
       driverData.f = v2F;
       driverData.t = v2T;
-    } else if (curT > v2T && !driverCarryOverState.initialized && unpaidV2.length > 0) {
+    } else if ((curT > v2T || curLot > v2Lot) && !driverCarryOverState.initialized) {
       // Deteksi transisi otomatis: simpan selisih saldo lama sebagai carryOver agar akumulasi terus jalan!
       const diffLot = Math.max(0, (parseInt(driverData.lot || 0, 10) || 0) - unpaidV2.length);
       const diffK = Math.max(0, (parseInt(driverData.k || 0, 10) || 0) - unpaidV2.reduce((s, b) => s + (parseInt(b.k || 0, 10) || 0), 0));
@@ -16435,18 +16569,49 @@ function hitungDanTerapkanSaldoDriverV221() {
   if (currentActiveDriverPage === 'keuangan-detail') renderBukuKas();
 }
 
-// Override pasangListenerBillsV2Driver agar pakai carryOver & sinkron live dengan koreksi Admin!
+// Override pasangListenerBillsV2Driver agar pakai carryOver, anti-race-condition LOT & jaga rekening tetap utuh!
+let driverServerDataLoadedV30 = false;
+let driverBillsV2LoadedV303 = false;
+let lastServerLotSnapV304 = { lot: 0, t: 0, loaded: false };
 pasangListenerBillsV2Driver = function(nrp) {
   if (driverBillsV2Ref) { driverBillsV2Ref.off(); driverBillsV2Ref = null; }
   if (driverServerSyncRef) { driverServerSyncRef.off(); driverServerSyncRef = null; }
   driverBillsV2Map = {};
+  driverServerDataLoadedV30 = false;
+  driverBillsV2LoadedV303 = false;
+  lastServerLotSnapV304 = { lot: 0, t: 0, loaded: false };
   if (!nrp) return;
 
-  // Dengarkan perubahan real-time dari Admin (Terima Setoran / Koreksi LOT & Tagihan)
+  // Dengarkan perubahan real-time dari Admin & Server (Terima Setoran / Koreksi LOT, Tagihan & Profil Rekening)
   driverServerSyncRef = db.ref('drivers/' + nrp);
   driverServerSyncRef.on('value', (snap) => {
     const val = snap.val();
-    if (!val) return;
+    driverServerDataLoadedV30 = true;
+    if (!val) {
+      hitungDanTerapkanSaldoDriverV221();
+      return;
+    }
+    // Jaga agar data identitas & rekening tidak pernah hilang jika cache HP kosong/baru
+    if (!driverData.driver && (val.driver || val.name)) {
+      driverData.driver = val.driver || val.name;
+      if (document.getElementById('fDriver')) document.getElementById('fDriver').value = driverData.driver;
+    }
+    if (!driverData.motor && val.motor) {
+      driverData.motor = val.motor;
+      if (document.getElementById('fMotor')) document.getElementById('fMotor').value = driverData.motor;
+    }
+    if (!driverData.bank && val.bank) {
+      driverData.bank = val.bank;
+      if (document.getElementById('fBank')) document.getElementById('fBank').value = driverData.bank;
+    }
+    if (!driverData.rek && val.rek) {
+      driverData.rek = val.rek;
+      if (document.getElementById('fRek')) document.getElementById('fRek').value = driverData.rek;
+    }
+    if (!driverData.an && val.an) {
+      driverData.an = val.an;
+      if (document.getElementById('fAn')) document.getElementById('fAn').value = driverData.an;
+    }
     driverCarryOverState = {
       lot: parseInt(val.carryOverLot || 0, 10) || 0,
       k: parseInt(val.carryOverK || 0, 10) || 0,
@@ -16455,51 +16620,75 @@ pasangListenerBillsV2Driver = function(nrp) {
       initialized: !!val.carryOverInitialized,
       note: val.carryOverNote || ''
     };
-    if (val.carryOverInitialized) {
-      const leadSt = hitungStatusLeadDriver(nrp);
-      const exF = !!(leadSt.isLead && leadSt.exemptF);
-      const sLot = parseInt(val.lot || 0, 10) || 0;
-      const sK = parseInt(val.k ?? val.K ?? 0, 10) || 0;
-      const sA = parseInt(val.a ?? val.A ?? 0, 10) || 0;
-      const sF = exF ? 0 : (parseInt(val.f ?? val.F ?? 0, 10) || 0);
-      driverData.lot = sLot; driverData.k = sK; driverData.a = sA; driverData.f = sF; driverData.t = sK + sA + sF;
+    const leadSt = hitungStatusLeadDriver(nrp);
+    const exF = !!(leadSt.isLead && leadSt.exemptF);
+    const sLot = parseInt(val.lot || 0, 10) || 0;
+    const sK = parseInt(val.k ?? val.K ?? 0, 10) || 0;
+    const sA = parseInt(val.a ?? val.A ?? 0, 10) || 0;
+    const sF = exF ? 0 : (parseInt(val.f ?? val.F ?? 0, 10) || 0);
+    const sT = sK + sA + sF;
+    lastServerLotSnapV304 = { lot: sLot, t: sT, loaded: true };
+    const curLocalT = (parseInt(driverData.k || 0, 10) || 0) + (parseInt(driverData.a || 0, 10) || 0) + (exF ? 0 : (parseInt(driverData.f || 0, 10) || 0));
+    const curLocalLot = parseInt(driverData.lot || 0, 10) || 0;
+    if (!window._isCreatingBillLockV302 && !window._isResettingLotLockV303) {
+      if (val.carryOverInitialized || sT > curLocalT || sLot > curLocalLot) {
+        driverData.lot = sLot; driverData.k = sK; driverData.a = sA; driverData.f = sF; driverData.t = sT;
+      }
+      hitungDanTerapkanSaldoDriverV221();
     }
-    hitungDanTerapkanSaldoDriverV221();
   });
 
   driverBillsV2Ref = db.ref('driver_bills_v2/' + nrp);
   driverBillsV2Ref.on('value', (snap) => {
     driverBillsV2Map = snap.val() || {};
-    hitungDanTerapkanSaldoDriverV221();
+    driverBillsV2LoadedV303 = true;
+    if (driverServerDataLoadedV30 && !window._isCreatingBillLockV302 && !window._isResettingLotLockV303) {
+      hitungDanTerapkanSaldoDriverV221();
+    }
   });
 };
 
-// Fix verifikasiTokenDriver: saat reset via Token 4-Digit, tandai juga semua unpaid di driver_bills_v2 jadi PAID & reset carryOver = 0!
+// Fix verifikasiTokenDriver (V30.3 anti-race-condition): kunci listener sebelum reset, tandai unpaid->paid & carryOver=0 atomik!
 const _v221OrigVerifikasiToken = verifikasiTokenDriver;
 verifikasiTokenDriver = function() {
-  const prevLot = driverData.lot;
-  _v221OrigVerifikasiToken();
-  if (prevLot > 0 && driverData.lot === 0) {
-    const nrp = localStorage.getItem('nl_driver_nrp');
-    if (nrp) {
-      const nowTs = Date.now();
-      driverCarryOverState = { lot: 0, k: 0, a: 0, f: 0, initialized: true, note: '' };
-      const updates = {};
-      updates[`drivers/${nrp}/carryOverLot`] = 0;
-      updates[`drivers/${nrp}/carryOverK`] = 0;
-      updates[`drivers/${nrp}/carryOverA`] = 0;
-      updates[`drivers/${nrp}/carryOverF`] = 0;
-      updates[`drivers/${nrp}/carryOverInitialized`] = true;
-      updates[`drivers/${nrp}/carryOverNote`] = '';
-      Object.keys(driverBillsV2Map || {}).forEach(bid => {
-        if (driverBillsV2Map[bid] && driverBillsV2Map[bid].status === 'unpaid') {
-          updates[`driver_bills_v2/${nrp}/${bid}/status`] = 'paid';
-          updates[`driver_bills_v2/${nrp}/${bid}/paidAt`] = nowTs;
-        }
-      });
-      db.ref().update(updates).catch(() => {});
+  const prevLot = parseInt(driverData.lot || 0, 10) || 0;
+  const prevT = getEffectiveSetoranT();
+  window._isResettingLotLockV303 = true;
+  try {
+    _v221OrigVerifikasiToken();
+    if ((prevLot > 0 || prevT > 0) && (parseInt(driverData.lot || 0, 10) || 0) === 0) {
+      const nrp = localStorage.getItem('nl_driver_nrp');
+      if (nrp) {
+        const nowTs = Date.now();
+        driverCarryOverState = { lot: 0, k: 0, a: 0, f: 0, initialized: true, note: '' };
+        const updates = {};
+        updates[`drivers/${nrp}/lot`] = 0;
+        updates[`drivers/${nrp}/k`] = 0;
+        updates[`drivers/${nrp}/a`] = 0;
+        updates[`drivers/${nrp}/f`] = 0;
+        updates[`drivers/${nrp}/t`] = 0;
+        updates[`drivers/${nrp}/carryOverLot`] = 0;
+        updates[`drivers/${nrp}/carryOverK`] = 0;
+        updates[`drivers/${nrp}/carryOverA`] = 0;
+        updates[`drivers/${nrp}/carryOverF`] = 0;
+        updates[`drivers/${nrp}/carryOverInitialized`] = true;
+        updates[`drivers/${nrp}/carryOverNote`] = '';
+        Object.keys(driverBillsV2Map || {}).forEach(bid => {
+          if (driverBillsV2Map[bid] && driverBillsV2Map[bid].status === 'unpaid') {
+            driverBillsV2Map[bid].status = 'paid';
+            driverBillsV2Map[bid].paidAt = nowTs;
+            updates[`driver_bills_v2/${nrp}/${bid}/status`] = 'paid';
+            updates[`driver_bills_v2/${nrp}/${bid}/paidAt`] = nowTs;
+          }
+        });
+        db.ref().update(updates).catch(() => {});
+      }
     }
+  } finally {
+    window._isResettingLotLockV303 = false;
   }
+  updateFinancialDashboard();
+  if (currentActiveDriverPage === 'keuangan-detail') renderBukuKas();
 };
 
 // 3. SIMPAN SNAPSHOT BILL LENGKAP KE BUKU KAS & driver_bills_v2 AGAR BILL SUSULAN BISA DIBUKA DARI RIWAYAT KEUANGAN (LOT TETAP!)
@@ -16534,43 +16723,54 @@ simpanBillV2KeFirebaseDenganKunci = async function(billRecord) {
   return ok;
 };
 
-// Saat prosesCetakBillSusulan selesai, perbarui juga record di driver_bills_v2 (LOT TETAP, TIDAK MENAMBAH BILL BARU!)
+// Saat prosesCetakBillSusulan selesai, perbarui juga record di driver_bills_v2 (LOT TETAP, ANTI-ROLLBACK F/T!)
 const _v221OrigProsesSusulan = window.prosesCetakBillSusulan;
 window.prosesCetakBillSusulan = async function() {
   const prevBillId = activeOpenBill ? activeOpenBill.v2BillId : '';
-  await _v221OrigProsesSusulan();
-  if (activeOpenBill) {
-    // Perbarui snapshot di orderIncomeBook
-    if (activeOpenBill.bookEntryId && Array.isArray(orderIncomeBook)) {
-      const idx = orderIncomeBook.findIndex(o => o && o.id === activeOpenBill.bookEntryId);
-      if (idx >= 0) {
-        orderIncomeBook[idx].openBillSnapshot = JSON.parse(JSON.stringify(activeOpenBill));
-        orderIncomeBook[idx].serviceName = activeOpenBill.services.join(' + ');
-        orderIncomeBook[idx].lotNo = activeOpenBill.lotCode || orderIncomeBook[idx].lotNo;
-        orderIncomeBook[idx].incomeDriver = activeOpenBill.incomeDriver || orderIncomeBook[idx].incomeDriver;
-        orderIncomeBook[idx].billText = currentGeneratedPlainBillText || orderIncomeBook[idx].billText;
-        try { localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook)); } catch (e) {}
+  window._isCreatingBillLockV302 = true;
+  try {
+    await _v221OrigProsesSusulan();
+    if (activeOpenBill) {
+      // Perbarui snapshot di orderIncomeBook
+      if (activeOpenBill.bookEntryId && Array.isArray(orderIncomeBook)) {
+        const idx = orderIncomeBook.findIndex(o => o && o.id === activeOpenBill.bookEntryId);
+        if (idx >= 0) {
+          orderIncomeBook[idx].openBillSnapshot = JSON.parse(JSON.stringify(activeOpenBill));
+          orderIncomeBook[idx].serviceName = activeOpenBill.services.join(' + ');
+          orderIncomeBook[idx].lotNo = activeOpenBill.lotCode || orderIncomeBook[idx].lotNo;
+          orderIncomeBook[idx].incomeDriver = activeOpenBill.incomeDriver || orderIncomeBook[idx].incomeDriver;
+          orderIncomeBook[idx].billText = currentGeneratedPlainBillText || orderIncomeBook[idx].billText;
+          try { localStorage.setItem('nl_income_book', JSON.stringify(orderIncomeBook)); } catch (e) {}
+        }
+      }
+      // Perbarui record existing di driver_bills_v2 & memori lokal sebelum melepas kunci (LOT TETAP!)
+      const nrp = localStorage.getItem('nl_driver_nrp');
+      const targetBid = prevBillId || activeOpenBill.v2BillId;
+      if (nrp && targetBid) {
+        const leadSt = hitungStatusLeadDriver(nrp);
+        const fOrder = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(activeOpenBill.appliedFForOrder || 0, 10) || 0);
+        const susPatch = {
+          serviceName: activeOpenBill.services.join(' + '),
+          lotCode: activeOpenBill.lotCode || '',
+          f: fOrder,
+          t: 2000 + 1000 + fOrder,
+          grandTotal: activeOpenBill.grandTotal || 0,
+          incomeDriver: activeOpenBill.incomeDriver || 0,
+          text: currentGeneratedPlainBillText || '',
+          openBillSnapshot: JSON.parse(JSON.stringify(activeOpenBill)),
+          updatedAt: Date.now()
+        };
+        if (driverBillsV2Map && driverBillsV2Map[targetBid]) {
+          driverBillsV2Map[targetBid] = { ...driverBillsV2Map[targetBid], ...susPatch };
+        }
+        await db.ref(`driver_bills_v2/${nrp}/${targetBid}`).update(susPatch).catch(() => {});
       }
     }
-    // Perbarui record existing di driver_bills_v2 (LOT TETAP!)
-    const nrp = localStorage.getItem('nl_driver_nrp');
-    const targetBid = prevBillId || activeOpenBill.v2BillId;
-    if (nrp && targetBid) {
-      const leadSt = hitungStatusLeadDriver(nrp);
-      const fOrder = (leadSt.isLead && leadSt.exemptF) ? 0 : (parseInt(activeOpenBill.appliedFForOrder || 0, 10) || 0);
-      db.ref(`driver_bills_v2/${nrp}/${targetBid}`).update({
-        serviceName: activeOpenBill.services.join(' + '),
-        lotCode: activeOpenBill.lotCode || '',
-        f: fOrder,
-        t: 2000 + 1000 + fOrder,
-        grandTotal: activeOpenBill.grandTotal || 0,
-        incomeDriver: activeOpenBill.incomeDriver || 0,
-        text: currentGeneratedPlainBillText || '',
-        openBillSnapshot: JSON.parse(JSON.stringify(activeOpenBill)),
-        updatedAt: Date.now()
-      }).catch(() => {});
-    }
+  } finally {
+    window._isCreatingBillLockV302 = false;
   }
+  syncDriverToFormAndStorage();
+  if (typeof hitungDanTerapkanSaldoDriverV221 === 'function') hitungDanTerapkanSaldoDriverV221();
 };
 
 // Fungsi baru: Buka Modal Bill Susulan langsung dari salah satu riwayat bill di Keuangan!
@@ -16910,7 +17110,7 @@ function restoreExtraServicesDrv(serviceKey, items) {
         xBtn.className = 'btn-clear-link-drv';
         xBtn.title = 'Hapus Link';
         xBtn.innerText = '✕';
-        xBtn.onclick = function() { hapusLinkExtraBlockDriver(blk); };
+        xBtn.onclick = function() { hapusLinkExtraBlockDrv(this); };
         wrap.appendChild(xBtn);
       }
     }
@@ -17753,6 +17953,12 @@ function eksekusiKirimBillDenganPrivasiV24(hideFromGuest) {
     hideFromGuest: !!hideFromGuest,
     showToGuest: !hideFromGuest
   });
+  if (activeChatOrderId) {
+    db.ref(`${ORDERS_NODE}/${activeChatOrderId}`).update({
+      driverProgress: 'bill_sent',
+      driverProgressAt: Date.now()
+    }).catch(() => {});
+  }
   showToastMessage(hideFromGuest ? '🔒 Nota dikirim khusus ke Pengirim (tersembunyi dari Penerima)!' : '📤 Nota dikirim ke Pengirim & Penerima!');
 }
 
@@ -18378,7 +18584,7 @@ function cekFilterAntiWaDrvV28(rawText, myRecentMsgs = [], ownBankRek = '') {
   const isPhoneMatch = (digits) => {
     if (!digits) return false;
     if (OFFICIAL_NL_PHONES_DRV_V28.some(p => digits.includes(p))) return false;
-    if (cleanOwnRek.length >= 8 && digits === cleanOwnRek) return false;
+    if (cleanOwnRek.length >= 8 && (digits === cleanOwnRek || digits.includes(cleanOwnRek))) return false;
     return /(?:08\d{7,12}|628\d{7,12})/.test(digits);
   };
 
