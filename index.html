@@ -2770,9 +2770,6 @@ body.chat-room-locked {
         </div>
       </div>
 
-      <div id="unreportedLockBanner" class="lock-banner hidden">
-        🔒 <b>AMBIL ORDERAN TERKUNCI!</b><br>Anda belum mengirimkan laporan keuangan hari kemarin kepada admin. Buka menu <b>Keuangan Driver</b> → pilih <b>"📖 Per Tanggal"</b> → lalu klik tombol <b>"📲 REKAP KE ADMIN"</b> untuk membuka akses.
-      </div>
 
       <!-- ==================== HALAMAN UTAMA DRIVER ==================== -->
       <div id="driver-page-home">
@@ -8379,15 +8376,10 @@ function updateFinancialDashboard() {
 function checkLockRule() {
   const tDisplay = getEffectiveSetoranT();
   const isHighT = (tDisplay >= SETORAN_LOCK_LIMIT);
-  const yesterdayStr = getYesterdayString();
-  const hasYesterdayOrders = orderIncomeBook.some(item => item && item.tanggal === yesterdayStr && item.orderNum !== 'SETOR');
-  const isLockedByUnreported = hasYesterdayOrders && (lastReportSentDate !== yesterdayStr && lastReportSentDate !== getTodayString());
   const warn = document.getElementById('lockWarningBox');
   const warnT = document.getElementById('lockWarningT');
-  const bannerUnreported = document.getElementById('unreportedLockBanner');
   if (warn) warn.classList.toggle('hidden', !isHighT);
   if (warnT) warnT.innerText = 'Rp ' + tDisplay.toLocaleString('id-ID');
-  if (bannerUnreported) bannerUnreported.classList.toggle('hidden', !isLockedByUnreported);
   const menuNotice = document.getElementById('menuSetorLockNotice');
   const menuNoticeT = document.getElementById('menuSetorLockT');
   if (menuNotice) menuNotice.classList.toggle('hidden', !isHighT);
@@ -8398,8 +8390,8 @@ function checkLockRule() {
     m.setAttribute('aria-disabled', isHighT ? 'true' : 'false');
   });
   document.querySelectorAll('.btnTakeOrder').forEach(b => {
-    b.disabled = isLockedByUnreported;
-    b.innerText = isLockedByUnreported ? '🔒 TERKUNCI (BELUM LAPOR KEMARIN)' : '✅ AMBIL PESANAN';
+    b.disabled = false;
+    b.innerText = '✅ AMBIL PESANAN';
   });
 }
 
@@ -9148,12 +9140,6 @@ function mintaKonfirmasiAmbilOrder(orderId) {
   if (ord && ord.status && ord.status !== 'antrean' && ord.status !== 'menunggu_konfirmasi') {
     alert(`⚠️ Pesanan ini sudah berstatus "${ord.status}"${ord.driverName ? ' oleh ' + ord.driverName : ''}.`);
     jadwalkanRenderInbox();
-    return;
-  }
-  const yesterdayStr = getYesterdayString();
-  const hasYesterdayOrders = orderIncomeBook.some(item => item && item.tanggal === yesterdayStr && item.orderNum !== 'SETOR');
-  if (hasYesterdayOrders && (lastReportSentDate !== yesterdayStr && lastReportSentDate !== getTodayString())) {
-    alert("🔒 Ambil orderan terkunci!\n\nBuka menu Keuangan Driver → pilih Per Tanggal → klik tombol '📲 REKAP KE ADMIN' untuk membuka akses.");
     return;
   }
   pendingTakeOrderId = orderId;
