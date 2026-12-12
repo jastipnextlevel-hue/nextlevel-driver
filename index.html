@@ -4935,6 +4935,28 @@ body.chat-room-locked {
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <script>
+/* ==================== REVISI V31.21: PENGAMAN STORAGE IFRAME LINTAS DOMAIN (REMOTE ADMIN ANTI-BLANK) ==================== */
+(function(){
+  try {
+    const _k = '__nl_ls_test__';
+    window.localStorage.setItem(_k, '1');
+    window.localStorage.removeItem(_k);
+  } catch (e) {
+    try {
+      const _mem = {};
+      const _fakeStorage = {
+        getItem: (k) => (Object.prototype.hasOwnProperty.call(_mem, k) ? _mem[k] : null),
+        setItem: (k, v) => { _mem[String(k)] = String(v); },
+        removeItem: (k) => { delete _mem[String(k)]; },
+        clear: () => { Object.keys(_mem).forEach(k => delete _mem[k]); },
+        key: (i) => Object.keys(_mem)[i] || null,
+        get length() { return Object.keys(_mem).length; }
+      };
+      Object.defineProperty(window, 'localStorage', { value: _fakeStorage, configurable: true });
+    } catch (e2) {}
+  }
+})();
+
 /* ==================== REVISI V14: SATU DOMAIN RESMI (AUTO-REDIRECT RZSB -> DRIVER) ==================== */
 (function(){
   try {
@@ -12230,8 +12252,8 @@ pasangListenerKhususAkunDriver = function(nrp) {
 };
 
 window._origBootDriverApp = bootDriverApp;
-bootDriverApp = function() {
-  window._origBootDriverApp();
+bootDriverApp = async function() {
+  await window._origBootDriverApp();
   pasangWatcherVersiWajibDriver();
   cekDanKunciPendingBillSaatBoot();
   const nrpNow = localStorage.getItem('nl_driver_nrp');
@@ -13026,8 +13048,8 @@ prosesAmbilPesananResmi = function(orderId) {
 
 // Hook bootDriverApp to initialize signal bar, mandatory GPS check, periodic GPS update & FCM auto-init
 window._origBootDriverV8 = bootDriverApp;
-bootDriverApp = function() {
-  window._origBootDriverV8();
+bootDriverApp = async function() {
+  await window._origBootDriverV8();
   updateDriverSignalBar();
   const imgEl = document.getElementById('driverProfilePhotoImg');
   if (imgEl && driverData && driverData.photo) imgEl.src = driverData.photo;
@@ -13890,15 +13912,26 @@ bootDriverApp = async function() {
         pasangListenerKhususAkunDriver(remoteNrp);
         const bar = document.getElementById('adminRemoteModeBar');
         const lbl = document.getElementById('adminRemoteModeLbl');
+        const scrDrv = document.getElementById('screen-driver');
         if (bar) bar.classList.remove('hidden');
+        if (scrDrv) scrDrv.classList.add('remote-bar-on');
         if (lbl) lbl.innerText = `🛡️ REMOTE ADMIN — ${dataDrv.driver || remoteNrp} (${remoteNrp})`;
         switchMainScreen('screen-driver', false);
         openPageDriver('home', false);
         tampilkanLoadingNextLevel(false);
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'nl-remote-driver-ready', nrp: remoteNrp, ok: true }, '*'); } catch (e) {}
+        return;
+      } else {
+        tampilkanLoadingNextLevel(false);
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'nl-remote-driver-ready', nrp: remoteNrp, ok: false }, '*'); } catch (e) {}
+        switchMainScreen('screen-login', false);
+        alert(`⚠️ Data akun Driver NRP ${remoteNrp} tidak ditemukan di server (mungkin sudah dihapus Admin).`);
         return;
       }
-    } catch (e) {}
-    tampilkanLoadingNextLevel(false);
+    } catch (e) {
+      tampilkanLoadingNextLevel(false);
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'nl-remote-driver-ready', nrp: remoteNrp, ok: false }, '*'); } catch (e2) {}
+    }
   }
   return _v14OrigBootDriver();
 };
@@ -17283,8 +17316,8 @@ if (typeof tambahJasaEkstraLangsung === 'function') {
 
 // Start Bank Menu listener on boot
 const _v22OrigBootDrv = bootDriverApp;
-bootDriverApp = function() {
-  _v22OrigBootDrv();
+bootDriverApp = async function() {
+  await _v22OrigBootDrv();
   mulaiDengarkanBankMenuDrv();
   updateJastipChecklistProgress(false);
 };
@@ -18002,13 +18035,13 @@ openPageDriver = function(pageId, save = true) {
 
 // Bersihkan 1x sisa draft form & banner Bill Aktif lama saat boot V22.1 (TIDAK menyentuh LOT/Keuangan!)
 const _v221OrigBootDrv = bootDriverApp;
-bootDriverApp = function() {
+bootDriverApp = async function() {
   if (localStorage.getItem('nl_v22_1_clean_drafts_done') !== '1') {
     ['nl_jastip_draft', 'nl_ambil_draft', 'nl_ojek_draft', 'nl_custom_draft', 'nl_active_open_bill'].forEach(k => localStorage.removeItem(k));
     activeOpenBill = null;
     safeLsSetDrvV3115('nl_v22_1_clean_drafts_done', '1');
   }
-  _v221OrigBootDrv();
+  await _v221OrigBootDrv();
   renderBannerBillAktif();
   const remBar = document.getElementById('adminRemoteModeBar');
   const scrDrv = document.getElementById('screen-driver');
@@ -18541,8 +18574,8 @@ jadwalkanRenderInbox = function() {
 };
 
 const _v235OrigBootDrv = bootDriverApp;
-bootDriverApp = function() {
-  _v235OrigBootDrv();
+bootDriverApp = async function() {
+  await _v235OrigBootDrv();
   aktifkanObserverTombolHapusFormDrv();
   pasangTombolHapusSemuaInputFormDrv();
   setTimeout(pulihkanKonteksChatOrderUntukFormDrv, 1000);
@@ -21933,6 +21966,161 @@ kirimUlangPendingBillKeServer = async function() {
   if (hadPending && !localStorage.getItem(PENDING_BILL_LOCK_KEY)) {
     try { simpanDataDriverKeFirebase(); } catch (e) {}
   }
+};
+
+/* ==================== REVISI V31.21 DRIVER: BLOKIR PERMANEN AKUN DIHAPUS ADMIN (ANTI-ZOMBIE, AUTO-TENDANG & ANTI-AKUN GANDA) ==================== */
+let _driverDeletedLiveRefV3121 = null;
+let _driverAccountDeletedHandledV3121 = false;
+window._driverAccountDeletedLocked = false;
+
+async function cekStatusAkunDihapusDrvV3121(nrp) {
+  const cleanNrp = String(nrp || '').trim().replace(/[.#$\[\]\/\s]/g, '');
+  if (!cleanNrp) return null;
+  try {
+    const restUrl = `${firebaseConfig.databaseURL.replace(/\/$/, '')}/deleted_drivers/${encodeURIComponent(cleanNrp)}.json`;
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const tmr = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+    const viaRest = fetch(restUrl, { cache: 'no-store', ...(ctrl ? { signal: ctrl.signal } : {}) })
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .finally(() => { if (tmr) clearTimeout(tmr); });
+    const viaSdk = Promise.race([
+      db.ref('deleted_drivers/' + cleanNrp).once('value').then(s => s.exists() ? s.val() : null).catch(() => null),
+      new Promise(resolve => setTimeout(() => resolve(null), 5000))
+    ]);
+    const res = await Promise.race([viaRest, viaSdk]);
+    if (res && res.blocked !== false) return res;
+    const [a, b] = await Promise.all([viaRest, viaSdk]);
+    const finalVal = a || b || null;
+    return (finalVal && finalVal.blocked !== false) ? finalVal : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function tendangAkunDihapusPermanenDrvV3121(nrp, reasonText = '') {
+  if (_driverAccountDeletedHandledV3121) return;
+  _driverAccountDeletedHandledV3121 = true;
+  window._driverAccountDeletedLocked = true;
+  driverIsOnline = false;
+
+  try { if (_driverDeletedLiveRefV3121) { _driverDeletedLiveRefV3121.off(); _driverDeletedLiveRefV3121 = null; } } catch (e) {}
+  try { if (typeof myDriverAccountLiveRef !== 'undefined' && myDriverAccountLiveRef) { myDriverAccountLiveRef.off(); myDriverAccountLiveRef = null; } } catch (e) {}
+  try { if (typeof driverServerSyncRef !== 'undefined' && driverServerSyncRef) { driverServerSyncRef.off(); driverServerSyncRef = null; } } catch (e) {}
+  try { if (typeof myOrderQueuesRef !== 'undefined' && myOrderQueuesRef) { myOrderQueuesRef.off(); myOrderQueuesRef = null; } } catch (e) {}
+  try { if (typeof driverBillsV2Ref !== 'undefined' && driverBillsV2Ref) { driverBillsV2Ref.off(); driverBillsV2Ref = null; } } catch (e) {}
+
+  try {
+    [
+      'nl_driver_nrp', 'nl_driver_password', 'nl_is_registered', 'nl_session_unlocked',
+      'nl_session_time', 'nl_active_screen', 'nl_active_driver_page', 'nl_driver_data',
+      'nl_driver_income', 'nl_income_book', 'nl_driver_online', 'nl_driver_standby_locs',
+      'nl_active_open_bill', 'nl_last_chat_order_id'
+    ].forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+
+  driverData = { ...driverData, saved: false, driver: '', lot: 0, k: 0, a: 0, f: 0, t: 0 };
+  if (document.getElementById('loginNrpInput')) document.getElementById('loginNrpInput').value = '';
+  if (document.getElementById('loginPasswordInput')) document.getElementById('loginPasswordInput').value = '';
+  switchMainScreen('screen-login', false);
+
+  const alasan = String(reasonText || 'Akun dihapus & diblokir permanen oleh Admin (aturan 1 Driver = 1 Akun).').trim();
+  alert(`🚫 AKUN NRP ${nrp || '-'} TELAH DIHAPUS & DIBLOKIR ADMIN!\n\nAlasan: ${alasan}\n\nNRP dan password akun ini sudah tidak bisa digunakan lagi. Silakan masuk memakai 1 akun resmi Anda atau hubungi Admin NEXT LEVEL.`);
+}
+
+// 1. ANTI-ZOMBIE: Blokir seluruh penulisan balik ke Firebase jika akun sedang ditendang / dihapus!
+const _v3121OrigSimpanDrv = simpanDataDriverKeFirebase;
+simpanDataDriverKeFirebase = function() {
+  if (window._driverAccountDeletedLocked) return;
+  return _v3121OrigSimpanDrv.apply(this, arguments);
+};
+
+const _v3121OrigSyncStandby = sinkronkanStandbyKeFirebase;
+sinkronkanStandbyKeFirebase = function() {
+  if (window._driverAccountDeletedLocked) return;
+  return _v3121OrigSyncStandby.apply(this, arguments);
+};
+
+// 2. HOOK LOGIN: Cek deleted_drivers/{nrp} SEBELUM izinkan masuk (NRP & password lama mustahil login lagi!)
+const _v3121OrigVerifyLogin = verifyLoginPassword;
+verifyLoginPassword = async function() {
+  const inputNrp = (document.getElementById('loginNrpInput')?.value || '').trim();
+  const inputPass = (document.getElementById('loginPasswordInput')?.value || '').trim();
+  if (!inputNrp || !inputPass) {
+    alert("⚠️ Silakan masukkan NRP dan Password Anda!");
+    return;
+  }
+  const delInfo = await cekStatusAkunDihapusDrvV3121(inputNrp);
+  if (delInfo) {
+    alert(`🚫 LOGIN DITOLAK!\n\nAkun NRP ${inputNrp} telah DIHAPUS & DIBLOKIR PERMANEN oleh Admin.\nAlasan: ${delInfo.reason || 'Melanggar aturan 1 Driver = 1 Akun'}\n\nAkun ini tidak bisa dipakai lagi. Silakan masuk menggunakan 1 akun resmi Anda atau hubungi Admin.`);
+    return;
+  }
+  window._driverAccountDeletedLocked = false;
+  _driverAccountDeletedHandledV3121 = false;
+  return _v3121OrigVerifyLogin.apply(this, arguments);
+};
+
+// 3. HOOK LISTENER AKUN DRIVER: Real-time tendang keluar saat Admin menghapus akun ini!
+const _v3121OrigPasangListener = pasangListenerKhususAkunDriver;
+pasangListenerKhususAkunDriver = function(nrp) {
+  _v3121OrigPasangListener(nrp);
+  if (_driverDeletedLiveRefV3121) { _driverDeletedLiveRefV3121.off(); _driverDeletedLiveRefV3121 = null; }
+  const cleanNrp = String(nrp || '').trim();
+  if (!cleanNrp) return;
+
+  _driverDeletedLiveRefV3121 = db.ref('deleted_drivers/' + cleanNrp);
+  _driverDeletedLiveRefV3121.on('value', (snap) => {
+    const val = snap.val();
+    if (val && val.blocked !== false) {
+      tendangAkunDihapusPermanenDrvV3121(cleanNrp, val.reason || '');
+    }
+  });
+
+  // Konfirmasi cadangan via REST khusus ke node deleted_drivers/{nrp} (ZERO false-kick: data driver lama 100% aman!)
+  setTimeout(async () => {
+    if (window._driverAccountDeletedLocked || isAdminRemoteDriverMode) return;
+    const curNrp = (localStorage.getItem('nl_driver_nrp') || '').trim();
+    if (!curNrp || curNrp !== cleanNrp || localStorage.getItem('nl_is_registered') !== 'true') return;
+    const delInfo = await cekStatusAkunDihapusDrvV3121(cleanNrp);
+    if (delInfo) {
+      tendangAkunDihapusPermanenDrvV3121(cleanNrp, delInfo.reason || '');
+    }
+  }, 2200);
+};
+
+// 4. HOOK PENDAFTARAN BARU: Cegah 1 KTP / NIK membuat lebih dari 1 akun aktif!
+const _v3121OrigFinishRegister = finishRegister;
+finishRegister = async function() {
+  try {
+    const ktpObj = ambilObjekKtpDariForm('ocr');
+    const cleanNik = String((ktpObj && ktpObj.nik) || '').replace(/\D/g, '');
+    if (cleanNik.length >= 12) {
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const tmr = ctrl ? setTimeout(() => ctrl.abort(), 7500) : null;
+      const resp = await fetch(`${firebaseConfig.databaseURL.replace(/\/$/, '')}/drivers.json`, { cache: 'no-store', ...(ctrl ? { signal: ctrl.signal } : {}) });
+      if (tmr) clearTimeout(tmr);
+      if (resp.ok) {
+        const allDrv = await resp.json();
+        if (allDrv && typeof allDrv === 'object') {
+          const dupEntry = Object.keys(allDrv).find(k => {
+            const d = allDrv[k];
+            if (!d || d.archived) return false;
+            const dNik = String((d.ktpData && d.ktpData.nik) || '').replace(/\D/g, '');
+            return dNik.length >= 12 && dNik === cleanNik;
+          });
+          if (dupEntry) {
+            const dupNrp = (allDrv[dupEntry] && allDrv[dupEntry].nrp) || dupEntry;
+            const dupName = (allDrv[dupEntry] && (allDrv[dupEntry].driver || (allDrv[dupEntry].ktpData && allDrv[dupEntry].ktpData.nama))) || '';
+            alert(`🚫 PENDAFTARAN DITOLAK (AKUN GANDA)!\n\nNIK KTP ini sudah terdaftar di akun Driver aktif:\n• NRP: ${dupNrp}${dupName ? '\n• Nama: ' + dupName : ''}\n\nAturan NEXT LEVEL: 1 Driver hanya boleh memiliki 1 Akun. Silakan masuk memakai NRP lama Anda atau hubungi Admin jika lupa password.`);
+            return;
+          }
+        }
+      }
+    }
+  } catch (e) {}
+  window._driverAccountDeletedLocked = false;
+  _driverAccountDeletedHandledV3121 = false;
+  return _v3121OrigFinishRegister.apply(this, arguments);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDriverApp);
